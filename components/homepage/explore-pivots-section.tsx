@@ -25,8 +25,7 @@ export function ExplorePivotsSection() {
   // Top 6 conditions for the homepage grid (keeps it tight).
   const topConditions = CONDITION_PIVOTS.slice(0, 6);
 
-  // One physical centre in Kasavanahalli; surrounding areas served by this centre.
-  const physicalCentre = LOCATION_PIVOTS.find((l) => l.slug === "kasavanahalli");
+  // Surrounding areas served by our Kasavanahalli centre.
   const servedAreaSlugs = [
     "sarjapur-road",
     "hsr-layout",
@@ -110,7 +109,7 @@ export function ExplorePivotsSection() {
               {/* Kasavanahalli Centre Details */}
               <div className="mb-5">
                 <Link
-                  href={`/near-me/${physicalCentre?.slug || "kasavanahalli"}`}
+                  href="/contact-us"
                   className="group block p-4 rounded-2xl bg-[#FAF9F5] border border-[#7A9A7D]/25 hover:border-[#7A9A7D] hover:bg-white hover:shadow-md transition-all"
                 >
                   <div className="flex items-start justify-between gap-3">

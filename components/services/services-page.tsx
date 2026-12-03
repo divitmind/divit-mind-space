@@ -145,13 +145,17 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
     return cat ? cat.label : propTitle;
   }, [activeCategory, propTitle]);
 
-  // Read category from URL on mount and scroll to top — this is a legitimate
+  // Read category and search query from URL on mount and scroll to top — this is a legitimate
   // URL → state sync pattern (the React team has clarified these are valid
   // uses of useEffect despite the generic "don't setState in effects" guidance).
   useEffect(() => {
     const categoryParam = searchParams.get("category");
-    if (categoryParam && categories.some((c) => c.id === categoryParam)) {
+    const queryParam = searchParams.get("q");
+    if (queryParam !== null) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearchQuery(queryParam);
+    }
+    if (categoryParam && categories.some((c) => c.id === categoryParam)) {
       setActiveCategory(categoryParam);
       // Scroll to top of page
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -162,6 +166,14 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
     let result = activeCategory === "all"
       ? processedServices
       : processedServices.filter((s) => s.category === activeCategory);
+
+    // Exclude Psychiatric Consultation from the "Explore our Specialized Assessments" section
+    // while keeping it accessible via All Services, direct service page, and navigation.
+    if (activeCategory === "assessments") {
+      result = result.filter(
+        (s) => s.slug?.current !== "psychiatric-consultation" && s.title !== "Psychiatric Consultation"
+      );
+    }
 
     // Apply text search filter
     if (searchQuery.trim() !== "") {
@@ -247,6 +259,12 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: processedServices.length };
     processedServices.forEach((s) => {
+      if (
+        s.category === "assessments" &&
+        (s.slug?.current === "psychiatric-consultation" || s.title === "Psychiatric Consultation")
+      ) {
+        return;
+      }
       counts[s.category] = (counts[s.category] || 0) + 1;
     });
     return counts;
@@ -461,7 +479,15 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-auto pt-5 border-t border-black/5">
+                      <div className="mt-6 pt-5 border-t border-black/5">
+                        <h4 className="text-[15px] font-bold text-black mb-1.5">
+                          Personality Assessments
+                        </h4>
+                        <p className="text-[15px] text-black/70 leading-relaxed">
+                          Personality Assessments: Understanding your personality can offer valuable insight into the way you think, feel, behave, communicate, and relate to others. At Divit Mindspace, our personality assessments are designed to provide a structured understanding of individual personality patterns, characteristics, preferences, and interpersonal styles.
+                        </p>
+                      </div>
+                      <div className="mt-5 pt-5 border-t border-black/5">
                         <p className="text-green font-bold italic tracking-wide text-sm">Goal: To promote radical self-acceptance, develop effective workplace or daily strategies, and create personalized plans for long-term emotional well-being.</p>
                       </div>
                     </div>

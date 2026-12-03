@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { sanityFetch } from "@/sanity/lib/live";
-import { SINGLE_SERVICE_QUERY, ALL_SERVICE_SLUGS_QUERY, RELATED_SERVICES_QUERY, SPECIALISTS_QUERY } from "@/sanity/lib/queries";
+import { SINGLE_SERVICE_QUERY, ALL_SERVICE_SLUGS_QUERY, ALL_SERVICES_QUERY, RELATED_SERVICES_QUERY, SPECIALISTS_QUERY } from "@/sanity/lib/queries";
 import { ServiceExperts, type SpecialistCategoryGroup } from "@/components/services/service-experts";
 import { ServiceFAQ } from "@/components/services/service-faq";
 import { CheckCircle2, Sparkles } from "lucide-react";
@@ -439,8 +439,51 @@ export default async function ServicePage({ params }: PageProps) {
     }
   }
 
+  let categoryCounts: Record<string, number> | undefined;
+  if (slug === "psychiatric-consultation") {
+    const { data: allServicesData } = (await sanityFetch({
+      query: ALL_SERVICES_QUERY,
+      tags: ["services"],
+    })) as {
+      data: { _id: string; title: string; slug?: { current?: string }; category?: string }[] | null;
+    };
+
+    const rawServices = [...(allServicesData || [])];
+    if (
+      !rawServices.some(
+        (s) => s.slug?.current === "psychiatric-consultation" || s.title === "Psychiatric Consultation"
+      )
+    ) {
+      rawServices.push({
+        _id: "service-psychiatric-consultation",
+        title: "Psychiatric Consultation",
+        slug: { current: "psychiatric-consultation" },
+        category: "assessments",
+      });
+    }
+
+    const counts: Record<string, number> = { all: rawServices.length };
+    rawServices.forEach((s) => {
+      let cat = s.category || "assessments";
+      if (s.title === "Psychiatric Consultation" || s.slug?.current === "psychiatric-consultation") {
+        cat = "assessments";
+      }
+      if (s.title === "Customized Workshops" || s.title === "Parental Training Program") {
+        cat = "programs";
+      }
+      if (
+        cat === "assessments" &&
+        (s.slug?.current === "psychiatric-consultation" || s.title === "Psychiatric Consultation")
+      ) {
+        return;
+      }
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    categoryCounts = counts;
+  }
+
   return (
-    <div className="bg-[#FAF9F5] min-h-screen">
+    <div className={slug === "psychiatric-consultation" ? "bg-[#FDFBF7] min-h-screen" : "bg-[#FAF9F5] min-h-screen"}>
       {/* Breadcrumb - Absolute Tightness */}
       <div className="bg-cream/50 border-b border-green/10">
         <div className="container mx-auto px-4 py-0.5 lg:py-1">
@@ -458,57 +501,56 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Hero Section - Zero Top Padding */}
-      <section className="pt-0 pb-0 lg:pt-0 lg:pb-0">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-2">
-              <h1
-                className={`font-serif text-green mt-1 lg:mt-2 leading-tight ${
-                  slug === "certificate-in-special-education" || slug === "diploma-in-special-education" || slug === "ecce-early-childhood-care-and-education" || slug === "special-education--remedial-sessions"
-                    ? "text-2xl md:text-3xl lg:text-4xl"
-                    : "text-3xl md:text-4xl lg:text-5xl"
-                }`}
-                style={{ fontFamily: "'Cormorant Garamond', 'Georgia', serif" }}
-              >
-                {service.title}
-              </h1>
-              
-              {/* Smart Tagging: Hide badge if we have multiple audience tabs below */}
-              {(service.audienceSections?.length || 0) <= 1 && (
-                <div className="flex items-center gap-2 mb-1.5 lg:mb-2">
-                  <div className="px-4 py-2 lg:px-6 lg:py-2.5 bg-gradient-to-r from-green/[0.04] to-green/[0.01] border border-green/10 rounded-full flex items-center gap-4 group hover:bg-green/[0.08] hover:border-green/20 transition-all duration-500 cursor-default shadow-sm shadow-green/5">
-                    <span className="text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.25em] text-green/80 whitespace-nowrap flex items-center gap-2">
-                      <span className="text-green/50 font-serif italic tracking-normal normal-case text-[13px] lg:text-[14px] mr-1.5 border-r border-green/10 pr-3 py-0.5">Helping</span>
-                      <div className="flex items-center gap-2.5">
-                        {demographics.map((d, i) => (
-                          <div key={d} className="flex items-center gap-2.5">
-                            <span className="text-black/70 group-hover:text-green transition-colors duration-300">{d}</span>
-                            {i !== demographics.length - 1 && (
-                              <div className="w-1 h-1 rounded-full bg-green/20 shrink-0" />
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </span>
+      {/* Hero Section - Skipped for Psychiatric Consultation which uses Assessments Hub layout hero */}
+      {slug !== "psychiatric-consultation" && (
+        <section className="pt-0 pb-0 lg:pt-0 lg:pb-0">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-2">
+                <h1
+                  className={`font-serif text-green mt-1 lg:mt-2 leading-tight ${
+                    slug === "certificate-in-special-education" || slug === "diploma-in-special-education" || slug === "ecce-early-childhood-care-and-education" || slug === "special-education--remedial-sessions"
+                      ? "text-2xl md:text-3xl lg:text-4xl"
+                      : "text-3xl md:text-4xl lg:text-5xl"
+                  }`}
+                  style={{ fontFamily: "'Cormorant Garamond', 'Georgia', serif" }}
+                >
+                  {service.title}
+                </h1>
+                
+                {/* Smart Tagging: Hide badge if we have multiple audience tabs below */}
+                {(service.audienceSections?.length || 0) <= 1 && (
+                  <div className="flex items-center gap-2 mb-1.5 lg:mb-2">
+                    <div className="px-4 py-2 lg:px-6 lg:py-2.5 bg-gradient-to-r from-green/[0.04] to-green/[0.01] border border-green/10 rounded-full flex items-center gap-4 group hover:bg-green/[0.08] hover:border-green/20 transition-all duration-500 cursor-default shadow-sm shadow-green/5">
+                      <span className="text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.25em] text-green/80 whitespace-nowrap flex items-center gap-2">
+                        <span className="text-green/50 font-serif italic tracking-normal normal-case text-[13px] lg:text-[14px] mr-1.5 border-r border-green/10 pr-3 py-0.5">Helping</span>
+                        <div className="flex items-center gap-2.5">
+                          {demographics.map((d, i) => (
+                            <div key={d} className="flex items-center gap-2.5">
+                              <span className="text-black/70 group-hover:text-green transition-colors duration-300">{d}</span>
+                              {i !== demographics.length - 1 && (
+                                <div className="w-1 h-1 rounded-full bg-green/20 shrink-0" />
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Content Section - Near Zero Gap */}
-      <section className="pt-0 pb-0 lg:pt-0 lg:pb-0 bg-cream">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            {slug === "psychiatric-consultation" ? (
-              <div className="py-6 lg:py-8">
-                <PsychiatricConsultationView title={service.title} />
-              </div>
-            ) : (
-              <>
+      {/* Content Section */}
+      {slug === "psychiatric-consultation" ? (
+        <PsychiatricConsultationView title={service.title} categoryCounts={categoryCounts} />
+      ) : (
+        <section className="pt-0 pb-0 lg:pt-0 lg:pb-0 bg-cream">
+          <div className="container mx-auto px-4">
+            <div className="max-w-6xl mx-auto">
                 {/* Global Overview Section (Shown for multi-audience services) */}
             {hasAudienceSections && service.audienceSections!.length > 1 && service.overview && (
               <div className="mb-0 lg:mb-2 pt-0 lg:pt-0">
@@ -835,11 +877,10 @@ export default async function ServicePage({ params }: PageProps) {
                 />
               </div>
             )}
-              </>
-            )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Specialist Oversight */}
       <div className="pt-10 lg:pt-16">

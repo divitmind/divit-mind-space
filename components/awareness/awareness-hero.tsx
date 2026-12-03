@@ -15,7 +15,7 @@ const defaultHero = {
     "At Divit MindSpace, our mission is to support the mental well-being of individuals across all age groups and their families. From the very beginning, we believed that simply opening a mental health clinic is not enough. In a society where ignorance, myths, and stigma around mental health remain widespread, true change can only happen through awareness and education. That is why awareness is a core pillar of our work. Without it, mental health support stays inaccessible and inclusivity remains a distant goal. With this conviction, Divit MindSpace is deeply committed to conducting complimentary awareness sessions that empower teachers, parents, and communities with knowledge about neurodivergence and the importance of early intervention.",
   stats: [
     { label: "Sessions Done", value: "30+" },
-    { label: "People Reached", value: "1000+" },
+    { label: "People Reached", value: "1200+" },
     { label: "Schools Covered", value: "15+" },
   ],
   image: {
