@@ -182,8 +182,17 @@ export default async function ContactUsPage() {
     query: SITE_SETTINGS_QUERY,
   });
 
-  // Get FAQ data from Sanity with fallback
-  const contactFaqs = siteSettings?.contactPage?.faqs || defaultFaqs;
+  // Get FAQ data from Sanity with fallback, applying the approved FAQ answer update
+  const rawContactFaqs = siteSettings?.contactPage?.faqs || defaultFaqs;
+  const contactFaqs = rawContactFaqs.map((faq) =>
+    faq.question?.trim() === "Does Divit MindSpace offer online therapy sessions?"
+      ? {
+          ...faq,
+          answer:
+            "Yes. We offer online sessions for counselling, parent training, and follow-up consultations. Initial consultations and assessments are typically preferred in person at our clinic in Kasavanahalli. Ask about hybrid options when you book.",
+        }
+      : faq
+  );
   const faqTitle = siteSettings?.contactPage?.faqTitle || "Frequently Asked Questions";
 
   // Generate FAQ Schema dynamically

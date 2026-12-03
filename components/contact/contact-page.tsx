@@ -83,88 +83,6 @@ export function ContactPage({ faqs, faqTitle = "Frequently Asked Questions", set
         </div>
       </section>
 
-      {/* Contact Channels */}
-      <section className="pb-8 lg:pb-12 px-4">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
-            {/* Featured WhatsApp & QR Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="lg:col-span-2 bg-white p-6 lg:p-8 rounded-[2.5rem] border border-black/5 shadow-xl shadow-black/[0.02] flex flex-col md:flex-row gap-6 lg:gap-8 items-center"
-            >
-              <div className="flex-1 text-center md:text-left">
-                <div className="w-12 h-12 rounded-2xl bg-green/10 text-green flex items-center justify-center mb-4 mx-auto md:mx-0">
-                  <MessageCircle className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold text-green mb-1">WhatsApp & Call</h3>
-                <p className="text-lg lg:text-xl font-medium text-black/80 mb-3">+91 99016 66139</p>
-                <p className="text-xs text-black/60 font-medium mb-6 leading-relaxed max-w-xs">
-                  Best for quick inquiries, booking consultations, and instant support.
-                </p>
-                <WhatsAppConsultationLink className="dm-pill-button px-8">
-                  Chat with us <ArrowRight className="w-4 h-4 ml-2" />
-                </WhatsAppConsultationLink>
-              </div>
-              
-              <div className="w-full md:w-px h-px md:h-32 bg-black/5" />
-
-              <div className="w-40 flex-shrink-0 text-center">
-                <div className="relative w-28 h-28 lg:w-32 lg:h-32 mx-auto bg-cream rounded-2xl p-2 border border-black/5 mb-3 group">
-                  <Image 
-                    src={qrCodeUrl}
-                    alt="Scan to Connect"
-                    fill
-                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <p className="text-[9px] font-bold text-purple uppercase tracking-[0.2em]">Scan to Connect</p>
-              </div>
-            </motion.div>
-
-            {/* Email Card */}
-            <motion.a
-              href="mailto:divitmindspace@gmail.com"
-              className="lg:col-span-1 bg-white p-6 lg:p-8 rounded-[2.5rem] border border-black/5 shadow-xl shadow-black/[0.02] hover:shadow-2xl hover:shadow-black/5 transition-all hover:-translate-y-1 group flex flex-col items-center text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-            >
-              <div className="w-12 h-12 rounded-2xl bg-purple/10 text-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Mail className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-green mb-1">Email Support</h3>
-              <p className="text-sm font-medium text-black/80 mb-3 break-all">divitmindspace@gmail.com</p>
-              <p className="text-xs text-black/60 font-medium mb-6 leading-relaxed">Send us your reports or detailed queries.</p>
-              <div className="mt-auto flex items-center gap-2 text-[10px] font-bold text-green uppercase tracking-[0.2em] group-hover:gap-3 transition-all border-b border-green/20 pb-1">
-                Send email <ArrowRight className="w-3 h-3" />
-              </div>
-            </motion.a>
-
-            {/* Visit Card */}
-            <motion.a
-              href="https://maps.google.com/?q=Aadeshwar+Chambers+Kasavanahalli+Bengaluru"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="lg:col-span-1 bg-white p-6 lg:p-8 rounded-[2.5rem] border border-black/5 shadow-xl shadow-black/[0.02] hover:shadow-2xl hover:shadow-black/5 transition-all hover:-translate-y-1 group flex flex-col items-center text-center"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <MapPin className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-green mb-1">Visit Center</h3>
-              <p className="text-xs font-medium text-black/80 mb-3 leading-relaxed">Aadeshwar Chambers, Kasavanahalli, Bangalore 560035</p>
-              <p className="text-[10px] text-black/60 font-medium mb-6 leading-relaxed uppercase tracking-wider">{workingHours}</p>
-              <div className="mt-auto flex items-center gap-2 text-[10px] font-bold text-green uppercase tracking-[0.2em] group-hover:gap-3 transition-all border-b border-green/20 pb-1">
-                Directions <ArrowRight className="w-3 h-3" />
-              </div>
-            </motion.a>
-          </div>
-        </div>
-      </section>
-
       {/* Map & Landmark Section: The GEO-Engine */}
       <section className="pb-8 lg:pb-12 px-4">
         <div className="container mx-auto">
@@ -257,6 +175,88 @@ export function ContactPage({ faqs, faqTitle = "Frequently Asked Questions", set
                 ></iframe>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Channels */}
+      <section className="pb-8 lg:pb-12 px-4">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 lg:gap-8">
+            {/* Featured WhatsApp & QR Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="lg:col-span-2 bg-white p-6 lg:p-8 rounded-[2.5rem] border border-black/5 shadow-xl shadow-black/[0.02] flex flex-col md:flex-row gap-6 lg:gap-8 items-center"
+            >
+              <div className="flex-1 text-center md:text-left">
+                <div className="w-12 h-12 rounded-2xl bg-green/10 text-green flex items-center justify-center mb-4 mx-auto md:mx-0">
+                  <MessageCircle className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold text-green mb-1">WhatsApp & Call</h3>
+                <p className="text-lg lg:text-xl font-medium text-black/80 mb-3">+91 99016 66139</p>
+                <p className="text-xs text-black/60 font-medium mb-6 leading-relaxed max-w-xs">
+                  Best for quick inquiries, booking consultations, and instant support.
+                </p>
+                <WhatsAppConsultationLink className="dm-pill-button px-8">
+                  Chat with us <ArrowRight className="w-4 h-4 ml-2" />
+                </WhatsAppConsultationLink>
+              </div>
+              
+              <div className="w-full md:w-px h-px md:h-32 bg-black/5" />
+
+              <div className="w-40 flex-shrink-0 text-center">
+                <div className="relative w-28 h-28 lg:w-32 lg:h-32 mx-auto bg-cream rounded-2xl p-2 border border-black/5 mb-3 group">
+                  <Image 
+                    src={qrCodeUrl}
+                    alt="Scan to Connect"
+                    fill
+                    className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <p className="text-[9px] font-bold text-purple uppercase tracking-[0.2em]">Scan to Connect</p>
+              </div>
+            </motion.div>
+
+            {/* Email Card */}
+            <motion.a
+              href="mailto:divitmindspace@gmail.com"
+              className="lg:col-span-1 bg-white p-6 lg:p-8 rounded-[2.5rem] border border-black/5 shadow-xl shadow-black/[0.02] hover:shadow-2xl hover:shadow-black/5 transition-all hover:-translate-y-1 group flex flex-col items-center text-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+            >
+              <div className="w-12 h-12 rounded-2xl bg-purple/10 text-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Mail className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-green mb-1">Email Support</h3>
+              <p className="text-sm font-medium text-black/80 mb-3 break-all">divitmindspace@gmail.com</p>
+              <p className="text-xs text-black/60 font-medium mb-6 leading-relaxed">Send us your reports or detailed queries.</p>
+              <div className="mt-auto flex items-center gap-2 text-[10px] font-bold text-green uppercase tracking-[0.2em] group-hover:gap-3 transition-all border-b border-green/20 pb-1">
+                Send email <ArrowRight className="w-3 h-3" />
+              </div>
+            </motion.a>
+
+            {/* Visit Card */}
+            <motion.a
+              href="https://maps.google.com/?q=Aadeshwar+Chambers+Kasavanahalli+Bengaluru"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lg:col-span-1 bg-white p-6 lg:p-8 rounded-[2.5rem] border border-black/5 shadow-xl shadow-black/[0.02] hover:shadow-2xl hover:shadow-black/5 transition-all hover:-translate-y-1 group flex flex-col items-center text-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-green mb-1">Visit Center</h3>
+              <p className="text-xs font-medium text-black/80 mb-3 leading-relaxed">Aadeshwar Chambers, Kasavanahalli, Bangalore 560035</p>
+              <p className="text-[10px] text-black/60 font-medium mb-6 leading-relaxed uppercase tracking-wider">{workingHours}</p>
+              <div className="mt-auto flex items-center gap-2 text-[10px] font-bold text-green uppercase tracking-[0.2em] group-hover:gap-3 transition-all border-b border-green/20 pb-1">
+                Directions <ArrowRight className="w-3 h-3" />
+              </div>
+            </motion.a>
           </div>
         </div>
       </section>
