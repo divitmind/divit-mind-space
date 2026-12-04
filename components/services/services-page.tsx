@@ -388,7 +388,7 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
               </div>
 
               {/* Two Column Section: Children & Adults - Balanced with 5:7 Ratio */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 {/* Children & Adolescents */}
                 <div className="lg:col-span-5 flex flex-col gap-6">
                   <div className="flex items-center gap-4 mb-2">
@@ -400,11 +400,11 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                   
                   {/* Top Box: Core Features */}
                   <div className="bg-white rounded-[2rem] border border-black/5 p-6 lg:p-7 shadow-sm">
-                    <div className="lg:min-h-[420px] flex flex-col">
+                    <div className="flex flex-col">
                       <p className="text-black/70 font-medium leading-relaxed mb-5 italic border-l-2 border-green/10 pl-6">
                         We take a holistic view of a <strong>child</strong>’s cognitive, emotional, and social development. We translate complex behaviors into clear, actionable insights that support success at home and school.
                       </p>
-                      <ul className="space-y-6 flex-grow">
+                      <ul className="space-y-6">
                         {[
                           { title: "Autism", text: "Beyond surface symptoms, we explore social communication, sensory profiles, and special interests to help the child feel truly seen and understood." },
                           { title: "ADHD & Executive Function", text: "We look beyond hyperactivity to assess attention, organization, impulse control, and emotional regulation, while differentiating ADHD from anxiety or learning differences." },
@@ -418,15 +418,15 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-auto pt-5 border-t border-black/5">
+                      <div className="mt-5 pt-5 border-t border-black/5">
                         <p className="text-green font-bold italic tracking-wide text-sm">Goal: To foster self-understanding, secure appropriate school accommodations, and create a personalized educational roadmap.</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Bottom Box: When to Reach Out */}
-                  <div className="bg-white rounded-[2rem] border border-black/5 p-6 lg:p-7 shadow-sm h-full">
-                    <h4 className="text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] text-black/40 mb-8 px-1">When to Reach Out:</h4>
+                  <div className="bg-white rounded-[2rem] border border-black/5 p-6 lg:p-7 shadow-sm">
+                    <h4 className="text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] text-black/40 mb-6 px-1">When to Reach Out:</h4>
                     <ul className="space-y-6">
                       {[
                         { title: "Developmental gaps", text: "missed milestones in speech, social interaction, or motor skills" },
@@ -457,11 +457,11 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
 
                   {/* Top Box: Core Features */}
                   <div className="bg-white rounded-[2rem] border border-black/5 p-6 lg:p-7 shadow-sm">
-                    <div className="lg:min-h-[420px] flex flex-col">
+                    <div className="flex flex-col">
                       <p className="text-black/70 font-medium leading-relaxed mb-5 italic border-l-2 border-green/10 pl-6">
                         Understanding your past to empower your future.
                       </p>
-                      <ul className="grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-6 flex-grow">
+                      <ul className="grid grid-cols-1 xl:grid-cols-2 gap-x-8 gap-y-6">
                         {[
                           { title: "Stress", text: "We identify your specific triggers and help your nervous system move from survival mode to sustainable balance." },
                           { title: "Anxiety", text: "Support for OCD, Panic Disorder, Social Anxiety, and other patterns — providing clarity and practical regulation tools." },
@@ -470,7 +470,7 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                           { title: "Trauma & Grief", text: "Safe, trauma-informed evaluations that respect your pace and support recovery." },
                           { title: "Substance Use & Addiction", text: "Non-judgmental assessments to understand underlying patterns and co-occurring needs." },
                           { title: "Geriatric Care (55+)", text: "Dignified assessment of memory, mood, cognitive changes, and functional abilities to support independence and emotional well-being." },
-                          { title: "Personality Assessments", text: "Understanding your personality can offer valuable insight into the way you think, feel, behave, communicate, and relate to others. At Divit Mindspace, our personality assessments are designed to provide a structured understanding of individual personality patterns, characteristics, preferences, and interpersonal styles." }
+                          { title: "Personality Assessments", text: "Structured assessments offering insight into how you think, feel, behave, and relate — understanding patterns, traits, and styles." }
                         ].map((item) => (
                           <li key={item.title} className="flex gap-4">
                             <div className="w-1.5 h-1.5 rounded-full bg-green mt-2 shrink-0" />
@@ -480,15 +480,15 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-auto pt-5 border-t border-black/5">
+                      <div className="mt-5 pt-5 border-t border-black/5">
                         <p className="text-green font-bold italic tracking-wide text-sm">Goal: To promote radical self-acceptance, develop effective workplace or daily strategies, and create personalized plans for long-term emotional well-being.</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Bottom Box: When to Reach Out */}
-                  <div className="bg-white rounded-[2rem] border border-black/5 p-6 lg:p-7 shadow-sm h-full">
-                    <h4 className="text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] text-black/40 mb-8 px-1">When to Reach Out:</h4>
+                  <div className="bg-white rounded-[2rem] border border-black/5 p-6 lg:p-7 shadow-sm">
+                    <h4 className="text-[10px] lg:text-[11px] font-bold uppercase tracking-[0.2em] text-black/40 mb-6 px-1">When to Reach Out:</h4>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                       {[
                         { title: "Trauma & Grief", text: "ready to process past experiences at your own pace" },
