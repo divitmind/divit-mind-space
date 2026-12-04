@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
-import { Users, GraduationCap, ClipboardCheck, Heart, Activity, Search } from "lucide-react";
+import { Users, GraduationCap, ClipboardCheck, Heart, Activity, Search, Stethoscope } from "lucide-react";
 import { WhatsAppConsultationLink } from "@/components/whatsapp-consultation-link";
 
 interface PsychiatricConsultationViewProps {
@@ -25,8 +25,21 @@ export function PsychiatricConsultationView({
   title = "Psychiatric Consultation",
   categoryCounts = {},
 }: PsychiatricConsultationViewProps) {
+  const pathname = usePathname();
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const isPsychiatricConsultationPage = pathname === "/services/psychiatric-consultation";
+
+  const visibleCategories = serviceHubCategories.map((cat) =>
+    isPsychiatricConsultationPage && cat.id === "physiotherapy"
+      ? {
+          id: "psychiatric-consultation",
+          label: "Psychiatric Consultation",
+          href: "/services/psychiatric-consultation",
+          icon: Stethoscope,
+        }
+      : cat
+  );
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -161,18 +174,24 @@ export function PsychiatricConsultationView({
               <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#FDFBF7] via-[#FDFBF7]/80 to-transparent z-10 pointer-events-none md:hidden" />
 
               <div className="flex overflow-x-auto no-scrollbar md:flex-wrap items-center justify-start md:justify-center gap-3 pb-2 md:pb-0 pr-8 md:pr-0">
-                {serviceHubCategories.map((cat) => {
+                {visibleCategories.map((cat) => {
+                  const isActive = isPsychiatricConsultationPage && cat.id === "psychiatric-consultation";
                   const count = categoryCounts[cat.id] || 0;
                   return (
                     <Link
                       key={cat.id}
                       href={cat.href}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all whitespace-nowrap shrink-0 bg-white text-black/60 hover:bg-[#7A9A7D]/10 hover:text-black border border-black/5"
+                      aria-current={isActive ? "page" : undefined}
+                      className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest transition-all whitespace-nowrap shrink-0 ${
+                        isActive
+                          ? "bg-[#7A9A7D] text-white shadow-lg shadow-[#7A9A7D]/20"
+                          : "bg-white text-black/60 hover:bg-[#7A9A7D]/10 hover:text-black border border-black/5"
+                      }`}
                     >
                       {cat.icon && <cat.icon className="w-3.5 h-3.5" />}
                       {cat.label}
                       {count > 0 && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-black/10">
+                        <span className={`text-[9px] px-1.5 py-0.5 rounded-full ${isActive ? "bg-white/20" : "bg-black/10"}`}>
                           {count}
                         </span>
                       )}
