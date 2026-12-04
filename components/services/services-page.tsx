@@ -469,7 +469,8 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                           { title: "Adult Autism & Adult ADHD", text: "Neuro-affirming assessments for late-identified individuals, helping differentiate neurodivergence from burnout or anxiety." },
                           { title: "Trauma & Grief", text: "Safe, trauma-informed evaluations that respect your pace and support recovery." },
                           { title: "Substance Use & Addiction", text: "Non-judgmental assessments to understand underlying patterns and co-occurring needs." },
-                          { title: "Geriatric Care (55+)", text: "Dignified assessment of memory, mood, cognitive changes, and functional abilities to support independence and emotional well-being." }
+                          { title: "Geriatric Care (55+)", text: "Dignified assessment of memory, mood, cognitive changes, and functional abilities to support independence and emotional well-being." },
+                          { title: "Personality Assessments", text: "Understanding your personality can offer valuable insight into the way you think, feel, behave, communicate, and relate to others. At Divit Mindspace, our personality assessments are designed to provide a structured understanding of individual personality patterns, characteristics, preferences, and interpersonal styles." }
                         ].map((item) => (
                           <li key={item.title} className="flex gap-4">
                             <div className="w-1.5 h-1.5 rounded-full bg-green mt-2 shrink-0" />
@@ -479,15 +480,7 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-6 pt-5 border-t border-black/5">
-                        <h4 className="text-[15px] font-bold text-black mb-1.5">
-                          Personality Assessments
-                        </h4>
-                        <p className="text-[15px] text-black/70 leading-relaxed">
-                          Personality Assessments: Understanding your personality can offer valuable insight into the way you think, feel, behave, communicate, and relate to others. At Divit Mindspace, our personality assessments are designed to provide a structured understanding of individual personality patterns, characteristics, preferences, and interpersonal styles.
-                        </p>
-                      </div>
-                      <div className="mt-5 pt-5 border-t border-black/5">
+                      <div className="mt-auto pt-5 border-t border-black/5">
                         <p className="text-green font-bold italic tracking-wide text-sm">Goal: To promote radical self-acceptance, develop effective workplace or daily strategies, and create personalized plans for long-term emotional well-being.</p>
                       </div>
                     </div>
