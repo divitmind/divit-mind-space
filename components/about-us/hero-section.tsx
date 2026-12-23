@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Link from "next/link";
-import { type TrustMetrics } from "@/lib/types";
+import { APPROVED_METRICS, type TrustMetrics } from "@/lib/types";
 
 interface AboutUsHeroImage {
   asset?: { url?: string };
@@ -21,7 +21,7 @@ interface AboutUsHeroData {
 const DEFAULT_METRICS: TrustMetrics = {
   familiesCount: "100+",
   specialistsCount: "10+",
-  servicesCount: "21+",
+  servicesCount: APPROVED_METRICS.servicesCount,
   googleRating: "4.9 / 5",
   googleReviewsUrl: "",
 };
@@ -72,7 +72,7 @@ export function HeroSection({
   const metrics = {
     familiesCount: sanityMetrics?.familiesCount || DEFAULT_METRICS.familiesCount,
     specialistsCount: sanityMetrics?.specialistsCount || DEFAULT_METRICS.specialistsCount,
-    servicesCount: sanityMetrics?.servicesCount || DEFAULT_METRICS.servicesCount,
+    servicesCount: APPROVED_METRICS.servicesCount,
     googleRating: sanityMetrics?.googleRating || DEFAULT_METRICS.googleRating,
   };
   // SEO Ranking Hack Strategy

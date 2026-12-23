@@ -131,7 +131,7 @@ export function MainNav() {
               <ListItem title="Conditions We Support" href="/conditions" icon={<Heart className="h-4 w-4" />}>
                 Autism, ADHD, LD, Pain & More
               </ListItem>
-              <ListItem title="Near Me" href="/near-me" icon={<MapPin className="h-4 w-4" />}>
+              <ListItem title="Areas We Serve" href="/near-me" icon={<MapPin className="h-4 w-4" />}>
                 Locations Across Bangalore
               </ListItem>
               <ListItem title="Blogs" href="/blogs" icon={<BookOpen className="h-4 w-4" />}>

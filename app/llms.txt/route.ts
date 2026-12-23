@@ -20,7 +20,8 @@ const content = `# Divit MindSpace
 ## Services — Clinical Assessments
 - Psychometric Assessments: https://divitmindspace.com/services/psychometric-assessments
 - Psychoeducational Assessments: https://divitmindspace.com/services/psychoeducational-assessments
-- Clinical assessments for Autism, ADHD, Learning Disabilities — across all ages (children, teens, adults)
+- Psychiatric Consultation: https://divitmindspace.com/services/psychiatric-consultation
+- Psychological, psychometric (such as IQ, SLD, Adult Autism, ADHD, Depression), developmental, and occupational therapy evaluations — across all ages (children, teens, adults)
 
 ## Services — Therapy
 - Speech Therapy: https://divitmindspace.com/services/speech-therapy
@@ -62,7 +63,7 @@ const content = `# Divit MindSpace
 - All Services: https://divitmindspace.com/services
 - Our Specialists: https://divitmindspace.com/specialists
 - Conditions Supported: https://divitmindspace.com/conditions
-- Near Me (Locations): https://divitmindspace.com/near-me
+- Areas We Serve (Locations): https://divitmindspace.com/near-me
 - Contact: https://divitmindspace.com/contact-us
 - Awareness Program: https://divitmindspace.com/awareness-program
 - Reviews: https://divitmindspace.com/reviews

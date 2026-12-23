@@ -99,7 +99,7 @@ export default async function NearMePage({ params }: PageProps) {
       "@id": `${pageUrl}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "Near Me", item: `${SITE_URL}/near-me` },
+        { "@type": "ListItem", position: 2, name: "Areas We Serve", item: `${SITE_URL}/near-me` },
         { "@type": "ListItem", position: 3, name: loc.name, item: pageUrl },
       ],
     },
@@ -154,7 +154,7 @@ export default async function NearMePage({ params }: PageProps) {
             <nav className="flex items-center gap-2 text-sm text-green/60">
               <Link href="/" className="hover:text-green transition-colors">Home</Link>
               <span>/</span>
-              <Link href="/near-me" className="hover:text-green transition-colors">Near Me</Link>
+              <Link href="/near-me" className="hover:text-green transition-colors">Areas We Serve</Link>
               <span>/</span>
               <span className="text-green font-medium">{loc.name}</span>
             </nav>

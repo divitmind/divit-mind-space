@@ -6,7 +6,7 @@ import { SanityLive, sanityFetch } from "@/sanity/lib/live";
 import Provider from "@/components/provider";
 import { ClarityInit } from "@/components/clarity-init";
 import { SITE_SETTINGS_QUERY, ANNOUNCEMENT_QUERY } from "@/sanity/lib/queries";
-import type { SiteSettings } from "@/lib/types";
+import { APPROVED_METRICS, type SiteSettings } from "@/lib/types";
 import type { AnnouncementQueryResult } from "@/sanity/types";
 
 // GA4 — set NEXT_PUBLIC_GA_MEASUREMENT_ID in .env.local to activate.
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Divit MindSpace | Nurtured Minds, Independent Lives",
   },
   description:
-    "Bangalore’s leading center for Mental Health, Neurodevelopment & Physiotherapy, serving children, teens, and adults. Located off Sarjapur Road (Kasavanahalli), we provide expert Clinical Assessments and therapies including Speech Therapy, Occupational Therapy, ABA, Pediatric & Adult Physiotherapy (Pain Management & Rehab), CBT, and Special Education.",
+    "Divit MindSpace is a multidisciplinary mental health, neurodevelopment, and learning center in Bengaluru that supports children, teens, adults, and families through assessments (such as IQ, SLD, Adult Autism, ADHD, Depression), therapy, counseling, psychiatric consultations, special education, and physiotherapy.",
   keywords: [
     "mental health Bangalore",
     "neurodevelopmental care",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     siteName: "Divit MindSpace",
     title: "Divit MindSpace | Leading Center for Mental Health & Neurodevelopment",
     description:
-      "Bangalore’s leading center for Mental Health, Neurodevelopment & Physiotherapy. Providing 21+ evidence-based services for children, teens, and adults off Sarjapur Road.",
+      `Multidisciplinary mental health, neurodevelopment, and learning center in Bengaluru providing ${APPROVED_METRICS.servicesCount} services — assessments, therapy, counseling, psychiatric consultations, special education, and physiotherapy for all ages.`,
     images: [
       {
         url: "/divit-mindspace-logo.png",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Divit MindSpace | Leading Mental Health & Neurodevelopment Center",
     description:
-      "Expert clinical assessments, physiotherapy, and specialized education for all ages off Sarjapur Road (Kasavanahalli).",
+      "Assessments (IQ, SLD, Adult Autism, ADHD, Depression), therapy, counseling, psychiatric consultations, special education, and physiotherapy for all ages in Bengaluru.",
     images: ["/divit-mindspace-logo.png"],
   },
   icons: {
@@ -121,7 +121,7 @@ const organizationJsonLd = {
   image: "https://divitmindspace.com/divit-mindspace-logo.png",
   slogan: "Mental Health, Neurodevelopment & Physiotherapy for All Ages — off Sarjapur Road, Bangalore",
   description:
-    "Bangalore's leading center for Mental Health, Neurodevelopment & Physiotherapy. Expert Clinical Assessments, Therapies, Professional Counseling for Teenagers and Adults, Special Education, NIOS Support, Teacher & Parent Training, Physiotherapy (Pain Management, Pain Modalities, Post-Surgical Rehab, Gym & Sports Injury Sessions, Assistive Devices, Wheelchair Training) and Customized Workshops off Sarjapur Road (Kasavanahalli).",
+    "Divit MindSpace is a multidisciplinary mental health, neurodevelopment, and learning center in Bengaluru that supports children, teens, adults, and families through psychological, psychometric (such as IQ, SLD, Adult Autism, ADHD, Depression), developmental, and occupational therapy evaluations, therapy, counselling, psychiatric consultations, special education, social skills programs, physiotherapy, and community outreach (early-intervention awareness workshops, webinars, parent empowerment, and school and educator programs).",
   telephone: "+91-99016-66139",
   email: "divitmindspace@gmail.com",
   priceRange: "₹₹",
@@ -164,9 +164,10 @@ const organizationJsonLd = {
     name: "Clinical, Therapeutic, Educational & Physiotherapy Services",
     // Every entry below is backed by a real document in Sanity — no orphan claims.
     itemListElement: [
-      // Assessments (2)
+      // Assessments (3)
       { "@type": "Offer", itemOffered: { "@type": "MedicalProcedure", name: "Psychometric Assessments", url: "https://divitmindspace.com/services/psychometric-assessments" } },
       { "@type": "Offer", itemOffered: { "@type": "MedicalProcedure", name: "Psychoeducational Assessments", url: "https://divitmindspace.com/services/psychoeducational-assessments" } },
+      { "@type": "Offer", itemOffered: { "@type": "MedicalProcedure", name: "Psychiatric Consultation", url: "https://divitmindspace.com/services/psychiatric-consultation" } },
       // Therapy (8)
       { "@type": "Offer", itemOffered: { "@type": "MedicalTherapy", name: "Speech Therapy", url: "https://divitmindspace.com/services/speech-therapy" } },
       { "@type": "Offer", itemOffered: { "@type": "MedicalTherapy", name: "Occupational Therapy", url: "https://divitmindspace.com/services/occupational-therapy" } },

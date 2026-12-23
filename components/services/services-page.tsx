@@ -28,7 +28,7 @@ interface SanityService {
 
 const categories = [
   { id: "all", label: "All Services", icon: null },
-  { id: "assessments", label: "Assessments HUB", icon: ClipboardCheck },
+  { id: "assessments", label: "Assessments Hub", icon: ClipboardCheck },
   { id: "therapy", label: "Therapy", icon: Heart },
   { id: "guidance", label: "Counselling", icon: Users },
   { id: "programs", label: "Programs", icon: GraduationCap },
@@ -56,7 +56,7 @@ const categoryDescriptions: Record<string, React.ReactNode> = {
   ),
   assessments: (
    <>
-  Comprehensive clinical assessments for <strong>ADHD</strong>, <strong>Autism</strong>, <strong>Learning Disabilities</strong>, <strong>Anxiety</strong>, <strong>Depression</strong>, <strong>Stress</strong>, <strong>Addiction</strong>, <strong>Adult ADHD</strong>, <strong>Adult Autism</strong>, <strong>Personality Traits</strong>, and a wide range of other psychological & psychoeducational evaluations for <strong>Children</strong>, <strong>Adolescents</strong> and <strong>Adults</strong>.
+  Psychological, psychometric (such as <strong>IQ</strong>, <strong>SLD</strong>, <strong>Adult Autism</strong>, <strong>ADHD</strong>, <strong>Depression</strong>), developmental, and occupational therapy evaluations — covering <strong>Autism</strong>, <strong>Learning Disabilities</strong>, <strong>Anxiety</strong>, <strong>Stress</strong>, <strong>Addiction</strong>, <strong>Adult ADHD</strong>, <strong>Personality Traits</strong>, and psychoeducational evaluations for <strong>Children</strong>, <strong>Adolescents</strong> and <strong>Adults</strong>.
 </>
   ),
   therapy: (
@@ -373,7 +373,7 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                 <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-5">
                     <h2 className="text-3xl lg:text-4xl font-serif text-black leading-tight italic">
-                      Assessment HUB
+                      Assessments Hub
                     </h2>
                     <p className="text-green font-bold uppercase tracking-widest text-xs lg:text-sm mt-3">
                       Mapping Your Unique Blueprint

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { WhatsAppConsultationLink } from "@/components/whatsapp-consultation-link";
 import { Home, Search, ArrowRight } from "lucide-react";
+import { APPROVED_METRICS } from "@/lib/types";
 
 // Custom 404 page — soft-404 protection. Google treats a 200-with-empty content as a
 // "soft 404" and downgrades it; we want a real 404 with helpful navigation so users
@@ -15,10 +16,10 @@ export const metadata: Metadata = {
 };
 
 const topSections: { label: string; href: string; hint: string }[] = [
-  { label: "Our Services", href: "/services", hint: "28+ services for all ages" },
+  { label: "Our Services", href: "/services", hint: `${APPROVED_METRICS.servicesCount} services for all ages` },
   { label: "Conditions We Support", href: "/conditions", hint: "Autism, ADHD, LD, pain & more" },
   { label: "Our Specialists", href: "/specialists", hint: "Meet the team" },
-  { label: "Near Me", href: "/near-me", hint: "Locations across Bangalore" },
+  { label: "Areas We Serve", href: "/near-me", hint: "Locations across Bangalore" },
   { label: "All FAQs", href: "/faq", hint: "Every question answered" },
   { label: "How-To Guides", href: "/howto", hint: "Step-by-step preparation" },
   { label: "Glossary", href: "/glossary", hint: "Clinical terms explained" },

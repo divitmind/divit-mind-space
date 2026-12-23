@@ -14,7 +14,7 @@ interface PsychiatricConsultationViewProps {
 
 const serviceHubCategories = [
   { id: "all", label: "All Services", href: "/services", icon: null },
-  { id: "assessments", label: "Assessments HUB", href: "/services?category=assessments", icon: ClipboardCheck },
+  { id: "assessments", label: "Assessments Hub", href: "/services?category=assessments", icon: ClipboardCheck },
   { id: "therapy", label: "Therapy", href: "/services?category=therapy", icon: Heart },
   { id: "guidance", label: "Counselling", href: "/services?category=guidance", icon: Users },
   { id: "programs", label: "Programs", href: "/services?category=programs", icon: GraduationCap },

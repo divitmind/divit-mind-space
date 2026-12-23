@@ -17,11 +17,40 @@ const iconMap: Record<string, LucideIcon> = {
   Heart, Users, Brain, Shield, Sparkles, Clock
 };
 
-const defaultReasons = [
+interface AboutUsPhilosophyPoint {
+  title: string;
+  description: React.ReactNode;
+  icon: string;
+}
+
+const EXPERT_LED_CARE_DESCRIPTION: React.ReactNode = (
+  <>
+    Our <strong className="font-bold text-black">multidisciplinary</strong> team of{" "}
+    <strong className="font-bold text-black">
+      RCI-Licensed Clinical Psychologists, Psychiatrists, Special Educators, Speech and Occupational Therapists
+    </strong>
+    , and other <strong className="font-bold text-black">skilled professionals</strong> provides{" "}
+    <strong className="font-bold text-black">
+      holistic, compassionate, and neuro-affirming care
+    </strong>{" "}
+    across <strong className="font-bold text-black">all age groups</strong>.
+  </>
+);
+
+const HOLISTIC_DEVELOPMENT_DESCRIPTION: React.ReactNode = (
+  <>
+    <strong className="font-bold text-black">Holistic</strong> Care. From a{" "}
+    <strong className="font-bold text-black">complimentary</strong> initial consultation to{" "}
+    <strong className="font-bold text-black">comprehensive assessments</strong> and{" "}
+    <strong className="font-bold text-black">tailored therapies</strong>, every step of your plan is joined up.
+  </>
+);
+
+const defaultReasons: AboutUsPhilosophyPoint[] = [
   {
     icon: "Brain",
     title: "Expert-Led Care",
-    description: "Our team includes licensed psychologists, speech therapists, occupational therapists, and special educators."
+    description: EXPERT_LED_CARE_DESCRIPTION,
   },
   {
     icon: "Heart",
@@ -41,7 +70,7 @@ const defaultReasons = [
   {
     icon: "Sparkles",
     title: "Holistic Development",
-    description: "We address communication, motor skills, behavior, academics, and social skills together."
+    description: HOLISTIC_DEVELOPMENT_DESCRIPTION,
   },
   {
     icon: "Clock",
@@ -50,8 +79,18 @@ const defaultReasons = [
   }
 ];
 
-// Migration map: when Sanity still holds the old child-specific titles, swap to the new all-ages copy at render time
-const legacyTitleRemap: Record<string, { title: string; description: string; icon: string }> = {
+// Migration map: when Sanity still holds legacy titles or plain-text copy, swap to the approved copy at render time
+const legacyTitleRemap: Record<string, AboutUsPhilosophyPoint> = {
+  "Expert-Led Care": {
+    title: "Expert-Led Care",
+    description: EXPERT_LED_CARE_DESCRIPTION,
+    icon: "Brain",
+  },
+  "Holistic Development": {
+    title: "Holistic Development",
+    description: HOLISTIC_DEVELOPMENT_DESCRIPTION,
+    icon: "Sparkles",
+  },
   "Child-First Approach": {
     title: "Strength-Based, Neuro-Affirming Approach",
     description: "We focus on each individual's unique strengths, not just their challenges. Every plan is personalized, neuro-affirming, and tailored to your age and needs.",
@@ -77,7 +116,7 @@ const legacyTitleRemap: Record<string, { title: string; description: string; ico
 export function PhilosophySection({ data }: { data?: AboutUsPhilosophyData }) {
   const title = "Why Bangalore Families Choose Divit MindSpace";
   const description = data?.description || "What sets our center apart from other facilities in Bengaluru";
-  const rawPoints = data?.points || defaultReasons;
+  const rawPoints: AboutUsPhilosophyPoint[] = data?.points || defaultReasons;
   const points = rawPoints.map((p) => legacyTitleRemap[p.title] ?? p);
 
   return (
