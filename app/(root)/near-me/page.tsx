@@ -6,10 +6,11 @@ import { InlineCtaBlock } from "@/components/inline-cta-block";
 import { ArrowRight, MapPin } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Divit MindSpace Near Me | Bangalore Locations",
+  title: "Areas We Serve | Divit MindSpace Bangalore",
   description:
-    "Find Divit MindSpace services near you — Sarjapur Road, Kasavanahalli, HSR Layout, Bellandur, Koramangala, Whitefield. Clinical assessments, therapy, counseling, and physiotherapy.",
+    "Our Sarjapur centre welcomes families from all over Bangalore — Sarjapur Road, Kasavanahalli, HSR Layout, Bellandur, Koramangala, Whitefield. Clinical assessments, therapy, counseling, psychiatric consultations, and physiotherapy.",
   keywords: [
+    "Divit MindSpace areas we serve",
     "Divit MindSpace near me",
     "therapy center near me Bangalore",
     "mental health near Sarjapur Road",
@@ -21,15 +22,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${SITE_URL}/near-me`,
-    title: "Divit MindSpace Near Me | Bangalore Locations",
-    description: "Find Divit MindSpace services across Bangalore neighborhoods.",
-    images: [{ url: "/divit-mindspace-logo.png", width: 1200, height: 630, alt: "Divit MindSpace near me" }],
+    title: "Areas We Serve | Divit MindSpace Bangalore",
+    description: "Our Sarjapur centre welcomes families from all over Bangalore.",
+    images: [{ url: "/divit-mindspace-logo.png", width: 1200, height: 630, alt: "Divit MindSpace areas we serve" }],
     siteName: "Divit MindSpace",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Divit MindSpace Near Me",
-    description: "Find Divit MindSpace services across Bangalore.",
+    title: "Areas We Serve | Divit MindSpace",
+    description: "Our Sarjapur centre welcomes families from all over Bangalore.",
     images: ["/divit-mindspace-logo.png"],
   },
   robots: { index: true, follow: true },
@@ -45,15 +46,15 @@ export default function NearMeIndex() {
         "@id": `${pageUrl}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Near Me", item: pageUrl },
+          { "@type": "ListItem", position: 2, name: "Areas We Serve", item: pageUrl },
         ],
       },
       {
         "@type": "CollectionPage",
         "@id": `${pageUrl}#collection`,
         url: pageUrl,
-        name: "Divit MindSpace — Near Me",
-        description: "Neighborhood landing pages for Divit MindSpace across Bangalore.",
+        name: "Divit MindSpace — Areas We Serve",
+        description: "Our Sarjapur centre welcomes families from all over Bangalore.",
         inLanguage: SITE_LANGUAGE,
         isPartOf: { "@id": WEBSITE_ID },
         about: ORGANIZATION_REF,
@@ -85,7 +86,7 @@ export default function NearMeIndex() {
             <nav className="flex items-center gap-2 text-sm text-green/60">
               <Link href="/" className="hover:text-green transition-colors">Home</Link>
               <span>/</span>
-              <span className="text-green font-medium">Near Me</span>
+              <span className="text-green font-medium">Areas We Serve</span>
             </nav>
           </div>
         </div>
@@ -101,11 +102,10 @@ export default function NearMeIndex() {
                 className="text-4xl md:text-5xl lg:text-6xl font-serif text-black mb-6 leading-tight italic"
                 style={{ fontFamily: "'Cormorant Garamond', 'Georgia', serif" }}
               >
-                Divit MindSpace Near Me
+                Areas We Serve
               </h1>
               <p className="text-lg text-black/70 max-w-2xl mx-auto font-medium">
-                Pick your neighborhood — our Kasavanahalli center (off Sarjapur Road) serves
-                families across Bangalore.
+                Our Sarjapur centre welcomes families from all over Bangalore.
               </p>
             </div>
           </div>

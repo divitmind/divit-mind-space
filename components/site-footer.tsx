@@ -14,7 +14,7 @@ import type { SiteSettings } from "@/lib/types";
 const quickLinks = [
     { label: "About Us", href: "/about-us" },
     { label: "Our Specialists", href: "/specialists" },
-    { label: "Near Me", href: "/near-me" },
+    { label: "Areas We Serve", href: "/near-me" },
     { label: "Conditions", href: "/conditions" },
     { label: "Compare", href: "/compare" },
     { label: "How-To Guides", href: "/howto" },
@@ -115,7 +115,11 @@ interface SiteFooterProps {
 export function SiteFooter({ siteSettings }: SiteFooterProps) {
     // Use Sanity data with fallbacks
     const socialLinksData = siteSettings?.socialLinks;
-    const quickLinksData = siteSettings?.navigation?.quickLinks || quickLinks;
+    const quickLinksData = (siteSettings?.navigation?.quickLinks || quickLinks).map((link) =>
+        link.href === "/near-me" || link.label.trim().toLowerCase() === "near me"
+            ? { ...link, label: "Areas We Serve" }
+            : link
+    );
     const footerContent = siteSettings?.footer;
 
     // Contact info with explicit fallbacks (Sanity has flat strings, fallback has nested objects)
@@ -149,7 +153,7 @@ export function SiteFooter({ siteSettings }: SiteFooterProps) {
                             Bangalore&apos;s Leading Center for Mental Health, Neurodevelopment & Physiotherapy
                         </p>
                         <p className="text-[13px] text-black/75 font-medium leading-relaxed max-w-[360px] mb-6">
-                            Offering expert <strong className="font-bold text-black">clinical assessments, specialized therapies,</strong> <strong className="font-bold text-black">professional counselling, psychiatric consultations, and specialized educational support</strong> for all age groups. We provide <strong className="font-bold text-black">neuro-affirming, holistic</strong> care through speech, occupational, behavioural, cognitive and play therapy, group sessions, special education, NIOS support, and physiotherapy. Our services cater to <strong className="font-bold text-black">children, teenagers, adults and geriatric</strong> mental health across autism, ADHD, learning difficulties, anxiety, depression, stress, OCD and personality-related concerns, along with early intervention, school readiness, and neurodivergent teen programs.
+                            Offering expert <strong className="font-bold text-black">clinical assessments, specialized therapies, professional counselling, psychiatric consultations, and educational support</strong> for all age groups. Guided by the <strong className="font-bold text-black">science of neuroplasticity</strong>, we provide <strong className="font-bold text-black">holistic, compassionate, and neuro-affirming care</strong> through speech, occupational, behavioural, cognitive and play therapy, group sessions, special education, NIOS support, and physiotherapy. Our services cater to <strong className="font-bold text-black">children, teenagers, adults, and geriatric</strong>, addressing <strong className="font-bold text-black">autism, ADHD, learning difficulties, anxiety, depression, stress, OCD, and personality-related concerns</strong>, alongside early intervention, school readiness, and neurodivergent teen programs.
                         </p>
                         {/* Credential line — Indian YMYL trust signal. RCI regulates clinical
                             psychologists; NCAHP covers speech, OT, and allied-health staff. */}
@@ -312,12 +316,6 @@ export function SiteFooter({ siteSettings }: SiteFooterProps) {
                         </Link>
                         <Link href="/medical-disclaimer" className="text-[10px] text-black/30 font-bold uppercase tracking-widest hover:text-green transition-colors">
                             Medical Disclaimer
-                        </Link>
-                        <Link href="/sitemap.xml" className="text-[10px] text-black/30 font-bold uppercase tracking-widest hover:text-green transition-colors">
-                            Sitemap
-                        </Link>
-                        <Link href="/llms.txt" className="text-[10px] text-black/30 font-bold uppercase tracking-widest hover:text-green transition-colors">
-                            llms.txt
                         </Link>
                     </div>
                 </div>

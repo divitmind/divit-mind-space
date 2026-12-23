@@ -9,7 +9,7 @@ import { ExplorePivotsSection } from "@/components/homepage/explore-pivots-secti
 import { sanityFetch } from "@/sanity/lib/live";
 import { TOP_REVIEWS_QUERY, THERAPY_SERVICES_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
 import { ReviewsQueryResult, ServicesQueryResult } from "@/sanity/types";
-import type { SiteSettings, FAQ } from "@/lib/types";
+import { APPROVED_METRICS, type SiteSettings, type FAQ } from "@/lib/types";
 import {
   ORGANIZATION_REF,
   SITE_URL,
@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Divit MindSpace | Nurtured Minds, Independent Lives",
   description:
-    "Bangalore’s leading center for Mental Health, Neurodevelopment & Physiotherapy, serving children, teens, and adults. Located off Sarjapur Road (Kasavanahalli), we provide expert Clinical Assessments and therapies including Speech Therapy, Occupational Therapy, ABA, Pediatric & Adult Physiotherapy, CBT, and Special Education.",
+    "Divit MindSpace is a multidisciplinary mental health, neurodevelopment, and learning center in Bengaluru that supports children, teens, adults, and families through assessments (such as IQ, SLD, Adult Autism, ADHD, Depression), therapy, counseling, psychiatric consultations, special education, and physiotherapy.",
   keywords: [
     "mental health Bangalore",
     "neurodevelopmental care Bangalore",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     url: "https://divitmindspace.com",
     title: "Divit MindSpace | Leading Center for Mental Health & Neurodevelopment",
     description:
-      "Bangalore’s leading center for Mental Health, Neurodevelopment & Physiotherapy. Supporting children, teens, and adults with clinical excellence off Sarjapur Road (Kasavanahalli).",
+      "Multidisciplinary mental health, neurodevelopment, and learning center in Bengaluru supporting children, teens, adults, and families with assessments, therapy, counseling, psychiatric consultations, special education, and physiotherapy.",
     images: [
       {
         url: "/divit-mindspace-logo.png",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Divit MindSpace | Mental Health & Neurodevelopment",
     description:
-      "Expert clinical assessments, physiotherapy, and 21+ evidence-based services for all ages off Sarjapur Road (Kasavanahalli).",
+      `Expert assessments, psychiatric consultations, physiotherapy, and ${APPROVED_METRICS.servicesCount} services for all ages off Sarjapur Road (Kasavanahalli).`,
     images: ["/divit-mindspace-logo.png"],
   },
   robots: {
@@ -89,7 +89,7 @@ const websiteJsonLd = {
   inLanguage: SITE_LANGUAGE,
   publisher: ORGANIZATION_REF,
   description:
-    "Bangalore's leading center for Mental Health, Neurodevelopment & Physiotherapy. Divit MindSpace provides expert-led Clinical Assessments, Professional Counseling, Speech Therapy, Occupational Therapy, Special Education, NIOS Support, and Physiotherapy for children, teens, and adults off Sarjapur Road (Kasavanahalli).",
+    "Divit MindSpace is a multidisciplinary mental health, neurodevelopment, and learning center in Bengaluru that supports children, teens, adults, and families through psychological, psychometric (such as IQ, SLD, Adult Autism, ADHD, Depression), developmental, and occupational therapy evaluations, therapy, counselling, psychiatric consultations, special education, social skills programs, physiotherapy, and community outreach including early-intervention awareness workshops, webinars, parent empowerment, and school and educator programs.",
   potentialAction: {
     "@type": "SearchAction",
     target: {

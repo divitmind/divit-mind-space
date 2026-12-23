@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { JobCard } from "./job-card";
 import { Briefcase, Users, GraduationCap, Heart } from "lucide-react";
 import type { CareerListItem } from "@/sanity/types";
+import { APPROVED_METRICS } from "@/lib/types";
 
 // Department categories with icons
 const departmentCategories = [
@@ -146,7 +147,7 @@ export function CareersPage({ jobs }: CareersPageProps) {
                 },
                 {
                   title: "Neuro-Affirming Care",
-                  desc: "We practice a strengths-based, neuro-affirming approach across 28+ services—celebrating individual differences through evidence-based excellence.",
+                  desc: `We practice a strengths-based, neuro-affirming approach across ${APPROVED_METRICS.servicesCount} services—celebrating individual differences through evidence-based excellence.`,
                 },
                 {
                   title: "Continuous Learning",
