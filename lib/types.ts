@@ -28,7 +28,7 @@ export interface TrustMetrics {
 export const APPROVED_METRICS: TrustMetrics & { approach: string } = {
   familiesCount: "200+",
   specialistsCount: "10+",
-  servicesCount: "21+",
+  servicesCount: "30",
   googleRating: "4.9 / 5",
   googleReviewsUrl: "",
   approach: "Holistic Family Approach",

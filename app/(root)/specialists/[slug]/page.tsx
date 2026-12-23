@@ -349,7 +349,7 @@ const treatedConditions = explicitConditionEntries
                         "'Cormorant Garamond', 'Georgia', serif",
                     }}
                   >
-                    About {data.name.split(" ")[0]}
+                    About <strong className="font-bold">{data.name}</strong>
                   </h2>
 
                   <div className="prose prose-lg text-black/70 font-medium max-w-none">

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import ServicesPage from "@/components/services/services-page";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ALL_SERVICES_QUERY, SITE_SETTINGS_QUERY } from "@/sanity/lib/queries";
-import type { SiteSettings } from "@/lib/types";
+import { APPROVED_METRICS, type SiteSettings } from "@/lib/types";
 import { ORGANIZATION_REF, SITE_URL, SITE_LANGUAGE, WEBSITE_ID } from "@/lib/seo";
 
 // Force dynamic rendering - always fetch fresh data from Sanity
@@ -12,14 +12,14 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Our Services | Divit MindSpace Bangalore",
   description:
-    "Explore the full catalog at Divit MindSpace — Clinical Assessments, Therapies, Counseling, Special Education, NIOS Support, Teacher & Parent Training, Physiotherapy (Pain Management, Post-Surgical Rehab, Sports Injuries, Assistive Devices, Wheelchair Training), and Customized Workshops. Off Sarjapur Road (Kasavanahalli), Bangalore.",
+    "Explore the full catalog at Divit MindSpace — Psychological, psychometric (IQ, SLD, Adult Autism, ADHD, Depression), developmental and OT evaluations, Psychiatric Consultations, Therapies, Counseling, Special Education, NIOS Support, Social Skills Programs, Physiotherapy, and Customized Workshops. Off Sarjapur Road (Kasavanahalli), Bangalore.",
   alternates: { canonical: `${SITE_URL}/services` },
   openGraph: {
     type: "website",
     url: `${SITE_URL}/services`,
     title: "Our Services | Divit MindSpace Bangalore",
     description:
-      "Clinical Assessments, Therapies, Counseling, Special Education, NIOS Support, Training Programs, Physiotherapy, and Customized Workshops — for all ages.",
+      "Assessments, Psychiatric Consultations, Therapies, Counseling, Special Education, NIOS Support, Training Programs, Physiotherapy, and Customized Workshops — for all ages.",
     images: [{ url: "/divit-mindspace-logo.png", width: 1200, height: 630, alt: "Divit MindSpace Services" }],
     siteName: "Divit MindSpace",
   },
@@ -38,7 +38,7 @@ const servicesFaqs = [
   {
     question: "What categories of services does Divit MindSpace offer?",
     answer:
-      "Divit MindSpace organizes its 28+ services into five categories: Assessments Hub (psychometric, psychoeducational, condition-specific), Therapy (speech, occupational, behavioral, cognitive, play, sensory integration, group, Brain Gym), Guidance (counseling and family support), Programs (early intervention, special education, NIOS, school readiness, certificate and diploma courses), and Physiotherapy (pain management, post-surgical rehab, sports injury, assistive devices, wheelchair training).",
+      `Divit MindSpace organizes its ${APPROVED_METRICS.servicesCount} services into five categories: Assessments Hub (psychological, psychometric such as IQ, SLD, Adult Autism, ADHD, Depression, developmental, occupational therapy evaluations, and psychiatric consultations), Therapy (speech, occupational, behavioral, cognitive, play, sensory integration, group, Brain Gym), Counselling (counseling and family support), Programs (early intervention, special education, social skills programs, NIOS, school readiness, certificate and diploma courses), and Physiotherapy (pain management, post-surgical rehab, sports injury, assistive devices, wheelchair training).`,
   },
   {
     question: "Do I need a referral to book a service at Divit MindSpace?",

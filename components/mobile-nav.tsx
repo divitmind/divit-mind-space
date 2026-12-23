@@ -24,7 +24,7 @@ import { WhatsAppConsultationLink } from "@/components/whatsapp-consultation-lin
 import { cn } from "@/lib/utils";
 
 const serviceGroups = [
-  { label: "Assessments HUB", href: "/services?category=assessments", icon: FileText },
+  { label: "Assessments Hub", href: "/services?category=assessments", icon: FileText },
   { label: "Therapy", href: "/services?category=therapy", icon: Heart },
   { label: "Counselling", href: "/services?category=guidance", icon: Users },
   { label: "Programs", href: "/services?category=programs", icon: GraduationCap },
@@ -141,7 +141,7 @@ export function MobileNav() {
                     Conditions We Support
                   </MobileLink>
                   <MobileLink href="/near-me" setOpen={setOpen} icon={<MapPin className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Near Me
+                    Areas We Serve
                   </MobileLink>
                   <MobileLink href="/faq" setOpen={setOpen} icon={<BookOpen className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
                     All FAQs

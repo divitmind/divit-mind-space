@@ -15,7 +15,7 @@ const DEFAULT_ROLLING_AUDIENCES = ["CHILD'S", "TEEN'S", "ADULT'S", "FAMILY'S"];
 const DEFAULT_ROLLING_SCHOOLS = ["TISB", "Jyoti Nivas College", "Leading Pre-Schools", "Community Centers"];
 const DEFAULT_HERO_DESCRIPTION = "Bangalore's leading center for mental health, neurodevelopment, and physiotherapy. Expert clinical assessments, professional counseling, and specialized education for all ages.";
 const DEFAULT_CTA_PRIMARY = "Book a Free Consultation";
-const DEFAULT_CTA_SECONDARY = "Host a Free Workshop";
+const DEFAULT_CTA_SECONDARY = "Host a Workshop";
 const DEFAULT_METRICS = {
   familiesCount: "200+",
   specialistsCount: "10+",
@@ -29,7 +29,11 @@ export function HeroSection({ siteSettings }: HeroSectionProps) {
   const rollingSchools = siteSettings?.homepage?.rollingSchools?.length ? siteSettings.homepage.rollingSchools : DEFAULT_ROLLING_SCHOOLS;
   const heroDescription = siteSettings?.homepage?.heroDescription || DEFAULT_HERO_DESCRIPTION;
   const ctaPrimary = siteSettings?.homepage?.ctaPrimary || DEFAULT_CTA_PRIMARY;
-  const ctaSecondary = siteSettings?.homepage?.ctaSecondary || DEFAULT_CTA_SECONDARY;
+  const rawCtaSecondary = siteSettings?.homepage?.ctaSecondary || DEFAULT_CTA_SECONDARY;
+  const ctaSecondary =
+    rawCtaSecondary.trim().toLowerCase() === "host a free workshop"
+      ? "Host a Workshop"
+      : rawCtaSecondary;
   const metrics = {
     familiesCount: siteSettings?.metrics?.familiesCount || DEFAULT_METRICS.familiesCount,
     specialistsCount: siteSettings?.metrics?.specialistsCount || DEFAULT_METRICS.specialistsCount,
