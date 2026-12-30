@@ -131,13 +131,13 @@ export function ExplorePivotsSection() {
                 </h3>
               </div>
 
-              <div className="flex items-center justify-between gap-4 mb-5">
-                <p className="text-sm text-black/60 leading-relaxed">We welcome families from all over Bangalore.</p>
+              <div className="flex items-center justify-between gap-3 sm:gap-4 mb-5">
+                <p className="text-[13px] sm:text-sm text-black/60 leading-relaxed">We welcome families from all over Bangalore.</p>
                 <a
                   href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#7A9A7D]/40 bg-white text-sm font-semibold text-[#5F7F62] hover:bg-[#7A9A7D] hover:text-white hover:border-[#7A9A7D] transition-all"
+                  className="shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full border border-[#7A9A7D]/40 bg-white text-[13px] sm:text-sm font-semibold text-[#5F7F62] hover:bg-[#7A9A7D] hover:text-white hover:border-[#7A9A7D] transition-all"
                 >
                   <Navigation className="w-4 h-4" /> Locate us
                 </a>

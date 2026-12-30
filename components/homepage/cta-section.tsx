@@ -6,28 +6,28 @@ import { cn } from "@/lib/utils";
 
 export function CtaSection({ className }: { className?: string }) {
     return (
-        <section className={cn("pt-2 pb-2 lg:pt-4 lg:pb-4 bg-[#FDFBF7] px-4", className)}>
+        <section className={cn("pt-2 pb-2 lg:pt-4 lg:pb-4 bg-[#FDFBF7] md:px-4", className)}>
             <div className="container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="max-w-5xl mx-auto bg-white rounded-[2rem] md:rounded-[2.5rem] border border-black/5 p-6 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12 shadow-2xl shadow-black/[0.03]"
+                    className="max-w-5xl mx-auto bg-white rounded-[1.5rem] md:rounded-[2.5rem] border border-black/5 px-4 py-4 md:p-12 flex flex-row items-center justify-between gap-3 md:gap-12 shadow-2xl shadow-black/[0.03]"
                 >
-                    <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-center md:text-left">
+                    <div className="flex min-w-0 items-center md:gap-8 text-left">
                         {/* Text Wording */}
                         <div className="flex-1">
-                            <h2 className="text-xl lg:text-3xl font-serif italic text-black mb-1 lg:mb-2" style={{ fontFamily: "'Cormorant Garamond', 'Georgia', serif" }}>
+                            <h2 className="text-xl lg:text-3xl font-serif italic text-black mb-0.5 md:mb-1 lg:mb-2" style={{ fontFamily: "'Cormorant Garamond', 'Georgia', serif" }}>
                                 Not ready to book?
                             </h2>
-                            <p className="text-black/60 font-medium text-[13px] md:text-base">
-                                Message us on WhatsApp. Ask us anything, we&apos;re here to help.
+                            <p className="text-black/60 font-medium text-xs min-[380px]:text-[13px] md:text-base">
+                                Message us on WhatsApp.<span className="hidden md:inline"> Ask us anything, we&apos;re here to help.</span>
                             </p>
                         </div>
                     </div>
 
-                    <WhatsAppConsultationLink className="dm-pill-button dm-pill-button-primary w-full md:w-auto md:scale-110 whitespace-nowrap">
+                    <WhatsAppConsultationLink className="dm-pill-button dm-pill-button-primary shrink-0 whitespace-nowrap max-md:!px-3.5 max-md:!py-2.5 max-md:!gap-1.5 max-md:!text-[13px] md:scale-110">
                         <svg
                             className="w-5 h-5"
                             viewBox="0 0 24 24"

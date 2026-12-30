@@ -45,7 +45,7 @@ export function SiteHeader() {
           <div className={cn("pointer-events-auto backdrop-blur-2xl border-b border-black/5 transition-[background-color,box-shadow] duration-300", compact ? "bg-white/95 shadow-md shadow-black/5" : "bg-white/80")}>
             <div className={cn("container mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between transition-[height] duration-300 ease-out", compact ? "h-[47px] md:h-[51px]" : "h-14 md:h-16")}>
                 <Link href="/" onClick={handleLogoClick} className="flex items-center gap-3 transition-all hover:opacity-80 active:scale-95 group">
-                    <div className={cn("relative transition-all duration-300 ease-out group-hover:rotate-6", compact ? "size-9 lg:size-10" : "size-10 lg:size-12")}>
+                    <div className={cn("relative transition-all duration-300 ease-out group-hover:rotate-6", compact ? "size-8 md:size-9 lg:size-10" : "size-10 lg:size-12")}>
                         <Image
                             src="/divit-mindspace-logo.png"
                             alt="Divit MindSpace Logo"
@@ -65,7 +65,7 @@ export function SiteHeader() {
                     <Link
                         href="/about-us#specialists"
                         onClick={handleSpecialistsClick}
-                        className={cn("inline-flex items-center justify-center md:gap-2 rounded-full border-2 border-[#7A9A7D] px-4 md:px-6 text-xs md:text-[10px] font-medium md:font-bold tracking-wide md:tracking-[0.15em] text-[#7A9A7D] shadow-md shadow-[#7A9A7D]/10 hover:bg-[#7A9A7D] hover:text-white hover:shadow-lg hover:shadow-[#7A9A7D]/20 transition-all duration-300 group active:scale-95", compact ? "h-8 md:h-9" : "h-8 md:h-11")}
+                        className={cn("inline-flex items-center justify-center md:gap-2 rounded-full border-2 border-[#7A9A7D] md:px-6 md:text-[10px] font-medium md:font-bold tracking-wide md:tracking-[0.15em] text-[#7A9A7D] shadow-md shadow-[#7A9A7D]/10 hover:bg-[#7A9A7D] hover:text-white hover:shadow-lg hover:shadow-[#7A9A7D]/20 transition-all duration-300 group active:scale-95", compact ? "h-7 px-3 text-[11px] md:h-9" : "h-8 px-4 text-xs md:h-11")}
                     >
                         <Users className="hidden xl:block w-4 h-4 group-hover:scale-110 transition-transform" />
                         <span className="hidden xl:inline uppercase">Meet Our Specialists</span>
@@ -73,7 +73,7 @@ export function SiteHeader() {
                     </Link>
 
                     <div className="xl:hidden">
-                        <MobileNav />
+                        <MobileNav compact={compact} />
                     </div>
                 </div>
             </div>
