@@ -41,7 +41,7 @@ const popularServices = [
   { label: "Assessments",          href: "/services/psychoeducational-assessments" },
 ];
 
-export function MobileNav() {
+export function MobileNav({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = React.useState(false);
   const pathname = usePathname();
 
@@ -55,7 +55,7 @@ export function MobileNav() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="xl:hidden text-black/60 hover:bg-green/5 transition-colors h-12 w-12 rounded-full border border-black/5">
+        <Button variant="ghost" size="icon" className={cn("xl:hidden text-black/60 hover:bg-green/5 transition-all duration-300 rounded-full border border-black/5", compact ? "h-9 w-9" : "h-12 w-12")}>
           <Menu className="h-6 w-6" />
           <span className="sr-only">Toggle menu</span>
         </Button>
