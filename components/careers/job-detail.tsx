@@ -34,7 +34,7 @@ export function JobDetail({ job }: JobDetailProps) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl p-6 border border-green/10 sticky top-8">
+            <div className="bg-white rounded-xl p-6 border border-green/10 sticky top-20">
               <div className="space-y-6">
                 {job.location && job.location.length > 0 && (
                   <div>

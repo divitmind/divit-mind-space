@@ -179,7 +179,7 @@ export function CareersPage({ jobs }: CareersPageProps) {
       </section>
 
       {/* Department Tabs - matching homepage rhythm */}
-      <section className="py-4 bg-[#FDFBF7] sticky top-20 z-40 border-y border-black/5 backdrop-blur-md bg-[#FDFBF7]/90">
+      <section className="py-4 bg-[#FDFBF7] sticky top-12 md:top-[52px] z-40 border-y border-black/5 backdrop-blur-md bg-[#FDFBF7]/90">
         <div className="container mx-auto px-4 relative">
           {/* Mobile Scroll Indicator */}
           <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#FDFBF7] via-[#FDFBF7]/80 to-transparent z-10 pointer-events-none md:hidden" />

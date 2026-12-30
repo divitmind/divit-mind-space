@@ -30,7 +30,7 @@ const CATEGORIES = [
 const defaultGames: Partial<ExtendedMindGymItem>[] = [
   {
     title: "Pulse Check",
-    slug: { current: "pulse-check", _type: "slug" } as any,
+    slug: { current: "pulse-check", _type: "slug" } as unknown as ExtendedMindGymItem["slug"],
     focusArea: "Processing Speed",
     ageGroup: "All Ages",
     shortDescription: "A high-precision test of your Neural Processing Speed. Measure the millisecond gap between visual stimulus and motor response to track your Brain-Motor Efficiency.",
@@ -39,7 +39,7 @@ const defaultGames: Partial<ExtendedMindGymItem>[] = [
   },
   {
     title: "Schulte Table",
-    slug: { current: "schulte-table", _type: "slug" } as any,
+    slug: { current: "schulte-table", _type: "slug" } as unknown as ExtendedMindGymItem["slug"],
     focusArea: "Visual Scanning & Focus",
     ageGroup: "All Ages",
     shortDescription: "Find numbers 1 to 25 in sequence while maintaining a central gaze. Train your Peripheral Vision and Selective Attention—the gold-standard benchmark for speed-reading.",
@@ -48,7 +48,7 @@ const defaultGames: Partial<ExtendedMindGymItem>[] = [
   },
   {
     title: "Stroop Test",
-    slug: { current: "stroop-test", _type: "slug" } as any,
+    slug: { current: "stroop-test", _type: "slug" } as unknown as ExtendedMindGymItem["slug"],
     focusArea: "Cognitive Flexibility",
     ageGroup: "Teens & Adults",
     shortDescription: "Identify the ink color while suppressing the impulse to read the word. Measure your Inhibition Control and Conflict Resolution by calculating your 'Stroop Interference'.",
@@ -57,7 +57,7 @@ const defaultGames: Partial<ExtendedMindGymItem>[] = [
   },
   {
     title: "Neural Fusion",
-    slug: { current: "neural-fusion", _type: "slug" } as any,
+    slug: { current: "neural-fusion", _type: "slug" } as unknown as ExtendedMindGymItem["slug"],
     focusArea: "Strategic Planning",
     ageGroup: "Teens & Adults",
     shortDescription: "A logic-based synthesis game that builds Pattern Recognition and Long-Term Strategic Planning. Calculate multiple future states in a constrained environment.",
@@ -66,7 +66,7 @@ const defaultGames: Partial<ExtendedMindGymItem>[] = [
   },
   {
     title: "Mindful Paths",
-    slug: { current: "mindful-paths", _type: "slug" } as any,
+    slug: { current: "mindful-paths", _type: "slug" } as unknown as ExtendedMindGymItem["slug"],
     focusArea: "Spatial Reasoning",
     ageGroup: "All Ages",
     shortDescription: "A meditative spatial puzzle requiring you to manipulate geometry to align paths. Challenges the parietal lobe's ability to process and visualize 2D relationships.",
@@ -93,6 +93,7 @@ export function MindGymPage({ initialGames }: MindGymPageProps) {
       // First visit ever
       localStorage.setItem("divit-mind-streak", "1");
       localStorage.setItem("divit-last-played", today);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the streak lives in localStorage, which only exists in the browser
       setStreak(1);
     } else {
       const currentStreak = parseInt(savedStreak);
@@ -251,7 +252,7 @@ export function MindGymPage({ initialGames }: MindGymPageProps) {
       </section>
 
       {/* Targeted Games sticky nav */}
-      <section className="py-4 md:py-6 border-y border-black/5 bg-[#FAF9F5]/90 sticky top-0 z-40 backdrop-blur-xl shadow-sm">
+      <section className="py-4 md:py-6 border-y border-black/5 bg-[#FAF9F5]/90 relative z-40 backdrop-blur-xl shadow-sm">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-4 shrink-0">
@@ -288,7 +289,7 @@ export function MindGymPage({ initialGames }: MindGymPageProps) {
       </section>
 
       {/* Game floor */}
-      <section id="gym-floor" className="py-6 md:py-8 lg:py-10">
+      <section id="gym-floor" className="scroll-mt-12 py-6 md:py-8 lg:py-10">
         <div className="container mx-auto px-4">
           <motion.div 
             layout

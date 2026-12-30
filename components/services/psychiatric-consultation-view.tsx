@@ -152,7 +152,7 @@ export function PsychiatricConsultationView({
       {/* 3 & 4: Search Bar & Service Category Navigation Tabs (Assessments Hub Layout) */}
       <section
         id="category-tabs"
-        className="py-4 bg-[#FDFBF7] sticky top-20 z-40 border-y border-black/5 shadow-sm shadow-black/5"
+        className="py-4 bg-[#FDFBF7] relative z-40 border-y border-black/5 shadow-sm shadow-black/5"
       >
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center justify-center gap-4">

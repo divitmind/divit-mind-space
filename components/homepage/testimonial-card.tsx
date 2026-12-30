@@ -16,6 +16,8 @@ interface TestimonialCardProps {
   quote: string;
   initial: string;
   className?: string;
+  /** Quieter card for the homepage carousel. The Reviews page uses the default. */
+  compact?: boolean;
 }
 
 function GoogleBadge() {
@@ -42,7 +44,7 @@ function StarsRow() {
   );
 }
 
-export function TestimonialCard({ name, role, quote, initial, className }: TestimonialCardProps) {
+export function TestimonialCard({ name, role, quote, initial, className, compact = false }: TestimonialCardProps) {
   const quoteRef = useRef<HTMLParagraphElement>(null);
   const [isTruncated, setIsTruncated] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -58,24 +60,40 @@ export function TestimonialCard({ name, role, quote, initial, className }: Testi
       <div
         className={cn(
           "relative w-[min(300px,calc(100vw-2rem))] sm:w-[380px] shrink-0 rounded-[1.5rem] lg:rounded-[2rem] bg-white p-6 lg:p-8 shadow-sm hover:shadow-xl hover:shadow-green/5 transition-all duration-500 border border-black/5 group",
+          compact && "flex flex-col",
           className
         )}
       >
         {/* Google Verified Badge (SVG) */}
-        <div className="absolute top-6 right-6 lg:top-8 lg:right-8">
-          <GoogleBadge />
-        </div>
+        {!compact && (
+          <div className="absolute top-6 right-6 lg:top-8 lg:right-8">
+            <GoogleBadge />
+          </div>
+        )}
 
         <StarsRow />
 
         <div className="mb-6">
           <p
             ref={quoteRef}
-            className="text-black/60 leading-relaxed max-h-[100px] overflow-hidden font-medium text-sm italic"
+            className={cn(
+              "text-black/60 leading-relaxed max-h-[100px] overflow-hidden font-medium text-sm italic",
+              compact && "max-h-none line-clamp-4"
+            )}
           >
             {quote.replace(/^["'“”‘’\s]+|["'“”‘’\s]+$/g, '')}
           </p>
-          {isTruncated && (
+          {isTruncated && compact && (
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              aria-label={`Read more from ${name}`}
+              className="mt-2 py-1 text-sm font-semibold text-[#4A6B53] underline decoration-1 decoration-[#4A6B53]/40 underline-offset-4 hover:decoration-[#4A6B53] active:decoration-[#4A6B53] transition-colors cursor-pointer"
+            >
+              Read more
+            </button>
+          )}
+          {isTruncated && !compact && (
             <button
               type="button"
               onClick={() => setModalOpen(true)}
@@ -91,8 +109,8 @@ export function TestimonialCard({ name, role, quote, initial, className }: Testi
           )}
         </div>
 
-        <div className="flex items-center gap-3 pt-4 border-t border-black/5">
-          <div className="h-12 w-12 rounded-full bg-green/5 text-green flex items-center justify-center font-serif italic text-xl border border-green/10">
+        <div className={cn("flex items-center gap-3 pt-4 border-t border-black/5", compact && "mt-auto")}>
+          <div className={cn("h-12 w-12 rounded-full bg-green/5 text-green flex items-center justify-center font-serif italic text-xl border border-green/10", compact && "shrink-0")}>
             {initial}
           </div>
           <div>

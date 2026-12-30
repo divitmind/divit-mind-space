@@ -80,6 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Condition-vs-Condition comparison pages — "is it X or Y?" queries.
   const comparisonRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/compare`, lastModified: siteLastMod, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE_URL}/compare/stress-anxiety-or-depression`, lastModified: siteLastMod, changeFrequency: "monthly", priority: 0.7 },
     ...COMPARISON_PAIRS.map((p) => ({
       url: `${BASE_URL}/compare/${p.slug}`,
       lastModified: siteLastMod,

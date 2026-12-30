@@ -1,60 +1,44 @@
-"use client";
+import type { SiteSettings } from "@/lib/types";
 
-import { motion } from "motion/react";
+const DEFAULT_PLACES = ["TISB", "Jyoti Nivas College", "Leading Pre-Schools", "Community Centers"];
 
-export function TrustStrip() {
+interface TrustStripProps {
+  siteSettings?: SiteSettings | null;
+}
+
+export function TrustStrip({ siteSettings }: TrustStripProps) {
+  const places = siteSettings?.homepage?.rollingSchools?.length
+    ? siteSettings.homepage.rollingSchools
+    : DEFAULT_PLACES;
+
+  // Rendered twice for a seamless loop; the copy is hidden from screen readers.
+  const renderPlaces = (isCopy: boolean) => (
+    <ul
+      aria-hidden={isCopy || undefined}
+      className="flex shrink-0 min-w-full items-center justify-around animate-marquee [--duration:30s] [--gap:0px] group-hover:[animation-play-state:paused]"
+    >
+      {places.map((place) => (
+        <li key={place} className="flex items-center whitespace-nowrap">
+          <span className="px-6 lg:px-8 text-[13px] font-bold text-black/60 tracking-wider uppercase">{place}</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-[#7A9A7D] opacity-60" />
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
-    <section className="bg-white border-y border-gray-100 py-6 overflow-hidden">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex-shrink-0 text-center md:text-left">
-            <h3 className="text-sm font-bold text-green tracking-tight">
-              Empowering educators to build<br className="hidden md:block" />
-              <span className="text-purple">truly inclusive classrooms.</span>
-            </h3>
-          </div>
-          
-          <div className="flex-1 w-full overflow-hidden relative">
-            {/* Gradient masks for smooth fading on edges */}
-            <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-white to-transparent z-10 hidden md:block"></div>
-            <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-white to-transparent z-10 hidden md:block"></div>
-            
-            <div className="flex items-center gap-8 md:gap-12 animate-marquee whitespace-nowrap">
-              <span className="text-sm font-semibold text-gray-400 uppercase tracking-widest">Trusted By:</span>
-              <span className="text-base font-bold text-green/80">TISB</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-green/20"></span>
-              <span className="text-base font-bold text-green/80">Jyoti Nivas College</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-green/20"></span>
-              <span className="text-base font-bold text-green/80">Pre-Schools</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-green/20"></span>
-              <span className="text-base font-bold text-green/80">Community Centers</span>
-              
-              {/* Duplicate for infinite marquee effect if needed, or just static list */}
-              <span className="text-sm font-semibold text-gray-400 uppercase tracking-widest ml-8 hidden lg:inline">Trusted By:</span>
-              <span className="text-base font-bold text-green/80 hidden lg:inline">TISB</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-green/20 hidden lg:inline"></span>
-              <span className="text-base font-bold text-green/80 hidden lg:inline">Jyoti Nivas College</span>
-            </div>
+    <section className="bg-white border-y border-black/5 py-5 overflow-hidden">
+      <div className="container">
+        <div className="flex flex-col lg:flex-row items-center gap-3 lg:gap-10">
+          <p className="shrink-0 text-[10px] font-bold text-black/60 uppercase tracking-widest">
+            Conducting awareness programs at
+          </p>
+          <div className="group flex flex-1 w-full overflow-hidden lg:[mask-image:linear-gradient(to_right,transparent,white_8%,white_92%,transparent)] [mask-image:linear-gradient(to_right,transparent,white_12%,white_88%,transparent)]">
+            {renderPlaces(false)}
+            {renderPlaces(true)}
           </div>
         </div>
       </div>
-
-      <style jsx global>{`
-        @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        @media (max-width: 768px) {
-          .animate-marquee {
-            animation: marquee 20s linear infinite;
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-marquee {
-            animation: none;
-          }
-        }
-      `}</style>
     </section>
   );
 }

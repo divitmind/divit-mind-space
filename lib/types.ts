@@ -56,7 +56,7 @@ export interface ServiceCategoryCard {
   title: string;
   outcome: string;
   href: string;
-  icon: "clipboard" | "heart" | "compass" | "graduation";
+  icon: "clipboard" | "heart" | "compass" | "graduation" | "activity" | "stethoscope";
 }
 
 export interface WhoNeedsItCard {

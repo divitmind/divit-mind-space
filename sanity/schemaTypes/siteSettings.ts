@@ -346,7 +346,7 @@ export const siteSettingsType = defineType({
           name: "serviceCategories",
           title: "🏷️ [EDIT] Service Category Cards",
           type: "array",
-          description: "4 service category cards shown on homepage with outcomes",
+          description: "Up to 6 service category cards shown on homepage with outcomes",
           of: [
             {
               type: "object",
@@ -358,13 +358,15 @@ export const siteSettingsType = defineType({
                   name: "icon",
                   type: "string",
                   title: "Icon Name",
-                  description: "Icon identifier: clipboard, heart, compass, graduation",
+                  description: "Icon identifier: clipboard, heart, compass, graduation, activity, stethoscope",
                   options: {
                     list: [
                       { title: "Clipboard (Assessments)", value: "clipboard" },
                       { title: "Heart (Therapy)", value: "heart" },
                       { title: "Compass (Guidance)", value: "compass" },
                       { title: "Graduation (Programs)", value: "graduation" },
+                      { title: "Activity (Physiotherapy)", value: "activity" },
+                      { title: "Stethoscope (Psychiatric Consultation)", value: "stethoscope" },
                     ],
                   },
                 },
@@ -374,7 +376,7 @@ export const siteSettingsType = defineType({
               },
             },
           ],
-          validation: (rule) => rule.max(4),
+          validation: (rule) => rule.max(6),
         }),
         defineField({
           name: "whoNeedsItTitle",

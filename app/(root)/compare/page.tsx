@@ -62,13 +62,18 @@ export default function CompareIndex() {
       {
         "@type": "ItemList",
         "@id": `${pageUrl}#list`,
-        numberOfItems: COMPARISON_PAIRS.length,
+        numberOfItems: COMPARISON_PAIRS.length + 1,
         itemListElement: COMPARISON_PAIRS.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}/compare/${p.slug}`,
           name: p.h1,
-        })),
+        })).concat({
+          "@type": "ListItem",
+          position: COMPARISON_PAIRS.length + 1,
+          url: `${SITE_URL}/compare/stress-anxiety-or-depression`,
+          name: "Stress, Anxiety or Depression: how the symptoms show up",
+        }),
       },
     ],
   };
@@ -137,6 +142,23 @@ export default function CompareIndex() {
                   </Link>
                 );
               })}
+              <Link
+                href="/compare/stress-anxiety-or-depression"
+                className="group block p-6 bg-white rounded-2xl border border-black/5 hover:border-[#7A9A7D]/30 hover:shadow-lg transition-all"
+              >
+                <div className="flex items-center gap-2 mb-3 text-xs font-bold text-[#7A9A7D] uppercase tracking-widest">
+                  Stress, Anxiety or Depression
+                </div>
+                <h2 className="font-serif italic text-xl text-black mb-2 group-hover:text-[#7A9A7D] transition-colors leading-snug">
+                  Stress, Anxiety or Depression: how the symptoms show up
+                </h2>
+                <p className="text-sm text-black/60 line-clamp-3">
+                  How each one feels, how long it lasts, and how it shows in children, teenagers and adults.
+                </p>
+                <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-[#7A9A7D] uppercase tracking-widest">
+                  Read comparison <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
             </div>
           </div>
         </section>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/homepage/hero-section";
+import { TrustStrip } from "@/components/homepage/trust-strip";
 import { ServicesSection } from "@/components/homepage/services-section";
 import { TestimonialsSection } from "@/components/homepage/testimonials-section";
 import { WhoNeedsItSection } from "@/components/homepage/who-needs-it-section";
-import { FaqSection } from "@/components/homepage/faq-section";
+import { HomeFaqSection } from "@/components/homepage/home-faq-section";
 import { CtaSection } from "@/components/homepage/cta-section";
 import { ExplorePivotsSection } from "@/components/homepage/explore-pivots-section";
 import { sanityFetch } from "@/sanity/lib/live";
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Divit MindSpace | Mental Health & Neurodevelopment",
     description:
-      `Expert assessments, psychiatric consultations, physiotherapy, and ${APPROVED_METRICS.servicesCount} services for all ages off Sarjapur Road (Kasavanahalli).`,
+      `Expert assessments, psychiatric consultations, physiotherapy, and ${APPROVED_METRICS.servicesCount} services for all ages in Sarjapur, Bangalore.`,
     images: ["/divit-mindspace-logo.png"],
   },
   robots: {
@@ -104,7 +105,7 @@ const websiteJsonLd = {
 const defaultFaqs: FAQ[] = [
   {
     question: "Do I need a diagnosis or referral before booking at Divit MindSpace?",
-    answer: "No referral or prior diagnosis is needed. You can book directly with us at our Kasavanahalli center off Sarjapur Road, Bangalore. If you have any existing reports from schools or doctors, bring them along—but they're not required to get started.",
+    answer: "No referral or prior diagnosis is needed. You can book directly with us at our center in Sarjapur, Bangalore. If you have any existing reports from schools or doctors, bring them along—but they're not required to get started.",
   },
   {
     question: "My child is very young. Is it too early to seek help?",
@@ -173,9 +174,9 @@ export default async function Page() {
   const therapyServicesData = (therapyServices as ServicesQueryResult) ?? [];
 
   // Get FAQ data from Sanity with fallback
-  const homepageFaqs = siteSettings?.homepage?.faqs?.length ? siteSettings.homepage.faqs : defaultFaqs;
+  // The homepage shows the first six; the full list lives on /faq.
+  const homepageFaqs = (siteSettings?.homepage?.faqs?.length ? siteSettings.homepage.faqs : defaultFaqs).slice(0, 6);
   const faqTitle = siteSettings?.homepage?.faqTitle || "Frequently Asked Questions";
-  const faqSubtitle = siteSettings?.homepage?.faqSubtitle || "";
 
   // Generate FAQ Schema dynamically
   const faqJsonLd = generateFaqSchema(homepageFaqs);
@@ -192,6 +193,7 @@ export default async function Page() {
       />
       <main>
         <HeroSection siteSettings={siteSettings} />
+        <TrustStrip siteSettings={siteSettings} />
         <ServicesSection serviceCategories={siteSettings?.homepage?.serviceCategories} />
         <TestimonialsSection reviews={(reviews as ReviewsQueryResult) ?? []} />
         <WhoNeedsItSection
@@ -199,8 +201,8 @@ export default async function Page() {
           items={siteSettings?.homepage?.whoNeedsIt}
         />
         <ExplorePivotsSection />
-        <FaqSection faqs={homepageFaqs} title={faqTitle} subtitle={faqSubtitle} />
-        <CtaSection />
+        <HomeFaqSection faqs={homepageFaqs} title={faqTitle} />
+        <CtaSection className="pt-5 pb-10 lg:pt-7 lg:pb-14" />
       </main>
     </>
   );

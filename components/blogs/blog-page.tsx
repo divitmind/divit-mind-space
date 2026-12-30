@@ -128,7 +128,7 @@ export default function BlogPage({ posts, title = "Blog" }: BlogPageProps) {
       )}
 
       {/* Categories Tabs - scrollable on mobile */}
-      <section className="pb-4 lg:pb-6 px-4 sticky top-16 md:top-20 z-30 bg-[#FDFBF7]/80 backdrop-blur-md">
+      <section className="-mt-3 pt-3 pb-4 lg:pb-6 px-4 sticky top-12 md:top-[52px] z-30 bg-[#FDFBF7]/80 backdrop-blur-md">
         <div className="container mx-auto">
           <div className="flex items-center overflow-x-auto no-scrollbar pb-2 md:pb-0 md:justify-center gap-2">
             {categories.map((cat) => (
