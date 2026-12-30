@@ -119,7 +119,7 @@ export function FoundersSpecialistsSection({ specialists }: { specialists: Speci
   })) as Specialist[];
 
   return (
-    <section className="py-8 lg:pt-6 lg:pb-6 bg-cream" id="specialists">
+    <section className="py-8 lg:pt-6 lg:pb-6 bg-cream scroll-mt-12" id="specialists">
       <div className="container mx-auto px-4">
         <motion.div
           className="text-center mb-8 lg:mb-12"
