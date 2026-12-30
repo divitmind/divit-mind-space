@@ -1,6 +1,25 @@
 import Link from "next/link";
-import { Heart, MapPin, Stethoscope, ArrowRight } from "lucide-react";
+import { Heart, MapPin, Navigation } from "lucide-react";
 import { CONDITION_PIVOTS, LOCATION_PIVOTS } from "@/lib/seo-pivots";
+import { ApproachesSection, CHIP, TEXT_LINK } from "@/components/homepage/approaches-section";
+
+const MAPS_URL = "https://maps.google.com/?q=Aadeshwar+Chambers+Kasavanahalli+Bengaluru";
+
+// Homepage-only wording for existing condition pages
+const TILE_NAMES: Record<string, string> = {
+  "stress-anxiety-depression": "Stress, Anxiety or Depression",
+};
+
+// The first three do not have their own pages yet, so they open the closest existing page.
+const EXTRA_TILES = [
+  { name: "Adult ADHD", href: "/conditions/adhd" },
+  { name: "Adult Autism", href: "/conditions/autism" },
+  { name: "OCD", href: "/services/counselling" },
+  { name: "Emotional Dysregulation", href: "/conditions/emotional-dysregulation" },
+];
+
+// Areas without their own page yet open the main Areas We Serve page.
+const EXTRA_AREAS = ["Haralur Road", "Carmelaram", "Varthur", "Electronic City", "Doddakannelli", "Kaikondrahalli", "Kudlu"];
 
 // 3 teaser questions sampled from our condition-pivot FAQs — clicking any sends
 // users to the /faq aggregator where they can see everything in one place.
@@ -23,9 +42,15 @@ const POPULAR_QUESTIONS = [
 // Boosts indexing of /conditions, /near-me, /specialists and their sub-routes.
 export function ExplorePivotsSection() {
   // Top 6 conditions for the homepage grid (keeps it tight).
-  const topConditions = CONDITION_PIVOTS.slice(0, 6);
+  const conditionTiles: { name: string; href: string }[] = [
+    ...CONDITION_PIVOTS.slice(0, 6).map((c) => ({
+      name: TILE_NAMES[c.slug] ?? c.name,
+      href: `/conditions/${c.slug}`,
+    })),
+    ...EXTRA_TILES,
+  ];
 
-  // Surrounding areas served by our Kasavanahalli centre.
+  // Surrounding areas served by our centre.
   const servedAreaSlugs = [
     "sarjapur-road",
     "hsr-layout",
@@ -38,26 +63,25 @@ export function ExplorePivotsSection() {
     .filter((l): l is NonNullable<typeof l> => Boolean(l));
 
   return (
-    <section className="py-6 lg:py-8 bg-[#FDFBF7]">
-      <div className="container mx-auto px-4">
+    <section className="py-5 lg:py-7 bg-[#FDFBF7]">
+      <div className="container">
         {/* Heading */}
-        <div className="text-center mb-10 lg:mb-12">
-          <div className="inline-flex items-center justify-center text-black/40 text-[10px] font-bold tracking-widest uppercase mb-4">
+        <div className="text-center mb-6 lg:mb-8">
+          <div className="text-black/60 text-[10px] font-bold tracking-widest uppercase mb-4">
             Find What You Need
           </div>
-          <h2 className="text-3xl lg:text-5xl font-bold text-black mb-4 tracking-tight font-[family-name:var(--font-cormorant)] italic">
+          <h2 className="text-3xl lg:text-[40px] lg:leading-[1.1] font-bold text-black mb-4 tracking-tight font-[family-name:var(--font-cormorant)] italic">
             Explore by Condition, Location, or Specialist
           </h2>
-          <p className="text-black/60 font-medium max-w-2xl mx-auto">
-            Jump straight to what matters — dedicated pages for each condition we support,
-            each Bangalore neighborhood we serve, and each member of our team.
+          <p className="text-sm lg:text-base text-black/60 font-medium max-w-[600px] mx-auto text-balance">
+            Choose a condition, see the areas we serve, or meet our team.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-stretch">
           {/* Conditions block */}
-          <div className="bg-white rounded-[2rem] border border-black/5 shadow-xl shadow-black/[0.02] p-6 lg:p-8 flex flex-col justify-between">
-            <div>
+          <div className="bg-white rounded-[1.5rem] lg:rounded-[2rem] border border-black/5 shadow-xl shadow-black/[0.02] p-6 lg:p-8 flex flex-col justify-between">
+            <div className="flex flex-1 flex-col">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-[#7A9A7D]/10 flex items-center justify-center shrink-0">
                   <Heart className="w-5 h-5 text-[#7A9A7D]" />
@@ -66,84 +90,77 @@ export function ExplorePivotsSection() {
                   Browse by Condition
                 </h3>
               </div>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-5">
-                {topConditions.map((c) => (
-                  <li key={c.slug}>
+              <ul className="grid flex-1 sm:auto-rows-fr grid-cols-2 gap-2 mb-5">
+                {conditionTiles.map((c) => (
+                  <li key={c.name}>
                     <Link
-                      href={`/conditions/${c.slug}`}
-                      className="group flex items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-[#FAF9F5] border border-black/5 hover:border-[#7A9A7D]/30 hover:bg-white transition-all"
+                      href={c.href}
+                      className={CHIP}
                     >
-                      <span className="text-sm font-semibold text-black/80 group-hover:text-[#7A9A7D] transition-colors">
-                        {c.name}
-                      </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-black/30 group-hover:text-[#7A9A7D] group-hover:translate-x-1 transition-all shrink-0" />
+                      {c.name}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-            <Link
-              href="/conditions"
-              className="inline-flex items-center gap-2 text-[10px] font-bold text-[#7A9A7D] uppercase tracking-widest hover:gap-3 transition-all pt-2"
-            >
-              All Conditions <ArrowRight className="w-3 h-3" />
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+              <Link
+                href="/conditions"
+                className={TEXT_LINK}
+              >
+                All conditions
+              </Link>
+              <Link
+                href="/compare/stress-anxiety-or-depression"
+                className={TEXT_LINK}
+              >
+                Compare Stress, Anxiety or Depression
+              </Link>
+            </div>
           </div>
 
           {/* Locations block */}
-          <div className="bg-white rounded-[2rem] border border-black/5 shadow-xl shadow-black/[0.02] p-6 lg:p-8 flex flex-col justify-between">
-            <div>
+          <div className="bg-white rounded-[1.5rem] lg:rounded-[2rem] border border-black/5 shadow-xl shadow-black/[0.02] p-6 lg:p-8 flex flex-col justify-between">
+            <div className="flex flex-1 flex-col">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 rounded-xl bg-[#7A9A7D]/10 flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5 text-[#7A9A7D]" />
                 </div>
                 <h3 className="text-xl lg:text-2xl font-serif italic text-black leading-tight">
-                  We are located at Kasavanahalli
+                  Our centre is in Sarjapur, Bangalore
                 </h3>
               </div>
 
-              <p className="text-sm text-black/60 mb-5 leading-relaxed">
-                Our centre is located in Kasavanahalli, off Sarjapur Road. We welcome families from across Bangalore, including HSR Layout, Bellandur, Koramangala, Whitefield and nearby areas.
-              </p>
-
-              {/* Kasavanahalli Centre Details */}
-              <div className="mb-5">
-                <Link
-                  href="/contact-us"
-                  className="group block p-4 rounded-2xl bg-[#FAF9F5] border border-[#7A9A7D]/25 hover:border-[#7A9A7D] hover:bg-white hover:shadow-md transition-all"
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <p className="text-sm text-black/60 leading-relaxed">We welcome families from all over Bangalore.</p>
+                <a
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#7A9A7D]/40 bg-white text-sm font-semibold text-[#5F7F62] hover:bg-[#7A9A7D] hover:text-white hover:border-[#7A9A7D] transition-all"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm sm:text-base font-semibold text-black group-hover:text-[#7A9A7D] transition-colors">
-                          Kasavanahalli, Off Sarjapur Road
-                        </span>
-                      </div>
-                      <p className="text-xs text-black/60">
-                        Aadeshwar Chambers, Bangalore 560035
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#7A9A7D] shrink-0 mt-0.5 group-hover:translate-x-1 transition-transform">
-                      Centre Details <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </Link>
+                  <Navigation className="w-4 h-4" /> Locate us
+                </a>
               </div>
 
               {/* Areas We Serve */}
-              <div className="mb-4">
-                <div className="text-[10px] font-bold text-black/40 uppercase tracking-widest mb-2">
+              <div className="mb-5 flex flex-1 flex-col">
+                <div className="text-[10px] font-bold text-black/60 uppercase tracking-widest mb-2">
                   Areas &amp; Neighbourhoods We Serve
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid flex-1 auto-rows-fr grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2">
                   {servedAreas.map((area) => (
                     <Link
                       key={area.slug}
                       href={`/near-me/${area.slug}`}
-                      className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF9F5] border border-black/5 hover:border-[#7A9A7D]/30 hover:bg-white text-xs font-medium text-black/80 hover:text-[#7A9A7D] transition-all"
+                      className={CHIP}
                     >
-                      <span>{area.name}</span>
-                      <ArrowRight className="w-3 h-3 text-black/30 group-hover:text-[#7A9A7D] group-hover:translate-x-0.5 transition-all" />
+                      {area.name}
+                    </Link>
+                  ))}
+                  {EXTRA_AREAS.map((area) => (
+                    <Link key={area} href="/near-me" className={CHIP}>
+                      {area}
                     </Link>
                   ))}
                 </div>
@@ -152,37 +169,15 @@ export function ExplorePivotsSection() {
 
             <Link
               href="/near-me"
-              className="inline-flex items-center gap-2 text-[10px] font-bold text-[#7A9A7D] uppercase tracking-widest hover:gap-3 transition-all pt-2"
+              className={`self-start ${TEXT_LINK}`}
             >
-              All Service Areas &amp; Directions <ArrowRight className="w-3 h-3" />
+              All service areas &amp; directions
             </Link>
           </div>
         </div>
 
 
-
-        {/* Specialists CTA strip */}
-        <div className="mt-6 lg:mt-8 max-w-6xl mx-auto">
-          <Link
-            href="/specialists"
-            className="group flex items-center justify-between gap-4 p-6 lg:p-8 rounded-[2rem] bg-white border border-black/5 shadow-xl shadow-black/[0.02] hover:shadow-2xl hover:border-[#7A9A7D]/30 transition-all"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#7A9A7D]/10 flex items-center justify-center shrink-0">
-                <Stethoscope className="w-5 h-5 text-[#7A9A7D]" />
-              </div>
-              <div>
-                <h3 className="text-lg lg:text-xl font-serif italic text-black mb-0.5 group-hover:text-[#7A9A7D] transition-colors">
-                  Meet Our Specialists
-                </h3>
-                <p className="text-sm text-black/60">
-                  Licensed clinical psychologists, OTs, speech pathologists, behavioral therapists, and physiotherapists.
-                </p>
-              </div>
-            </div>
-            <ArrowRight className="w-5 h-5 text-black/40 group-hover:text-[#7A9A7D] group-hover:translate-x-1 transition-all shrink-0" />
-          </Link>
-        </div>
+        <ApproachesSection />
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import { Users, School, Briefcase, Building } from "lucide-react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import type { WhoNeedsItCard } from "@/lib/types";
 
 // Default fallback items
@@ -33,6 +32,13 @@ const iconMap = {
     school: School,
 };
 
+// Each audience opens the page that fits it best
+const CARD_LINKS: Record<string, string> = {
+    families: "/services",
+    schools: "/awareness-program",
+    professionals: "/services?category=programs",
+};
+
 interface WhoNeedsItSectionProps {
     title?: string;
     items?: WhoNeedsItCard[];
@@ -47,51 +53,41 @@ export function WhoNeedsItSection({ title, items: sanityItems }: WhoNeedsItSecti
         icon: item.icon || "users",
     })) : DEFAULT_ITEMS;
 
-    const sectionTitle = title || "Here's who we're here for";
+    const sectionTitle = title || "Who we help";
     return (
-        <section className="py-6 lg:py-8 bg-[#FDFBF7]">
-
+        <section className="pt-10 pb-5 lg:pt-14 lg:pb-7 bg-[#FDFBF7]">
             <div className="container">
-                {/* Bridge Text - Original Wording */}
-                <div className="flex items-center gap-4 mt-2 mb-6 lg:mb-8">
+                {/* Bridge Text */}
+                <div className="flex items-center gap-4 mb-6 lg:mb-8">
                     <div className="flex-1 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
-                    <span className="text-black/40 text-[10px] font-bold uppercase tracking-widest text-center">
+                    <span className="text-black/60 text-[10px] font-bold uppercase tracking-widest text-center">
                         {sectionTitle}
                     </span>
                     <div className="flex-1 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
                 </div>
 
-
-                {/* Cards Grid: Unified Rhythm with Services */}
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-8 max-w-6xl mx-auto">
-                    {items.map((item, idx) => {
+                {/* Slim cards: icon beside the text. One column up to tablet, three on desktop. */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-5">
+                    {items.map((item) => {
                         const IconComponent = iconMap[item.icon as keyof typeof iconMap] || Users;
-                        const isLastOnMobile = idx === items.length - 1;
                         return (
                             <Link
-                                href="/services"
+                                href={CARD_LINKS[item.title.trim().toLowerCase()] ?? "/services"}
                                 key={item.id}
-                                className={cn(
-                                    "group relative flex flex-col bg-white rounded-[1.5rem] lg:rounded-[2rem] p-5 lg:p-8 border border-black/5 hover:border-black/10 transition-all duration-500 hover:shadow-2xl hover:shadow-black/5",
-                                    isLastOnMobile && "col-span-2 lg:col-span-1"
-                                )}
+                                className="group flex items-start gap-4 lg:gap-5 bg-white rounded-[1.5rem] lg:rounded-[2rem] p-4 lg:p-6 border border-black/5 hover:border-black/10 transition-all duration-500 hover:shadow-2xl hover:shadow-black/5"
                             >
-                                <div className="h-10 w-10 lg:h-12 lg:w-12 rounded-xl lg:rounded-2xl flex items-center justify-center mb-4 lg:mb-6 bg-[#E8D5B7] transition-color group-hover:bg-[#E8D5B7]/80">
-                                    <IconComponent className="h-5 w-5 lg:h-6 lg:w-6 text-[#7A9A7D]" />
+                                <div className="shrink-0 h-10 w-10 lg:h-12 lg:w-12 rounded-xl lg:rounded-2xl flex items-center justify-center bg-[#E2E8E4] transition-all group-hover:scale-105">
+                                    <IconComponent className="h-5 w-5 lg:h-6 lg:w-6 text-[#4A6B53]" />
                                 </div>
 
-                                {/* Title (Serif Italic - Unified) */}
-                                <h3 className="text-lg lg:text-xl font-bold text-black mb-2 lg:mb-3 font-[family-name:var(--font-cormorant)] italic leading-tight">
-                                    {item.title}
-                                </h3>
-
-                                {/* Description (Sans Medium - Unified) */}
-                                <p className="text-[12px] lg:text-sm text-black/60 font-medium leading-relaxed mb-4">
-                                    {item.description}
-                                </p>
-                                
-                                <div className="mt-auto flex items-center gap-2 text-[10px] font-bold text-[#7A9A7D] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">
-                                    Learn More <span className="text-lg leading-none">→</span>
+                                <div className="min-w-0">
+                                    {/* Title (Serif Italic - Unified), underlined so the card reads as a link on phones too */}
+                                    <h3 className="text-lg lg:text-xl font-bold text-black mb-2 font-[family-name:var(--font-cormorant)] italic leading-tight underline decoration-1 decoration-[#4A6B53]/40 underline-offset-[5px] transition-colors duration-300 group-hover:decoration-[#4A6B53] group-active:decoration-[#4A6B53] group-focus-visible:decoration-[#4A6B53]">
+                                        {item.title}
+                                    </h3>
+                                    <p className="text-sm text-black/60 font-medium leading-relaxed">
+                                        {item.description}
+                                    </p>
                                 </div>
                             </Link>
                         );

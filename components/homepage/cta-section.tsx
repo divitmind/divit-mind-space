@@ -2,10 +2,11 @@
 
 import { motion } from "motion/react";
 import { WhatsAppConsultationLink } from "@/components/whatsapp-consultation-link";
+import { cn } from "@/lib/utils";
 
-export function CtaSection() {
+export function CtaSection({ className }: { className?: string }) {
     return (
-        <section className="pt-2 pb-2 lg:pt-4 lg:pb-4 bg-[#FDFBF7] px-4">
+        <section className={cn("pt-2 pb-2 lg:pt-4 lg:pb-4 bg-[#FDFBF7] px-4", className)}>
             <div className="container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
