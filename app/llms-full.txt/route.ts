@@ -78,7 +78,7 @@ export async function GET() {
   lines.push("# Divit MindSpace — Complete Content Snapshot");
   lines.push("");
   lines.push(
-    "> Bangalore's leading center for Mental Health, Neurodevelopment and Physiotherapy. Serving children, teenagers, and adults off Sarjapur Road (Kasavanahalli), Bengaluru.",
+    "> Bangalore's leading center for Mental Health, Neurodevelopment and Physiotherapy. Serving children, teenagers, and adults in Sarjapur, Bangalore.",
   );
   lines.push("");
   lines.push(`Generated: ${now}  ·  Source: ${SITE_URL}/llms-full.txt`);

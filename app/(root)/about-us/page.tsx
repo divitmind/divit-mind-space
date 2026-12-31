@@ -50,19 +50,19 @@ const defaultAboutFaqs: FAQ[] = [
     question:
       "Is there a physiotherapy clinic near Kasavanahalli or HSR Layout for pain management, sports & gym injury rehab, and post-surgical care?",
     answer:
-      "Yes. Divit MindSpace's Kasavanahalli center (off Sarjapur Road) offers dedicated physiotherapy including Pain Management, Pain Modalities (TENS, IFT, heat and cold therapy), Post-Surgical Rehabilitation, Gym & Sports Injury Sessions, Assistive Devices assessment, and Wheelchair Training — for all ages. We serve families in Kasavanahalli, HSR Layout, Bellandur, Bengaluru, and surrounding areas.",
+      "Yes. Divit MindSpace's center in Sarjapur, Bangalore offers dedicated physiotherapy including Pain Management, Pain Modalities (TENS, IFT, heat and cold therapy), Post-Surgical Rehabilitation, Gym & Sports Injury Sessions, Assistive Devices assessment, and Wheelchair Training — for all ages. We serve families in Kasavanahalli, HSR Layout, Bellandur, Bengaluru, and surrounding areas.",
   },
   {
     question:
       "Where can teenagers and adults find counseling for stress, anxiety, depression, adult ADHD, or adult autism near Bellandur or Sarjapur Road?",
     answer:
-      "Divit MindSpace provides professional counseling for teenagers and adults covering stress, anxiety, depression, adult ADHD, and adult autism. Located at Kasavanahalli off Sarjapur Road, we serve Bellandur, HSR Layout, Koramangala, Whitefield, and Bengaluru. Appointments: +91-99016-66139 or WhatsApp https://wa.me/919901666139.",
+      "Divit MindSpace provides professional counseling for teenagers and adults covering stress, anxiety, depression, adult ADHD, and adult autism. Located in Sarjapur, Bangalore, we serve Bellandur, HSR Layout, Koramangala, Whitefield, and Bengaluru. Appointments: +91-99016-66139 or WhatsApp https://wa.me/919901666139.",
   },
   {
     question:
       "Which center near Bangalore offers NIOS support, special education, shadow teacher training, and parent coaching?",
     answer:
-      "Divit MindSpace's Kasavanahalli center (off Sarjapur Road) offers NIOS Support Program, Special Education and Remedial Sessions, Certificate and Diploma in Special Education, Shadow Teacher Training, and Parental Training Programs. We support neurodivergent children, teens, and adults — and their families — across Bangalore including HSR Layout, Bellandur, Koramangala, Whitefield, and Electronic City.",
+      "Divit MindSpace's center in Sarjapur, Bangalore offers NIOS Support Program, Special Education and Remedial Sessions, Certificate and Diploma in Special Education, Shadow Teacher Training, and Parental Training Programs. We support neurodivergent children, teens, and adults — and their families — across Bangalore including HSR Layout, Bellandur, Koramangala, Whitefield, and Electronic City.",
   },
   {
     question:
@@ -74,7 +74,7 @@ const defaultAboutFaqs: FAQ[] = [
     question:
       "Does Divit MindSpace offer services for adults with ADHD, autism, anxiety, or chronic pain?",
     answer:
-      "Yes. Our Kasavanahalli center provides adult-focused services including Adult ADHD and Adult Autism assessments, professional counseling for stress, anxiety, and depression, cognitive therapy, and physiotherapy for pain management, post-surgical rehab, and gym/sports injuries. Many adults visit us for late-diagnosis support, workplace challenges, and mental health care.",
+      "Yes. Our center in Sarjapur, Bangalore provides adult-focused services including Adult ADHD and Adult Autism assessments, professional counseling for stress, anxiety, and depression, cognitive therapy, and physiotherapy for pain management, post-surgical rehab, and gym/sports injuries. Many adults visit us for late-diagnosis support, workplace challenges, and mental health care.",
   },
 ];
 
@@ -276,7 +276,7 @@ export default async function AboutUsPage() {
         url: `${SITE_URL}/about-us`,
         name: "About Divit MindSpace",
         description:
-          "About Divit MindSpace — Bangalore's leading center for Mental Health, Neurodevelopment and Physiotherapy off Sarjapur Road (Kasavanahalli). Our story, our team, and the full range of services we offer across all ages.",
+          "About Divit MindSpace — Bangalore's leading center for Mental Health, Neurodevelopment and Physiotherapy in Sarjapur, Bangalore. Our story, our team, and the full range of services we offer across all ages.",
         inLanguage: SITE_LANGUAGE,
         isPartOf: { "@id": WEBSITE_ID },
         about: ORGANIZATION_REF,

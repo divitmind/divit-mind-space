@@ -58,7 +58,7 @@ export async function GET() {
   <channel>
     <title>Divit MindSpace — Blog</title>
     <link>${SITE_URL}/blogs</link>
-    <description>Mental health, neurodevelopment and physiotherapy insights from Divit MindSpace — Bangalore's leading center off Sarjapur Road (Kasavanahalli).</description>
+    <description>Mental health, neurodevelopment and physiotherapy insights from Divit MindSpace — Bangalore's leading center in Sarjapur.</description>
     <language>en-IN</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>${new Date(lastBuild).toUTCString()}</lastBuildDate>

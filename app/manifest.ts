@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Divit MindSpace — Mental Health, Neurodevelopment & Physiotherapy Bangalore",
     short_name: "Divit MindSpace",
     description:
-      "Expert Clinical Assessments, Therapies, Counseling, Special Education, NIOS Support, Teacher & Parent Training, Physiotherapy and Customized Workshops — off Sarjapur Road (Kasavanahalli), Bangalore.",
+      "Expert Clinical Assessments, Therapies, Counseling, Special Education, NIOS Support, Teacher & Parent Training, Physiotherapy and Customized Workshops — in Sarjapur, Bangalore.",
     start_url: "/",
     scope: "/",
     display: "standalone",

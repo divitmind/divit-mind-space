@@ -16,8 +16,8 @@ interface ContactPageProps {
 
 const steps = [
   {
-    title: "Initial Consultation",
-    description: "A free call or chat to understand your needs and guide you on the right path.",
+    title: "Initial Assessment (Complimentary)",
+    description: "Start with a complimentary initial assessment, so we understand your needs and recommend the right next step.",
   },
   {
     title: "Comprehensive Evaluation",
@@ -95,7 +95,7 @@ export function ContactPage({ faqs, faqTitle = "Frequently Asked Questions", set
                 </div>
                 <h2 className="text-2xl lg:text-3xl font-serif text-green mb-6" style={{ fontFamily: "'Cormorant Garamond', 'Georgia', serif" }}>
                   Find Us in the <br />
-                  <span className="italic text-purple">Heart of Kasavanahalli</span>
+                  <span className="italic text-purple">Heart of Sarjapur, Bangalore</span>
                 </h2>
                 <div className="space-y-4">
                   <div className="flex items-start gap-4">

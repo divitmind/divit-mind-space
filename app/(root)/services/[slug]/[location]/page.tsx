@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const url = `${SITE_URL}/services/${service.slug.current}/${l.slug}`;
   const title = `${service.title} near ${l.name}, Bangalore | Divit MindSpace`;
-  const description = `${service.title} for families near ${l.name}. ${service.description} At our Kasavanahalli center off Sarjapur Road — a short drive from ${l.name}.`;
+  const description = `${service.title} for families near ${l.name}. ${service.description} At our center in Sarjapur, Bangalore — a short drive from ${l.name}.`;
   const ogImage = service.image?.asset?.url || "/divit-mindspace-logo.png";
 
   return {

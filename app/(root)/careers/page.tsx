@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Careers | Divit MindSpace - Therapy & Mental Health Jobs Bangalore",
   description:
-    "Join Divit MindSpace in Bangalore. We're hiring Speech Therapists, Occupational Therapists, Psychologists, Special Educators, and Physiotherapists at our center off Sarjapur Road, Kasavanahalli. Work with neurodivergent children and families in HSR Layout, Bellandur area.",
+    "Join Divit MindSpace in Bangalore. We're hiring Speech Therapists, Occupational Therapists, Psychologists, Special Educators, and Physiotherapists at our center in Sarjapur, Bangalore. Work with neurodivergent children and families in HSR Layout, Bellandur area.",
   keywords: [
     "speech therapist jobs Bangalore",
     "occupational therapist jobs Sarjapur Road",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Careers at Divit MindSpace | Jobs in Bangalore",
     description:
-      "Hiring therapists, psychologists, and educators at our center off Sarjapur Road, Kasavanahalli. Join us in supporting neurodivergent families.",
+      "Hiring therapists, psychologists, and educators at our center in Sarjapur, Bangalore. Join us in supporting neurodivergent families.",
     images: ["/divit-mindspace-logo.png"],
   },
   robots: {
@@ -121,7 +121,7 @@ function generateJobPostingSchema(job: CareerListItem) {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: job.title,
-    description: `${job.title} position at Divit MindSpace, Bangalore's leading center for mental health, neurodevelopment, and physiotherapy. Join our ${job.department} team at our center off Sarjapur Road, Kasavanahalli.`,
+    description: `${job.title} position at Divit MindSpace, Bangalore's leading center for mental health, neurodevelopment, and physiotherapy. Join our ${job.department} team at our center in Sarjapur, Bangalore.`,
     datePosted,
     validThrough: getValidThrough(job.postedDate),
     employmentType: getEmploymentType(job.employmentType),

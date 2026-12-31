@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Conditions We Support | Divit MindSpace Bangalore",
   description:
-    "Divit MindSpace supports Autism, ADHD, Learning Disabilities, Stress, Anxiety, Depression, and Pain Management — for children, teens, and adults — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+    "Divit MindSpace supports Autism, ADHD, Learning Disabilities, Stress, Anxiety, Depression, and Pain Management — for children, teens, and adults — at our center in Sarjapur, Bangalore.",
   keywords: [
     "conditions treated Divit MindSpace",
     "autism Bangalore",
@@ -107,7 +107,7 @@ export default function ConditionsIndex() {
               </h1>
               <p className="text-lg text-black/70 font-medium">
                 Expert clinical and physiotherapy support for children, teenagers, and adults at
-                our Kasavanahalli center off Sarjapur Road, Bangalore.
+                our center in Sarjapur, Bangalore.
               </p>
             </div>
           </div>
