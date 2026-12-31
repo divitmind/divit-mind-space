@@ -127,7 +127,7 @@ export default function GlossaryPage() {
                   href={`#${e.slug}`}
                   className="px-3 py-1.5 rounded-full bg-white border border-black/5 text-[11px] font-semibold text-black/70 hover:bg-[#7A9A7D]/10 hover:border-[#7A9A7D]/30 transition-colors"
                 >
-                  {e.term.split(" ")[0].replace(/[()]/g, "")}
+                  {e.tab}
                 </a>
               ))}
             </div>
@@ -147,6 +147,7 @@ export default function GlossaryPage() {
                   <h2 className="text-xl lg:text-2xl font-serif italic text-black mb-3">
                     {e.term}
                   </h2>
+                  {e.ages && <p className="font-bold text-black leading-relaxed mb-2">{e.ages}</p>}
                   <p className="text-black/70 font-medium leading-relaxed mb-4">
                     {e.shortDef}
                   </p>

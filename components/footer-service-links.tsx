@@ -15,7 +15,8 @@ const serviceLinks = [
     { label: "Play Therapy", href: "/services/play-therapy" },
     { label: "Group Therapy Sessions", href: "/services/group-therapy-sessions" },
     { label: "Counselling", href: "/services/counselling" },
-    { label: "Assessments Hub", href: "/services/psychometric-assessments" },
+    { label: "Psychiatric Consultation", href: "/services/psychiatric-consultation" },
+    { label: "Assessment HUB", href: "/services/psychometric-assessments" },
 ];
 
 export function FooterServiceLinks() {

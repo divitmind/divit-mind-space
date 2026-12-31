@@ -151,6 +151,7 @@ export function MindGymPage({ initialGames }: MindGymPageProps) {
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-green leading-[1.05] mb-4 italic" style={{ fontFamily: "'Cormorant Garamond', 'Georgia', serif" }}>
               Mind Gym
             </h1>
+            <p className="text-lg md:text-xl font-bold text-black mb-3">Try Mind Gym. Win a complimentary assessment.</p>
             <p className="text-base md:text-lg text-black/40 max-w-2xl mx-auto font-medium leading-relaxed italic">
               Browse our brain games for children, teens, and adults. Sharpen your attention, memory, and reaction precision through daily practice. Challenge a friend on WhatsApp to win a complimentary Clinical Assessment.
             </p>
@@ -180,7 +181,7 @@ export function MindGymPage({ initialGames }: MindGymPageProps) {
                   Unlock a Specialist Clinical Assessment
                 </h2>
                 <p className="text-white/70 text-base md:text-lg font-medium leading-relaxed mb-8 italic">
-                  Complete your **3-Day Games Streak** and challenge a friend to qualify for a complimentary clinical assessment with our specialists. {streak >= 3 ? "Your reward is now available!" : "Continue games to unlock."}
+                  Complete your 3-Day Games Streak and challenge a friend to qualify for a complimentary clinical assessment with our specialists. {streak >= 3 ? "Your reward is now available!" : "Continue games to unlock."}
                   <span className="block mt-4 text-[10px] text-white/40 font-bold uppercase tracking-[0.1em] not-italic">
                     <ShieldCheck className="w-3 h-3 inline-block mr-1 -mt-0.5" />
                     Progress saved privately to this browser • No login required

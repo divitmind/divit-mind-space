@@ -33,6 +33,8 @@ export const SERVICE_TO_HOWTO: Record<string, string> = {
 export type HowToArticle = {
   slug: string;
   title: string;
+  /** Short age-group note shown as a badge at the top. */
+  badge?: string;
   lead: string;
   /** Time estimate to complete the entire preparation, shown in schema `totalTime`. */
   totalTime: string; // ISO 8601 duration (e.g., PT30M, P1D)
@@ -51,6 +53,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
   {
     slug: "prepare-for-adhd-assessment",
     title: "How to Prepare for an ADHD Assessment",
+    badge: "Applies equally to children, teens and adults",
     lead:
       "A clear, practical checklist for what to gather and what to expect before your first ADHD assessment at Divit MindSpace — applies equally to child, teen, and adult assessments.",
     totalTime: "P1D",
@@ -92,9 +95,9 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
           "After testing, our clinician schedules a results-discussion session. You'll receive a written report, a diagnostic conclusion where applicable, and a tailored next-step plan — which may include counseling, cognitive therapy, parental training, or school-liaison support.",
       },
     ],
-    relatedGlossarySlugs: ["adhd", "adult-adhd", "cognitive-therapy"],
+    relatedGlossarySlugs: ["adhd", "adult-adhd", "cognitive-therapy", "behavioral-therapy", "speech-therapy", "occupational-therapy", "play-therapy", "group-therapy"],
     relatedPaths: [
-      { label: "ADHD — Bangalore", href: "/conditions/adhd" },
+      { label: "ADHD Support Bangalore", href: "/conditions/adhd" },
       { label: "Psychoeducational Assessment", href: "/services/psychoeducational-assessments" },
       { label: "Psychometric Assessment", href: "/services/psychometric-assessments" },
       { label: "Book a Free Consultation", href: "/contact-us" },
@@ -114,6 +117,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
   {
     slug: "prepare-for-autism-assessment",
     title: "How to Prepare for an Autism Assessment",
+    badge: "Children, teens and adults of all ages",
     lead:
       "What to gather and what to expect before an autism assessment at Divit MindSpace — practical guidance for families of children and for adults seeking their own evaluation.",
     totalTime: "P1D",
@@ -155,9 +159,9 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
           "Whether or not a diagnosis is given, the assessment's real output is a personalized plan: strengths to build on, supports to put in place, and services to consider. Our team walks you through all options at the feedback visit.",
       },
     ],
-    relatedGlossarySlugs: ["autism", "adult-autism", "sensory-integration", "neurodiversity"],
+    relatedGlossarySlugs: ["autism", "adult-autism", "neurodiversity", "sensory-integration", "cognitive-therapy", "behavioral-therapy", "speech-therapy", "occupational-therapy", "play-therapy", "group-therapy"],
     relatedPaths: [
-      { label: "Autism — Bangalore", href: "/conditions/autism" },
+      { label: "Autism Support Bangalore", href: "/conditions/autism" },
       { label: "Psychometric Assessment", href: "/services/psychometric-assessments" },
       { label: "Sensory Integration Therapy", href: "/services/sensory-integration-program" },
       { label: "Book a Free Consultation", href: "/contact-us" },
@@ -216,7 +220,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
     relatedGlossarySlugs: ["speech-therapy", "autism", "early-intervention"],
     relatedPaths: [
       { label: "Speech Therapy", href: "/services/speech-therapy" },
-      { label: "Autism — Bangalore", href: "/conditions/autism" },
+      { label: "Autism Support Bangalore", href: "/conditions/autism" },
       { label: "Developmental Delays — Bangalore", href: "/conditions/developmental-delays" },
       { label: "Early Intervention Program", href: "/services/early-intervention-program" },
     ],
@@ -234,9 +238,9 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
   },
   {
     slug: "choose-between-nios-and-mainstream",
-    title: "How to Choose Between NIOS and Mainstream Schooling",
+    title: "How to Choose Between the National Institute of Open Schooling (NIOS) and Mainstream Schooling",
     lead:
-      "A clear framework for families weighing NIOS versus mainstream — especially for neurodivergent students or children whose pace or profile doesn't fit the standard classroom.",
+      "A clear framework for families weighing the National Institute of Open Schooling (NIOS) versus mainstream — especially for neurodivergent students or children whose pace or profile doesn't fit the standard classroom.",
     totalTime: "PT20M",
     totalTimeLabel: "About 20 minutes to think through",
     steps: [
@@ -396,7 +400,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
     ],
     relatedGlossarySlugs: ["adult-adhd", "adhd", "cognitive-therapy"],
     relatedPaths: [
-      { label: "ADHD — Bangalore", href: "/conditions/adhd" },
+      { label: "ADHD Support Bangalore", href: "/conditions/adhd" },
       { label: "Counselling for Adults", href: "/services/counselling" },
       { label: "Cognitive Therapy", href: "/services/cognitive-therapy" },
       { label: "Book a Free Consultation", href: "/contact-us" },
@@ -454,7 +458,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
       {
         name: "Know what our program covers",
         text:
-          "At Divit MindSpace's Kasavanahalli center, our physiotherapy team covers Pain Management, Pain Modalities (ultrasound, TENS, IFT, heat/cold), Post-Surgical Rehabilitation, Gym and Sports Injury Sessions, Assistive Devices, and Wheelchair Training — for all ages.",
+          "At Divit MindSpace's Kasavanahalli center, our physiotherapy team covers Pain Management, Pain Modalities such as transcutaneous electrical nerve stimulation (TENS), interferential therapy (IFT), and heat and cold therapy, Post-Surgical Rehabilitation, Gym and Sports Injury Sessions, Assistive Devices, and Wheelchair Training — for all ages.",
       },
     ],
     relatedGlossarySlugs: ["post-surgical-rehabilitation", "pain-modalities", "assistive-devices"],
@@ -503,7 +507,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
       {
         name: "Check what approaches they combine",
         text:
-          "Modern pain management blends hands-on manual therapy, targeted exercise, pain modalities (ultrasound, TENS, IFT), and patient education. A practitioner using only one approach is limiting your options. Ask what their typical plan looks like.",
+          "Modern pain management blends hands-on manual therapy, targeted exercise, pain modalities such as transcutaneous electrical nerve stimulation (TENS) and interferential therapy (IFT), and patient education. A practitioner using only one approach is limiting your options. Ask what their typical plan looks like.",
       },
       {
         name: "Understand expected timelines and milestones",

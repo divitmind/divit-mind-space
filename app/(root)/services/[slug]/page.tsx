@@ -258,7 +258,7 @@ export default async function ServicePage({ params }: PageProps) {
     : undefined;
 
   const categoryLabels: Record<string, string> = {
-    assessments: "Assessments Hub",
+    assessments: "Assessment HUB",
     therapy: "Therapy",
     guidance: "Counselling",
     programs: "Program",
@@ -466,16 +466,10 @@ export default async function ServicePage({ params }: PageProps) {
     rawServices.forEach((s) => {
       let cat = s.category || "assessments";
       if (s.title === "Psychiatric Consultation" || s.slug?.current === "psychiatric-consultation") {
-        cat = "assessments";
+        cat = "psychiatric-consultation";
       }
       if (s.title === "Customized Workshops" || s.title === "Parental Training Program") {
         cat = "programs";
-      }
-      if (
-        cat === "assessments" &&
-        (s.slug?.current === "psychiatric-consultation" || s.title === "Psychiatric Consultation")
-      ) {
-        return;
       }
       counts[cat] = (counts[cat] || 0) + 1;
     });
@@ -501,7 +495,7 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Hero Section - Skipped for Psychiatric Consultation which uses Assessments Hub layout hero */}
+      {/* Hero Section - Skipped for Psychiatric Consultation which uses Assessment HUB layout hero */}
       {slug !== "psychiatric-consultation" && (
         <section className="pt-0 pb-0 lg:pt-0 lg:pb-0">
           <div className="container mx-auto px-4">

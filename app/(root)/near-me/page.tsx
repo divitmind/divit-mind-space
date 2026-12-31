@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LOCATION_PIVOTS } from "@/lib/seo-pivots";
 import { ORGANIZATION_REF, SITE_URL, SITE_LANGUAGE, WEBSITE_ID } from "@/lib/seo";
 import { InlineCtaBlock } from "@/components/inline-cta-block";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, MapPin, Navigation } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Areas We Serve | Divit MindSpace Bangalore",
@@ -35,6 +35,11 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 };
+
+const MAPS_URL = "https://maps.google.com/?q=Aadeshwar+Chambers+Kasavanahalli+Bengaluru";
+
+// Areas we serve that do not have their own page yet.
+const MORE_AREAS = ["Electronic City", "Haralur Road", "Carmelaram", "Varthur"];
 
 export default function NearMeIndex() {
   const pageUrl = `${SITE_URL}/near-me`;
@@ -107,6 +112,14 @@ export default function NearMeIndex() {
               <p className="text-lg text-black/70 max-w-2xl mx-auto font-medium">
                 Our Sarjapur centre welcomes families from all over Bangalore.
               </p>
+              <a
+                href={MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#7A9A7D]/40 bg-white text-sm font-semibold text-[#5F7F62] hover:bg-[#7A9A7D] hover:text-white transition-colors"
+              >
+                <Navigation className="w-4 h-4" /> Locate us
+              </a>
             </div>
           </div>
         </section>
@@ -133,6 +146,16 @@ export default function NearMeIndex() {
                   </span>
                 </Link>
               ))}
+            </div>
+            <div className="max-w-5xl mx-auto mt-8 text-center">
+              <h2 className="text-sm font-semibold text-black/70 mb-3">We also welcome families from</h2>
+              <ul className="flex flex-wrap justify-center gap-2">
+                {MORE_AREAS.map((area) => (
+                  <li key={area} className="px-4 py-2 rounded-full bg-white border border-black/5 text-sm font-medium text-black/70">
+                    {area}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

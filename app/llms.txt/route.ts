@@ -52,7 +52,7 @@ const content = `# Divit MindSpace
 
 ## Services — Physiotherapy
 - Pain Management: https://divitmindspace.com/services/pain-management
-- Pain Modalities (ultrasound, TENS, IFT, heat/cold): https://divitmindspace.com/services/pain-modalities
+- Pain Modalities (TENS, IFT, heat/cold): https://divitmindspace.com/services/pain-modalities
 - Post-Surgical Rehabilitation: https://divitmindspace.com/services/post-surgical-rehabilitation
 - Gym & Sports Injury Sessions: https://divitmindspace.com/services/gym--sports-injury-sessions
 - Assistive Devices: https://divitmindspace.com/services/assistive-devices
@@ -61,7 +61,7 @@ const content = `# Divit MindSpace
 ## Key Pages
 - About: https://divitmindspace.com/about-us
 - All Services: https://divitmindspace.com/services
-- Our Specialists: https://divitmindspace.com/specialists
+- Our Specialists: https://divitmindspace.com/about-us#specialists
 - Conditions Supported: https://divitmindspace.com/conditions
 - Areas We Serve (Locations): https://divitmindspace.com/near-me
 - Contact: https://divitmindspace.com/contact-us
@@ -84,7 +84,7 @@ const content = `# Divit MindSpace
 - Autism (child + adult): https://divitmindspace.com/conditions/autism
 - ADHD (child + adult): https://divitmindspace.com/conditions/adhd
 - Learning Disabilities: https://divitmindspace.com/conditions/learning-disabilities
-- Stress, Anxiety & Depression: https://divitmindspace.com/conditions/stress-anxiety-depression
+- Stress, Anxiety or Depression: https://divitmindspace.com/conditions/stress-anxiety-depression
 - Sensory Processing Differences: https://divitmindspace.com/conditions/sensory-processing
 - Developmental Delays: https://divitmindspace.com/conditions/developmental-delays
 - Pain Management & Physiotherapy: https://divitmindspace.com/conditions/pain-management

@@ -185,7 +185,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
 
   {
     slug: "stress-anxiety-depression",
-    name: "Stress, Anxiety & Depression",
+    name: "Stress, Anxiety or Depression",
     intro:
       "Professional counseling and cognitive therapy for stress, anxiety, and depression — teenagers and adults — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
     serviceSlugs: [
@@ -213,7 +213,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
           "Yes. We offer confidential counseling for teenagers as well as family-inclusive formats. Both options are available at our Kasavanahalli center.",
       },
     ],
-    metaTitle: "Stress, Anxiety & Depression Counseling in Bangalore | Divit MindSpace",
+    metaTitle: "Stress, Anxiety or Depression Counseling in Bangalore | Divit MindSpace",
     metaDescription:
       "Professional counseling, cognitive therapy, and group therapy for stress, anxiety, and depression — teenagers and adults — at our Kasavanahalli center off Sarjapur Road, Bangalore. Serving HSR Layout and Bellandur.",
     keywords: [
@@ -348,7 +348,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Physiotherapy for Pain Management & Sports Injuries in Bangalore | Divit MindSpace",
     metaDescription:
-      "Pain Management, Pain Modalities (ultrasound, TENS, IFT), Post-Surgical Rehab, Gym & Sports Injury Sessions, Assistive Devices, and Wheelchair Training at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Pain Management, Pain Modalities (TENS, IFT), Post-Surgical Rehab, Gym & Sports Injury Sessions, Assistive Devices, and Wheelchair Training at our Kasavanahalli center off Sarjapur Road, Bangalore.",
     keywords: [
       "physiotherapy Bangalore",
       "pain management Sarjapur Road",
@@ -1219,7 +1219,7 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     intro:
       "Divit MindSpace is located directly off Sarjapur Road at Aadeshwar Chambers, Kasavanahalli — easy access for families along the Sarjapur Road corridor.",
     proximity: "Directly off Sarjapur Road",
-    nearby: ["Kasavanahalli", "HSR Layout", "Bellandur", "Koramangala"],
+    nearby: ["Kasavanahalli", "HSR Layout", "Bellandur", "Koramangala", "Electronic City"],
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near Sarjapur Road | Divit MindSpace",
     metaDescription:
@@ -1239,7 +1239,7 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     intro:
       "Our center is in Kasavanahalli at Aadeshwar Chambers — walking distance for residents, and a short drive from anywhere along Sarjapur Road.",
     proximity: "In Kasavanahalli (Aadeshwar Chambers)",
-    nearby: ["Sarjapur Road", "HSR Layout", "Bellandur", "Koramangala"],
+    nearby: ["Sarjapur Road", "HSR Layout", "Bellandur", "Koramangala", "Electronic City"],
     metaTitle:
       "Therapy, Assessments & Physiotherapy in Kasavanahalli | Divit MindSpace",
     metaDescription:
@@ -1257,9 +1257,9 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     slug: "hsr-layout",
     name: "HSR Layout",
     intro:
-      "Divit MindSpace serves families across HSR Layout — a short drive from our Kasavanahalli center, off Sarjapur Road.",
+      "Divit MindSpace serves families across HSR Layout — a short drive from our Sarjapur centre.",
     proximity: "Short drive from HSR Layout",
-    nearby: ["Sarjapur Road", "Kasavanahalli", "Bellandur", "Koramangala"],
+    nearby: ["Sarjapur Road", "Kasavanahalli", "Bellandur", "Koramangala", "Electronic City"],
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near HSR Layout | Divit MindSpace",
     metaDescription:
@@ -1279,7 +1279,7 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     intro:
       "Divit MindSpace is a short drive from Bellandur, serving families and individuals with the full range of our clinical and physiotherapy services.",
     proximity: "Short drive from Bellandur",
-    nearby: ["Sarjapur Road", "Kasavanahalli", "HSR Layout", "Marathahalli"],
+    nearby: ["Sarjapur Road", "Kasavanahalli", "HSR Layout", "Marathahalli", "Electronic City"],
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near Bellandur | Divit MindSpace",
     metaDescription:
@@ -1297,9 +1297,9 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     slug: "koramangala",
     name: "Koramangala",
     intro:
-      "Divit MindSpace serves families in Koramangala with the full range of our clinical, educational, and physiotherapy services at our nearby Kasavanahalli center.",
+      "Divit MindSpace serves families in Koramangala with the full range of our clinical, educational, and physiotherapy services at our Sarjapur centre.",
     proximity: "Short drive from Koramangala",
-    nearby: ["HSR Layout", "Sarjapur Road", "Kasavanahalli", "Bellandur"],
+    nearby: ["HSR Layout", "Sarjapur Road", "Kasavanahalli", "Bellandur", "Electronic City"],
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near Koramangala | Divit MindSpace",
     metaDescription:
@@ -1317,9 +1317,9 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     slug: "whitefield",
     name: "Whitefield",
     intro:
-      "Divit MindSpace supports families in Whitefield with clinical assessments, therapy, counseling, and physiotherapy at our Kasavanahalli center (off Sarjapur Road).",
+      "Divit MindSpace supports families in Whitefield with clinical assessments, therapy, counseling, and physiotherapy at our Sarjapur centre.",
     proximity: "Accessible from Whitefield",
-    nearby: ["Marathahalli", "Bellandur", "Sarjapur Road", "Kasavanahalli"],
+    nearby: ["Marathahalli", "Bellandur", "Sarjapur Road", "Kasavanahalli", "Electronic City"],
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near Whitefield | Divit MindSpace",
     metaDescription:

@@ -4,6 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html {
+  background-color: #FDFBF7;
+}
+
 html, body {
   overflow-x: clip; /* not "hidden": that stops the sticky header from sticking */
   max-width: 100vw;

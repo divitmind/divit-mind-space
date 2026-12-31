@@ -30,7 +30,7 @@ export const MEDICAL_CONTENT_REVIEWER = {
   // on her specialist profile page so Google can reconcile entities.
   jobTitle:
     "PhD · Clinical Psychologist · Child & Adolescent Behaviour Intervention Specialist · Certified Art Therapist · SEN (UK certified)",
-  url: `${SITE_URL}/specialists/pavithra-lakshmi-narasimhan`,
+  url: `${SITE_URL}/specialists/dr-pavithra-lakshmi-narasimhan`,
   // Explicit credentials array — Google's YMYL healthcare signal prefers this
   // over free-text jobTitle alone.
   hasCredential: [

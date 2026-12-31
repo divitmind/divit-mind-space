@@ -24,7 +24,7 @@ import { WhatsAppConsultationLink } from "@/components/whatsapp-consultation-lin
 import { cn } from "@/lib/utils";
 
 const serviceGroups = [
-  { label: "Assessments Hub", href: "/services?category=assessments", icon: FileText },
+  { label: "Assessment HUB", href: "/services?category=assessments", icon: FileText },
   { label: "Therapy", href: "/services?category=therapy", icon: Heart },
   { label: "Counselling", href: "/services?category=guidance", icon: Users },
   { label: "Programs", href: "/services?category=programs", icon: GraduationCap },
@@ -134,7 +134,7 @@ export function MobileNav({ compact = false }: { compact?: boolean }) {
                   Explore
                 </AccordionTrigger>
                 <AccordionContent className="flex flex-col gap-2 p-4 pt-2">
-                  <MobileLink href="/specialists" setOpen={setOpen} icon={<Stethoscope className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
+                  <MobileLink href="/about-us#specialists" setOpen={setOpen} icon={<Stethoscope className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
                     Our Specialists
                   </MobileLink>
                   <MobileLink href="/conditions" setOpen={setOpen} icon={<Heart className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">

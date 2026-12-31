@@ -50,7 +50,7 @@ const defaultAboutFaqs: FAQ[] = [
     question:
       "Is there a physiotherapy clinic near Kasavanahalli or HSR Layout for pain management, sports & gym injury rehab, and post-surgical care?",
     answer:
-      "Yes. Divit MindSpace's Kasavanahalli center (off Sarjapur Road) offers dedicated physiotherapy including Pain Management, Pain Modalities (ultrasound, TENS, IFT, heat and cold therapy), Post-Surgical Rehabilitation, Gym & Sports Injury Sessions, Assistive Devices assessment, and Wheelchair Training — for all ages. We serve families in Kasavanahalli, HSR Layout, Bellandur, Bengaluru, and surrounding areas.",
+      "Yes. Divit MindSpace's Kasavanahalli center (off Sarjapur Road) offers dedicated physiotherapy including Pain Management, Pain Modalities (TENS, IFT, heat and cold therapy), Post-Surgical Rehabilitation, Gym & Sports Injury Sessions, Assistive Devices assessment, and Wheelchair Training — for all ages. We serve families in Kasavanahalli, HSR Layout, Bellandur, Bengaluru, and surrounding areas.",
   },
   {
     question:

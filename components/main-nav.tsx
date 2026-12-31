@@ -125,7 +125,7 @@ export function MainNav() {
           </NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="grid w-[320px] gap-2 p-6 bg-white rounded-[2.5rem] shadow-2xl border border-black/5">
-              <ListItem title="Our Specialists" href="/specialists" icon={<Stethoscope className="h-4 w-4" />}>
+              <ListItem title="Our Specialists" href="/about-us#specialists" icon={<Stethoscope className="h-4 w-4" />}>
                 Meet the Team
               </ListItem>
               <ListItem title="Conditions We Support" href="/conditions" icon={<Heart className="h-4 w-4" />}>

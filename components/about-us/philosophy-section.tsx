@@ -23,34 +23,17 @@ interface AboutUsPhilosophyPoint {
   icon: string;
 }
 
-const EXPERT_LED_CARE_DESCRIPTION: React.ReactNode = (
-  <>
-    Our <strong className="font-bold text-black">multidisciplinary</strong> team of{" "}
-    <strong className="font-bold text-black">
-      RCI-Licensed Clinical Psychologists, Psychiatrists, Special Educators, Speech and Occupational Therapists
-    </strong>
-    , and other <strong className="font-bold text-black">skilled professionals</strong> provides{" "}
-    <strong className="font-bold text-black">
-      holistic, compassionate, and neuro-affirming care
-    </strong>{" "}
-    across <strong className="font-bold text-black">all age groups</strong>.
-  </>
-);
+const SPECIALIST_LED_CARE_DESCRIPTION =
+  "Every plan is designed and delivered by qualified specialists, including clinical psychologists, speech and occupational therapists, and special educators.";
 
-const HOLISTIC_DEVELOPMENT_DESCRIPTION: React.ReactNode = (
-  <>
-    <strong className="font-bold text-black">Holistic</strong> Care. From a{" "}
-    <strong className="font-bold text-black">complimentary</strong> initial consultation to{" "}
-    <strong className="font-bold text-black">comprehensive assessments</strong> and{" "}
-    <strong className="font-bold text-black">tailored therapies</strong>, every step of your plan is joined up.
-  </>
-);
+const HOLISTIC_CARE_DESCRIPTION =
+  "From a complimentary initial consultation to comprehensive assessments and tailored therapies, every step of your plan is joined up.";
 
 const defaultReasons: AboutUsPhilosophyPoint[] = [
   {
     icon: "Brain",
-    title: "Expert-Led Care",
-    description: EXPERT_LED_CARE_DESCRIPTION,
+    title: "Specialist-Led Care",
+    description: SPECIALIST_LED_CARE_DESCRIPTION,
   },
   {
     icon: "Heart",
@@ -69,8 +52,8 @@ const defaultReasons: AboutUsPhilosophyPoint[] = [
   },
   {
     icon: "Sparkles",
-    title: "Holistic Development",
-    description: HOLISTIC_DEVELOPMENT_DESCRIPTION,
+    title: "Holistic Care",
+    description: HOLISTIC_CARE_DESCRIPTION,
   },
   {
     icon: "Clock",
@@ -82,13 +65,13 @@ const defaultReasons: AboutUsPhilosophyPoint[] = [
 // Migration map: when Sanity still holds legacy titles or plain-text copy, swap to the approved copy at render time
 const legacyTitleRemap: Record<string, AboutUsPhilosophyPoint> = {
   "Expert-Led Care": {
-    title: "Expert-Led Care",
-    description: EXPERT_LED_CARE_DESCRIPTION,
+    title: "Specialist-Led Care",
+    description: SPECIALIST_LED_CARE_DESCRIPTION,
     icon: "Brain",
   },
   "Holistic Development": {
-    title: "Holistic Development",
-    description: HOLISTIC_DEVELOPMENT_DESCRIPTION,
+    title: "Holistic Care",
+    description: HOLISTIC_CARE_DESCRIPTION,
     icon: "Sparkles",
   },
   "Child-First Approach": {

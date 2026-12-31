@@ -152,7 +152,7 @@ const ENTRIES: ImgEntry[] = [
   // but are not surfaced in SEO/GEO/LLM mappings.
   // ==================================================================
   {
-    pageUrl: `${CANON_HOST}/specialists/pavithra-lakshmi-narasimhan`,
+    pageUrl: `${CANON_HOST}/specialists/dr-pavithra-lakshmi-narasimhan`,
     imgPath: "/pavithra-lakshmi.png",
     title: "Dr. Pavithra Lakshmi Narasimhan",
     caption:

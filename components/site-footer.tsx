@@ -115,7 +115,7 @@ interface SiteFooterProps {
 export function SiteFooter({ siteSettings }: SiteFooterProps) {
     // Use Sanity data with fallbacks
     const socialLinksData = siteSettings?.socialLinks;
-    const quickLinksData = (siteSettings?.navigation?.quickLinks || quickLinks).map((link) =>
+    const quickLinksData = (siteSettings?.navigation?.quickLinks || quickLinks).filter((link) => link.href !== "/specialists").map((link) =>
         link.href === "/near-me" || link.label.trim().toLowerCase() === "near me"
             ? { ...link, label: "Areas We Serve" }
             : link
@@ -153,7 +153,10 @@ export function SiteFooter({ siteSettings }: SiteFooterProps) {
                             Bangalore&apos;s Leading Center for Mental Health, Neurodevelopment & Physiotherapy
                         </p>
                         <p className="text-[13px] text-black/75 font-medium leading-relaxed max-w-[360px] mb-6">
-                            Offering expert <strong className="font-bold text-black">clinical assessments, specialized therapies, professional counselling, psychiatric consultations, and educational support</strong> for all age groups. Guided by the <strong className="font-bold text-black">science of neuroplasticity</strong>, we provide <strong className="font-bold text-black">holistic, compassionate, and neuro-affirming care</strong> through speech, occupational, behavioural, cognitive and play therapy, group sessions, special education, NIOS support, and physiotherapy. Our services cater to <strong className="font-bold text-black">children, teenagers, adults, and geriatric</strong>, addressing <strong className="font-bold text-black">autism, ADHD, learning difficulties, anxiety, depression, stress, OCD, and personality-related concerns</strong>, alongside early intervention, school readiness, and neurodivergent teen programs.
+                            A leading multidisciplinary centre in Bangalore for mental health, rehabilitation, and physiotherapy, offering expert clinical assessments, psychiatric consultations, counselling, and therapeutic interventions for individuals across all age groups.
+                        </p>
+                        <p className="text-[13px] text-black/75 font-medium leading-relaxed max-w-[360px] mb-6">
+                            <Link href="/mind-gym" className="font-bold text-black underline decoration-[#7A9A7D]/50 underline-offset-4 hover:text-green transition-colors">Science of Neuroplasticity</Link>: the brain keeps learning and adapting at every age. Our therapies and Mind Gym are built on that idea.
                         </p>
                         {/* Credential line — Indian YMYL trust signal. RCI regulates clinical
                             psychologists; NCAHP covers speech, OT, and allied-health staff. */}

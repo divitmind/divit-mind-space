@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { WhatsAppConsultationLink } from "@/components/whatsapp-consultation-link";
-import { ClipboardCheck, Heart, Users, GraduationCap, Activity, Search } from "lucide-react";
+import { ClipboardCheck, Heart, Users, GraduationCap, Activity, Search, Stethoscope } from "lucide-react";
 import { urlFor } from "@/sanity/lib/image";
 import type { SiteSettings } from "@/lib/types";
 
@@ -28,11 +28,12 @@ interface SanityService {
 
 const categories = [
   { id: "all", label: "All Services", icon: null },
-  { id: "assessments", label: "Assessments Hub", icon: ClipboardCheck },
+  { id: "assessments", label: "Assessment HUB", icon: ClipboardCheck },
   { id: "therapy", label: "Therapy", icon: Heart },
   { id: "guidance", label: "Counselling", icon: Users },
   { id: "programs", label: "Programs", icon: GraduationCap },
   { id: "physiotherapy", label: "Physiotherapy", icon: Activity },
+  { id: "psychiatric-consultation", label: "Psychiatric Consultation", icon: Stethoscope },
 ];
 
 const categoryDescriptions: Record<string, React.ReactNode> = {
@@ -61,12 +62,12 @@ const categoryDescriptions: Record<string, React.ReactNode> = {
   ),
   therapy: (
     <>
-      Speech therapy, occupational therapy, ABA, sensory integration, and play therapy for <strong>Children</strong>, <strong>Teens</strong>, and <strong>Adults</strong>. Expert neurodevelopmental care at our Kasavanahalli center, Bangalore.
+      Speech therapy, occupational therapy, ABA, sensory integration, and play therapy for <strong>Children</strong>, <strong>Teens</strong>, and <strong>Adults</strong>. Expert neurodevelopmental care at our centre in Sarjapur, Bangalore.
     </>
   ),
   guidance: (
     <>
-      Professional mental health support for <strong>Children</strong>, <strong>Teens</strong>, and <strong>Adults</strong> including <strong>adolescent</strong> counseling and parent guidance programs. Available at our HSR Layout and Bellandur centers, Bangalore.
+      Professional mental health support for <strong>Children</strong>, <strong>Teens</strong>, and <strong>Adults</strong> including <strong>adolescent</strong> counseling and parent guidance programs. Available at our centre in Sarjapur, Bangalore.
     </>
   ),
   programs: (
@@ -79,7 +80,15 @@ const categoryDescriptions: Record<string, React.ReactNode> = {
       Pain Management, Gym & Sports Injury Sessions, and Rehabilitation for <strong>Children</strong>, <strong>Teens</strong>, and <strong>Adults</strong>.
     </>
   ),
+  "psychiatric-consultation": (
+    <>
+      Clinical evaluation and a personalised care plan for <strong>children</strong>, <strong>teenagers</strong>, <strong>adults</strong> and <strong>older adults</strong>.
+    </>
+  ),
 };
+
+const PSYCHIATRIC_DESCRIPTION =
+  "Clinical evaluation and a personalised care plan for children, teenagers, adults and older adults.";
 
 interface ServicesPageProps {
   title?: string;
@@ -100,17 +109,18 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
         _id: "service-psychiatric-consultation",
         title: "Psychiatric Consultation",
         slug: { current: "psychiatric-consultation" },
-        description: "Professional psychiatric consultations for children, adolescents, adults, and older adults, with individualised assessment, treatment guidance, and ongoing mental health support.",
+        description: PSYCHIATRIC_DESCRIPTION,
         popular: true,
         isTherapy: false,
-        category: "assessments",
+        category: "psychiatric-consultation",
       });
     }
 
     return list.map(s => {
       const updated = { ...s };
       if (s.title === "Psychiatric Consultation" || s.slug?.current === "psychiatric-consultation") {
-        updated.category = "assessments";
+        updated.category = "psychiatric-consultation";
+        updated.description = PSYCHIATRIC_DESCRIPTION;
       }
       if (s.title === "Customized Workshops" || s.title === "Parental Training Program") {
         updated.category = "programs";
@@ -166,14 +176,6 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
     let result = activeCategory === "all"
       ? processedServices
       : processedServices.filter((s) => s.category === activeCategory);
-
-    // Exclude Psychiatric Consultation from the "Explore our Specialized Assessments" section
-    // while keeping it accessible via All Services, direct service page, and navigation.
-    if (activeCategory === "assessments") {
-      result = result.filter(
-        (s) => s.slug?.current !== "psychiatric-consultation" && s.title !== "Psychiatric Consultation"
-      );
-    }
 
     // Apply text search filter
     if (searchQuery.trim() !== "") {
@@ -259,12 +261,6 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: processedServices.length };
     processedServices.forEach((s) => {
-      if (
-        s.category === "assessments" &&
-        (s.slug?.current === "psychiatric-consultation" || s.title === "Psychiatric Consultation")
-      ) {
-        return;
-      }
       counts[s.category] = (counts[s.category] || 0) + 1;
     });
     return counts;
@@ -360,7 +356,7 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
       {/* Services Grid */}
       <section className="pt-4 lg:pt-6 pb-4 lg:pb-6 bg-[#FDFBF7]">
         <div className="container mx-auto px-4">
-          {/* Assessment Hub Foundational Info - Shown only for Assessments Hub category */}
+          {/* Assessment Hub Foundational Info - Shown only for Assessment HUB category */}
           {activeCategory === "assessments" && (
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -373,7 +369,7 @@ export default function ServicesPage({ title: propTitle = "Our Services", servic
                 <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   <div className="lg:col-span-5">
                     <h2 className="text-3xl lg:text-4xl font-serif text-black leading-tight italic">
-                      Assessments Hub
+                      Assessment HUB
                     </h2>
                     <p className="text-green font-bold uppercase tracking-widest text-xs lg:text-sm mt-3">
                       Mapping Your Unique Blueprint
