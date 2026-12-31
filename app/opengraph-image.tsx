@@ -72,7 +72,7 @@ export default async function Image() {
               lineHeight: 1.3,
             }}
           >
-            Bangalore&rsquo;s leading center — off Sarjapur Road (Kasavanahalli), for all ages.
+            Bangalore&rsquo;s leading center in Sarjapur, for all ages.
           </div>
         </div>
 

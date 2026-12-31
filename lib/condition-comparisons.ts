@@ -149,7 +149,7 @@ export const COMPARISON_PAIRS: ComparisonPair[] = [
       {
         question: "Will sensory integration therapy help even if there's no autism?",
         answer:
-          "Yes. Sensory Integration Therapy at our Kasavanahalli center supports anyone with sensory processing differences, whether they are autistic or not.",
+          "Yes. Sensory Integration Therapy at our center in Sarjapur, Bangalore supports anyone with sensory processing differences, whether they are autistic or not.",
       },
       {
         question: "Is sensory processing disorder a separate diagnosis?",

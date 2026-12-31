@@ -7,7 +7,7 @@ import { NextResponse } from "next/server";
 const content = `# Divit MindSpace
 
 > Bangalore's leading center for Mental Health, Neurodevelopment and Physiotherapy.
-> We serve children, teenagers, and adults off Sarjapur Road (Kasavanahalli), Bengaluru.
+> We serve children, teenagers, and adults in Sarjapur, Bangalore.
 
 ## About
 - Clinical lead: Dr. Pavithra Lakshmi Narasimhan, PhD (Clinical Psychologist · Child & Adolescent Behaviour Intervention Specialist · Certified Art Therapist · SEN UK)

@@ -110,7 +110,7 @@ export default function MedicalDisclaimerPage() {
                 Clinical services versus educational content
               </h2>
               <p>
-                Services delivered at our Kasavanahalli center — including clinical
+                Services delivered at our center in Sarjapur, Bangalore — including clinical
                 assessments, therapy sessions, counselling, and physiotherapy — are
                 individualized and delivered in-person by licensed clinicians. The
                 content on this website describes those services at a high level so

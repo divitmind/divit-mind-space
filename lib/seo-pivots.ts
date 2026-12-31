@@ -48,7 +48,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "autism",
     name: "Autism Spectrum",
     intro:
-      "Divit MindSpace supports children, teenagers, and adults on the autism spectrum with evidence-based clinical assessments, therapies, and family programs at our Kasavanahalli center (off Sarjapur Road, Bangalore).",
+      "Divit MindSpace supports children, teenagers, and adults on the autism spectrum with evidence-based clinical assessments, therapies, and family programs at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "psychometric-assessments",
       "psychoeducational-assessments",
@@ -65,7 +65,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Does Divit MindSpace offer autism assessment for adults in Bangalore?",
         answer:
-          "Yes. We conduct clinical assessments for adult autism at our Kasavanahalli center off Sarjapur Road, serving HSR Layout, Bellandur, Koramangala, Whitefield, and Bengaluru. Many adults visit us for late-diagnosis support, workplace challenges, and mental health care.",
+          "Yes. We conduct clinical assessments for adult autism at our center in Sarjapur, Bangalore, serving HSR Layout, Bellandur, Koramangala, Whitefield, and Bengaluru. Many adults visit us for late-diagnosis support, workplace challenges, and mental health care.",
       },
       {
         question: "What therapies do you offer for children with autism?",
@@ -80,7 +80,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Autism Assessment & Therapy in Bangalore | Divit MindSpace (Child + Adult)",
     metaDescription:
-      "Clinical assessments and therapy for Autism (child + adult) in Bangalore. Speech, OT, Behavioral, Sensory Integration, Play Therapy, and Early Intervention at our Kasavanahalli center off Sarjapur Road — serving HSR Layout, Bellandur, Koramangala, and Bengaluru.",
+      "Clinical assessments and therapy for Autism (child + adult) in Bangalore. Speech, OT, Behavioral, Sensory Integration, Play Therapy, and Early Intervention at our center in Sarjapur, Bangalore — serving HSR Layout, Bellandur, Koramangala, and Bengaluru.",
     keywords: [
       "autism assessment Bangalore",
       "autism therapy Bangalore",
@@ -97,7 +97,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "adhd",
     name: "ADHD",
     intro:
-      "Expert assessment and evidence-based support for children, teens, and adults with ADHD at our Kasavanahalli center off Sarjapur Road — serving families across Bangalore.",
+      "Expert assessment and evidence-based support for children, teens, and adults with ADHD at our center in Sarjapur, Bangalore — serving families across Bangalore.",
     serviceSlugs: [
       "psychometric-assessments",
       "psychoeducational-assessments",
@@ -126,7 +126,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "ADHD Assessment & Counseling in Bangalore | Divit MindSpace (Child + Adult)",
     metaDescription:
-      "Clinical assessments, counseling, cognitive therapy, and parent training for ADHD — child and adult — at our Kasavanahalli center off Sarjapur Road, Bangalore. Serving HSR Layout, Bellandur, and Bengaluru.",
+      "Clinical assessments, counseling, cognitive therapy, and parent training for ADHD — child and adult — at our center in Sarjapur, Bangalore. Serving HSR Layout, Bellandur, and Bengaluru.",
     keywords: [
       "ADHD assessment Bangalore",
       "adult ADHD Bangalore",
@@ -142,7 +142,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "learning-disabilities",
     name: "Learning Disabilities",
     intro:
-      "Psychoeducational assessment and structured academic support for children and teenagers with learning disabilities, dyslexia, and related challenges — at our Kasavanahalli center off Sarjapur Road.",
+      "Psychoeducational assessment and structured academic support for children and teenagers with learning disabilities, dyslexia, and related challenges — at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "psychoeducational-assessments",
       "psychometric-assessments",
@@ -156,7 +156,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Where can I get a learning disability assessment in Bangalore?",
         answer:
-          "Divit MindSpace offers Psychoeducational Assessments for Learning Disabilities at our Kasavanahalli center off Sarjapur Road. We serve families across HSR Layout, Bellandur, Koramangala, and Bengaluru.",
+          "Divit MindSpace offers Psychoeducational Assessments for Learning Disabilities at our center in Sarjapur, Bangalore. We serve families across HSR Layout, Bellandur, Koramangala, and Bengaluru.",
       },
       {
         question: "Do you offer NIOS support for students with learning disabilities?",
@@ -171,7 +171,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Learning Disability Assessment & Special Education in Bangalore | Divit MindSpace",
     metaDescription:
-      "Psychoeducational assessments, Special Education & Remedial Sessions, NIOS Support, School Readiness, and Shadow Teacher Training at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychoeducational assessments, Special Education & Remedial Sessions, NIOS Support, School Readiness, and Shadow Teacher Training at our center in Sarjapur, Bangalore.",
     keywords: [
       "learning disability assessment Bangalore",
       "dyslexia assessment Sarjapur Road",
@@ -187,7 +187,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "stress-anxiety-depression",
     name: "Stress, Anxiety or Depression",
     intro:
-      "Professional counseling and cognitive therapy for stress, anxiety, and depression — teenagers and adults — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Professional counseling and cognitive therapy for stress, anxiety, and depression — teenagers and adults — at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "psychiatric-consultation",
       "counselling",
@@ -200,7 +200,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Where can adults find counseling for stress or anxiety near HSR Layout?",
         answer:
-          "Divit MindSpace offers professional counseling for teenagers and adults, covering stress, anxiety, depression, and related mental health concerns. Our Kasavanahalli center (off Sarjapur Road) serves HSR Layout, Bellandur, Koramangala, and Bengaluru.",
+          "Divit MindSpace offers professional counseling for teenagers and adults, covering stress, anxiety, depression, and related mental health concerns. Our center in Sarjapur, Bangalore serves HSR Layout, Bellandur, Koramangala, and Bengaluru.",
       },
       {
         question: "Do you offer cognitive therapy in Bangalore?",
@@ -210,12 +210,12 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Can teenagers get counseling without a parent present?",
         answer:
-          "Yes. We offer confidential counseling for teenagers as well as family-inclusive formats. Both options are available at our Kasavanahalli center.",
+          "Yes. We offer confidential counseling for teenagers as well as family-inclusive formats. Both options are available at our center in Sarjapur, Bangalore.",
       },
     ],
     metaTitle: "Stress, Anxiety or Depression Counseling in Bangalore | Divit MindSpace",
     metaDescription:
-      "Professional counseling, cognitive therapy, and group therapy for stress, anxiety, and depression — teenagers and adults — at our Kasavanahalli center off Sarjapur Road, Bangalore. Serving HSR Layout and Bellandur.",
+      "Professional counseling, cognitive therapy, and group therapy for stress, anxiety, and depression — teenagers and adults — at our center in Sarjapur, Bangalore. Serving HSR Layout and Bellandur.",
     keywords: [
       "stress counseling Bangalore",
       "anxiety therapy Sarjapur Road",
@@ -231,7 +231,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "sensory-processing",
     name: "Sensory Processing Differences",
     intro:
-      "Sensory integration therapy and occupational therapy for children, teenagers, and adults who experience sensory processing differences — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Sensory integration therapy and occupational therapy for children, teenagers, and adults who experience sensory processing differences — at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "sensory-integration-program",
       "occupational-therapy",
@@ -243,7 +243,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Where can I find sensory integration therapy near Sarjapur Road?",
         answer:
-          "Divit MindSpace's Kasavanahalli center (off Sarjapur Road) offers dedicated Sensory Integration Therapy combined with Occupational Therapy and Play Therapy. We serve HSR Layout, Bellandur, Koramangala, and Bengaluru.",
+          "Divit MindSpace's center in Sarjapur, Bangalore offers dedicated Sensory Integration Therapy combined with Occupational Therapy and Play Therapy. We serve HSR Layout, Bellandur, Koramangala, and Bengaluru.",
       },
       {
         question: "Who benefits from sensory integration therapy?",
@@ -258,7 +258,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Sensory Processing Therapy in Bangalore | Divit MindSpace",
     metaDescription:
-      "Sensory Integration Therapy, Occupational Therapy, Play Therapy, and Early Intervention for sensory processing differences — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Sensory Integration Therapy, Occupational Therapy, Play Therapy, and Early Intervention for sensory processing differences — at our center in Sarjapur, Bangalore.",
     keywords: [
       "sensory processing therapy Bangalore",
       "sensory integration Sarjapur Road",
@@ -272,7 +272,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "developmental-delays",
     name: "Developmental Delays",
     intro:
-      "Early intervention, developmental screening, and multidisciplinary support for children with developmental delays — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Early intervention, developmental screening, and multidisciplinary support for children with developmental delays — at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "early-intervention-program",
       "school-readiness-program",
@@ -294,7 +294,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "What does early intervention look like at Divit MindSpace?",
         answer:
-          "Our Early Intervention Program combines Speech Therapy, Occupational Therapy, Sensory Integration, Play Therapy, and parental coaching — structured around the child's specific developmental profile. Delivered at our Kasavanahalli center.",
+          "Our Early Intervention Program combines Speech Therapy, Occupational Therapy, Sensory Integration, Play Therapy, and parental coaching — structured around the child's specific developmental profile. Delivered at our center in Sarjapur, Bangalore.",
       },
       {
         question: "Do you assess for developmental delays in Bangalore?",
@@ -304,7 +304,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Developmental Delay Support & Early Intervention in Bangalore | Divit MindSpace",
     metaDescription:
-      "Early Intervention, School Readiness, Speech Therapy, Occupational Therapy, and assessments for children with developmental delays — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Early Intervention, School Readiness, Speech Therapy, Occupational Therapy, and assessments for children with developmental delays — at our center in Sarjapur, Bangalore.",
     keywords: [
       "developmental delay Bangalore",
       "early intervention Sarjapur Road",
@@ -319,7 +319,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "pain-management",
     name: "Pain Management & Physiotherapy",
     intro:
-      "Dedicated physiotherapy for acute and chronic pain, post-surgical rehabilitation, sports and gym injuries, and mobility needs — at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Dedicated physiotherapy for acute and chronic pain, post-surgical rehabilitation, sports and gym injuries, and mobility needs — at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "pain-management",
       "pain-modalities",
@@ -333,7 +333,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Where can I find physiotherapy for gym or sports injury near Kasavanahalli?",
         answer:
-          "Divit MindSpace's Kasavanahalli center (off Sarjapur Road) offers Gym & Sports Injury Sessions alongside Pain Management, Pain Modalities, and Post-Surgical Rehabilitation. Serving HSR Layout, Bellandur, and Bengaluru.",
+          "Divit MindSpace's center in Sarjapur, Bangalore offers Gym & Sports Injury Sessions alongside Pain Management, Pain Modalities, and Post-Surgical Rehabilitation. Serving HSR Layout, Bellandur, and Bengaluru.",
       },
       {
         question: "Do you provide post-operative physiotherapy near Sarjapur Road?",
@@ -343,12 +343,12 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Can Divit MindSpace help with mobility aids or wheelchair training?",
         answer:
-          "Yes. We offer Assistive Devices assessment and Wheelchair Training — including caregiver coaching — at our Kasavanahalli center for adults and seniors across Bangalore.",
+          "Yes. We offer Assistive Devices assessment and Wheelchair Training — including caregiver coaching — at our center in Sarjapur, Bangalore for adults and seniors across Bangalore.",
       },
     ],
     metaTitle: "Physiotherapy for Pain Management & Sports Injuries in Bangalore | Divit MindSpace",
     metaDescription:
-      "Pain Management, Pain Modalities (TENS, IFT), Post-Surgical Rehab, Gym & Sports Injury Sessions, Assistive Devices, and Wheelchair Training at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Pain Management, Pain Modalities (TENS, IFT), Post-Surgical Rehab, Gym & Sports Injury Sessions, Assistive Devices, and Wheelchair Training at our center in Sarjapur, Bangalore.",
     keywords: [
       "physiotherapy Bangalore",
       "pain management Sarjapur Road",
@@ -370,7 +370,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "de-addiction",
     name: "De-addiction",
     intro:
-      "Psychological and counseling support for individuals and families navigating substance use, recovery, and related emotional challenges at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological and counseling support for individuals and families navigating substance use, recovery, and related emotional challenges at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "counselling",
       "cognitive-therapy",
@@ -386,7 +386,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Does Divit MindSpace provide de-addiction support in Bangalore?",
         answer:
-          "Divit MindSpace provides counseling and psychological support for individuals and families navigating substance use and recovery-related concerns at our Kasavanahalli center off Sarjapur Road.",
+          "Divit MindSpace provides counseling and psychological support for individuals and families navigating substance use and recovery-related concerns at our center in Sarjapur, Bangalore.",
       },
       {
         question: "Can family members receive support during addiction recovery?",
@@ -401,7 +401,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "De-addiction & Addiction Support in Bangalore | Divit MindSpace",
     metaDescription:
-      "Psychological counseling and family support for individuals navigating substance use and recovery at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological counseling and family support for individuals navigating substance use and recovery at our center in Sarjapur, Bangalore.",
     keywords: [
       "de addiction Bangalore",
       "de addiction counseling Bangalore",
@@ -416,7 +416,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "depression",
     name: "Depression",
     intro:
-      "Professional psychological support for individuals experiencing depression, persistent low mood, loss of interest, and related emotional challenges at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Professional psychological support for individuals experiencing depression, persistent low mood, loss of interest, and related emotional challenges at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "counselling",
       "cognitive-therapy",
@@ -431,7 +431,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Does Divit MindSpace provide counseling for depression in Bangalore?",
         answer:
-          "Yes. Divit MindSpace provides counseling and cognitive therapy for individuals experiencing depression and related emotional challenges at our Kasavanahalli center off Sarjapur Road.",
+          "Yes. Divit MindSpace provides counseling and cognitive therapy for individuals experiencing depression and related emotional challenges at our center in Sarjapur, Bangalore.",
       },
       {
         question: "Can teenagers receive support for depression?",
@@ -446,7 +446,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Depression Counseling & Therapy in Bangalore | Divit MindSpace",
     metaDescription:
-      "Professional counseling and cognitive therapy for depression and related emotional challenges at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Professional counseling and cognitive therapy for depression and related emotional challenges at our center in Sarjapur, Bangalore.",
     keywords: [
       "depression counseling Bangalore",
       "depression therapy Bangalore",
@@ -460,7 +460,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "stress",
     name: "Stress",
     intro:
-      "Psychological support for individuals experiencing stress and difficulty managing everyday pressures at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological support for individuals experiencing stress and difficulty managing everyday pressures at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "counselling",
       "cognitive-therapy",
@@ -471,7 +471,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "Does Divit MindSpace provide counseling for stress in Bangalore?",
         answer:
-          "Divit MindSpace provides counseling and cognitive therapy for individuals experiencing stress and related emotional challenges at our Kasavanahalli center off Sarjapur Road.",
+          "Divit MindSpace provides counseling and cognitive therapy for individuals experiencing stress and related emotional challenges at our center in Sarjapur, Bangalore.",
       },
       {
         question: "Can counseling help with everyday stress?",
@@ -486,7 +486,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Stress Counseling & Support in Bangalore | Divit MindSpace",
     metaDescription:
-      "Counseling and cognitive therapy for stress and related emotional challenges at Divit MindSpace in Kasavanahalli, off Sarjapur Road, Bangalore.",
+      "Counseling and cognitive therapy for stress and related emotional challenges at Divit MindSpace in Sarjapur, Bangalore.",
     keywords: [
       "stress counseling Bangalore",
       "stress management counseling Bangalore",
@@ -499,7 +499,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "panic-disorder",
     name: "Panic Disorder",
     intro:
-      "Psychological support for individuals experiencing recurrent panic attacks, fear of future attacks, and related anxiety concerns at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological support for individuals experiencing recurrent panic attacks, fear of future attacks, and related anxiety concerns at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "counselling",
       "cognitive-therapy",
@@ -529,7 +529,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Panic Disorder Counseling & Support in Bangalore | Divit MindSpace",
     metaDescription:
-      "Psychological counseling and cognitive therapy for panic disorder and panic-related concerns at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological counseling and cognitive therapy for panic disorder and panic-related concerns at our center in Sarjapur, Bangalore.",
     keywords: [
       "panic disorder Bangalore",
       "panic attack counseling Bangalore",
@@ -543,7 +543,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "dementia",
     name: "Dementia",
     intro:
-      "Psychological assessment, counseling, and supportive care for older adults and families navigating dementia-related concerns at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological assessment, counseling, and supportive care for older adults and families navigating dementia-related concerns at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "psychometric-assessments",
       "counselling",
@@ -574,7 +574,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Dementia Assessment & Support in Bangalore | Divit MindSpace",
     metaDescription:
-      "Psychological assessment and supportive counseling for older adults and families navigating dementia-related concerns at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological assessment and supportive counseling for older adults and families navigating dementia-related concerns at our center in Sarjapur, Bangalore.",
     keywords: [
       "dementia support Bangalore",
       "dementia assessment Bangalore",
@@ -633,7 +633,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "bipolar-disorder",
     name: "Bipolar Disorder",
     intro:
-      "Psychological counseling and supportive care for individuals and families navigating bipolar disorder and related mood concerns at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Psychological counseling and supportive care for individuals and families navigating bipolar disorder and related mood concerns at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "counselling",
       "cognitive-therapy",
@@ -677,7 +677,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "anxiety",
     name: "Anxiety",
     intro:
-      "Professional psychological support for individuals experiencing anxiety, excessive worry, fear, and related emotional challenges at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Professional psychological support for individuals experiencing anxiety, excessive worry, fear, and related emotional challenges at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "counselling",
       "cognitive-therapy",
@@ -689,7 +689,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
         question:
           "Does Divit MindSpace provide counseling for anxiety in Bangalore?",
         answer:
-          "Yes. Divit MindSpace provides counseling and cognitive therapy for individuals experiencing anxiety and related emotional challenges at our Kasavanahalli center off Sarjapur Road.",
+          "Yes. Divit MindSpace provides counseling and cognitive therapy for individuals experiencing anxiety and related emotional challenges at our center in Sarjapur, Bangalore.",
       },
       {
         question: "Can teenagers receive support for anxiety?",
@@ -704,7 +704,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Anxiety Counseling & Therapy in Bangalore | Divit MindSpace",
     metaDescription:
-      "Professional counseling and cognitive therapy for anxiety and related emotional challenges at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Professional counseling and cognitive therapy for anxiety and related emotional challenges at our center in Sarjapur, Bangalore.",
     keywords: [
       "anxiety counseling Bangalore",
       "anxiety therapy Bangalore",
@@ -718,7 +718,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "social-communication",
     name: "Social Communication",
     intro:
-      "Support for children who experience challenges with social communication, interaction, conversation, and understanding social cues at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Support for children who experience challenges with social communication, interaction, conversation, and understanding social cues at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "speech-therapy",
       "occupational-therapy",
@@ -751,7 +751,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Social Communication Support & Therapy in Bangalore | Divit MindSpace",
     metaDescription:
-      "Speech Therapy and developmental support for children with social communication and interaction challenges at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Speech Therapy and developmental support for children with social communication and interaction challenges at our center in Sarjapur, Bangalore.",
     keywords: [
       "social communication therapy Bangalore",
       "social communication disorder Bangalore",
@@ -765,7 +765,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "articulation-disorders",
     name: "Articulation Disorders",
     intro:
-      "Speech Therapy support for children experiencing difficulties producing speech sounds clearly and accurately at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Speech Therapy support for children experiencing difficulties producing speech sounds clearly and accurately at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "speech-therapy",
       "early-intervention-program",
@@ -796,7 +796,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Articulation Disorder Speech Therapy in Bangalore | Divit MindSpace",
     metaDescription:
-      "Speech Therapy for children with articulation and speech sound difficulties at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Speech Therapy for children with articulation and speech sound difficulties at our center in Sarjapur, Bangalore.",
     keywords: [
       "articulation therapy Bangalore",
       "articulation disorder Bangalore",
@@ -810,7 +810,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "language-delays",
     name: "Language Delays",
     intro:
-      "Speech and language support for children experiencing delays in understanding or using language at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Speech and language support for children experiencing delays in understanding or using language at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "speech-therapy",
       "early-intervention-program",
@@ -842,7 +842,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Language Delay & Speech Therapy in Bangalore | Divit MindSpace",
     metaDescription:
-      "Speech Therapy and Early Intervention for children with language delays at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Speech Therapy and Early Intervention for children with language delays at our center in Sarjapur, Bangalore.",
     keywords: [
       "language delay Bangalore",
       "language delay therapy Bangalore",
@@ -856,7 +856,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "emotional-dysregulation",
     name: "Emotional Dysregulation",
     intro:
-      "Support for children and young people who experience difficulty managing strong emotions, frustration, transitions, or emotional responses at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Support for children and young people who experience difficulty managing strong emotions, frustration, transitions, or emotional responses at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "behavioral-therapy",
       "counselling",
@@ -903,7 +903,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "peer-socialization",
     name: "Peer Socialization",
     intro:
-      "Developmental support for children who need help building peer interaction, communication, play, cooperation, and social participation skills at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Developmental support for children who need help building peer interaction, communication, play, cooperation, and social participation skills at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "group-therapy-sessions",
       "play-therapy",
@@ -935,7 +935,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Peer Socialization & Social Skills Support in Bangalore | Divit MindSpace",
     metaDescription:
-      "Developmental support for children's peer interaction, social communication, play, cooperation, and social participation at our Kasavanahalli center.",
+      "Developmental support for children's peer interaction, social communication, play, cooperation, and social participation at our center in Sarjapur, Bangalore.",
     keywords: [
       "peer socialization Bangalore",
       "social skills therapy Bangalore",
@@ -949,7 +949,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "pediatric-group-therapy",
     name: "Pediatric Group Therapy",
     intro:
-      "Structured group-based support for children to practice communication, social interaction, participation, and developmental skills in an age-appropriate setting at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Structured group-based support for children to practice communication, social interaction, participation, and developmental skills in an age-appropriate setting at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "group-therapy-sessions",
       "play-therapy",
@@ -981,7 +981,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     ],
     metaTitle: "Pediatric Group Therapy in Bangalore | Divit MindSpace",
     metaDescription:
-      "Structured pediatric group therapy supporting communication, social interaction, participation, and developmental skills at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Structured pediatric group therapy supporting communication, social interaction, participation, and developmental skills at our center in Sarjapur, Bangalore.",
     keywords: [
       "pediatric group therapy Bangalore",
       "children group therapy Bangalore",
@@ -995,7 +995,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "child-adolescent-emotional-behavioural-concerns",
     name: "Child & Adolescent Emotional and Behavioural Concerns",
     intro:
-      "Comprehensive, evidence-based psychological assessments and therapeutic interventions for children and teenagers experiencing emotional regulation difficulties, behavioural challenges, and adjustment concerns at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Comprehensive, evidence-based psychological assessments and therapeutic interventions for children and teenagers experiencing emotional regulation difficulties, behavioural challenges, and adjustment concerns at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "behavioral-therapy",
       "counselling",
@@ -1031,12 +1031,12 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "How do I schedule an assessment for my child off Sarjapur Road, Bangalore?",
         answer:
-          "You can reach Divit MindSpace by phone at +91-99016-66139 or via WhatsApp to schedule an initial consultation at our Kasavanahalli center off Sarjapur Road, Bangalore. No prior doctor referral is required.",
+          "You can reach Divit MindSpace by phone at +91-99016-66139 or via WhatsApp to schedule an initial consultation at our center in Sarjapur, Bangalore. No prior doctor referral is required.",
       },
     ],
     metaTitle: "Child & Adolescent Emotional & Behavioural Support in Bangalore | Divit MindSpace",
     metaDescription:
-      "Expert child and adolescent psychological assessments, CBT, behavioral intervention, and parent guidance at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Expert child and adolescent psychological assessments, CBT, behavioral intervention, and parent guidance at our center in Sarjapur, Bangalore.",
     keywords: [
       "child behavioral therapy Bangalore",
       "adolescent counseling Bangalore",
@@ -1051,7 +1051,7 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
     slug: "parent-counselling-behavioural-guidance",
     name: "Parent Counselling & Behavioural Guidance",
     intro:
-      "Supportive, expert-led parent counselling and behavioural guidance to empower caregivers with practical strategies, emotional resilience, and neuro-affirming tools at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Supportive, expert-led parent counselling and behavioural guidance to empower caregivers with practical strategies, emotional resilience, and neuro-affirming tools at our center in Sarjapur, Bangalore.",
     serviceSlugs: [
       "parental-training-program",
       "counselling",
@@ -1085,12 +1085,12 @@ export const CONDITION_PIVOTS: ConditionPivot[] = [
       {
         question: "How do I book a parent counselling session at Divit MindSpace Bangalore?",
         answer:
-          "You can contact our Kasavanahalli clinic off Sarjapur Road at +91-99016-66139 or WhatsApp us to arrange an in-person or hybrid consultation with our family and behavioural specialists.",
+          "You can contact our clinic in Sarjapur, Bangalore at +91-99016-66139 or WhatsApp us to arrange an in-person or hybrid consultation with our family and behavioural specialists.",
       },
     ],
     metaTitle: "Parent Counselling & Behavioural Guidance in Bangalore | Divit MindSpace",
     metaDescription:
-      "Professional parent counselling, caregiver training, and behavioural guidance for neurodivergent and developing children at our Kasavanahalli center off Sarjapur Road, Bangalore.",
+      "Professional parent counselling, caregiver training, and behavioural guidance for neurodivergent and developing children at our center in Sarjapur, Bangalore.",
     keywords: [
       "parent counselling Bangalore",
       "parent training program Bangalore",
@@ -1263,7 +1263,7 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near HSR Layout | Divit MindSpace",
     metaDescription:
-      "Clinical Assessments, Therapies, Counseling, and Physiotherapy for families in HSR Layout. Our Kasavanahalli center (off Sarjapur Road) is easily accessible.",
+      "Clinical Assessments, Therapies, Counseling, and Physiotherapy for families in HSR Layout. Our center in Sarjapur, Bangalore is easily accessible.",
     keywords: [
       "therapy center near HSR Layout",
       "mental health HSR Layout",
@@ -1283,7 +1283,7 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near Bellandur | Divit MindSpace",
     metaDescription:
-      "Clinical Assessments, Therapies, Counseling, and Physiotherapy for families in Bellandur. Our Kasavanahalli center is just off Sarjapur Road.",
+      "Clinical Assessments, Therapies, Counseling, and Physiotherapy for families in Bellandur. Our center in Sarjapur, Bangalore is just off Sarjapur Road.",
     keywords: [
       "therapy center near Bellandur",
       "mental health Bellandur",
@@ -1303,7 +1303,7 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near Koramangala | Divit MindSpace",
     metaDescription:
-      "Clinical Assessments, Therapies, Counseling, Special Education, and Physiotherapy for families in Koramangala, at our Kasavanahalli center off Sarjapur Road.",
+      "Clinical Assessments, Therapies, Counseling, Special Education, and Physiotherapy for families in Koramangala, at our center in Sarjapur, Bangalore.",
     keywords: [
       "therapy center near Koramangala",
       "mental health Koramangala",
@@ -1323,7 +1323,7 @@ export const LOCATION_PIVOTS: LocationPivot[] = [
     metaTitle:
       "Mental Health, Neurodevelopment & Physiotherapy near Whitefield | Divit MindSpace",
     metaDescription:
-      "Clinical Assessments, Therapies, Counseling, and Physiotherapy for families in Whitefield at our Kasavanahalli center off Sarjapur Road.",
+      "Clinical Assessments, Therapies, Counseling, and Physiotherapy for families in Whitefield at our center in Sarjapur, Bangalore.",
     keywords: [
       "therapy center near Whitefield",
       "mental health Whitefield",

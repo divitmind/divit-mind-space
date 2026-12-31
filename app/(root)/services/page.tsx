@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Our Services | Divit MindSpace Bangalore",
   description:
-    "Explore the full catalog at Divit MindSpace — Psychological, psychometric (IQ, SLD, Adult Autism, ADHD, Depression), developmental and OT evaluations, Psychiatric Consultations, Therapies, Counseling, Special Education, NIOS Support, Social Skills Programs, Physiotherapy, and Customized Workshops. Off Sarjapur Road (Kasavanahalli), Bangalore.",
+    "Explore the full catalog at Divit MindSpace — Psychological, psychometric (IQ, SLD, Adult Autism, ADHD, Depression), developmental and OT evaluations, Psychiatric Consultations, Therapies, Counseling, Special Education, NIOS Support, Social Skills Programs, Physiotherapy, and Customized Workshops. In Sarjapur, Bangalore.",
   alternates: { canonical: `${SITE_URL}/services` },
   openGraph: {
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Our Services | Divit MindSpace Bangalore",
     description:
-      "Full service catalog — clinical assessments, therapies, education, physiotherapy, and workshops at our Kasavanahalli center.",
+      "Full service catalog — clinical assessments, therapies, education, physiotherapy, and workshops at our center in Sarjapur, Bangalore.",
     images: ["/divit-mindspace-logo.png"],
   },
   robots: { index: true, follow: true },

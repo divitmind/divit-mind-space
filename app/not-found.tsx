@@ -11,7 +11,7 @@ import { APPROVED_METRICS } from "@/lib/types";
 export const metadata: Metadata = {
   title: "Page Not Found | Divit MindSpace",
   description:
-    "The page you're looking for isn't here — but here's what to try next. Divit MindSpace, off Sarjapur Road (Kasavanahalli), Bangalore.",
+    "The page you're looking for isn't here — but here's what to try next. Divit MindSpace, Sarjapur, Bangalore.",
   robots: { index: false, follow: true },
 };
 

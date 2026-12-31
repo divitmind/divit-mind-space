@@ -104,7 +104,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
     ],
     metaTitle: "How to Prepare for an ADHD Assessment | Divit MindSpace Bangalore",
     metaDescription:
-      "Step-by-step guide to preparing for an ADHD assessment at Divit MindSpace Bangalore — what to gather, what to expect, and how long it takes. For children, teens, and adults off Sarjapur Road (Kasavanahalli).",
+      "Step-by-step guide to preparing for an ADHD assessment at Divit MindSpace Bangalore — what to gather, what to expect, and how long it takes. For children, teens, and adults in Sarjapur, Bangalore.",
     keywords: [
       "ADHD assessment preparation",
       "what to bring to ADHD assessment",
@@ -214,7 +214,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
       {
         name: "Understand how therapy works",
         text:
-          "Speech therapy at our Kasavanahalli center is play-based and individualized. Parents are partners — the therapist gives you strategies to use at home so progress keeps happening between sessions.",
+          "Speech therapy at our center in Sarjapur, Bangalore is play-based and individualized. Parents are partners — the therapist gives you strategies to use at home so progress keeps happening between sessions.",
       },
     ],
     relatedGlossarySlugs: ["speech-therapy", "autism", "early-intervention"],
@@ -302,7 +302,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
     slug: "prepare-for-sensory-integration-session",
     title: "How to Prepare for a Sensory Integration Session",
     lead:
-      "What to expect, what to bring, and how to prepare your child (or yourself) for a sensory integration therapy session at our Kasavanahalli center.",
+      "What to expect, what to bring, and how to prepare your child (or yourself) for a sensory integration therapy session at our center in Sarjapur, Bangalore.",
     totalTime: "PT15M",
     totalTimeLabel: "About 15 minutes to prepare",
     steps: [
@@ -345,7 +345,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
     ],
     metaTitle: "How to Prepare for a Sensory Integration Session | Divit MindSpace Bangalore",
     metaDescription:
-      "What to wear, what to bring, and how to get the most out of a sensory integration therapy session at Divit MindSpace's Kasavanahalli center in Bangalore.",
+      "What to wear, what to bring, and how to get the most out of a sensory integration therapy session at Divit MindSpace's center in Sarjapur, Bangalore.",
     keywords: [
       "sensory integration preparation",
       "sensory integration therapy Bangalore",
@@ -458,7 +458,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
       {
         name: "Know what our program covers",
         text:
-          "At Divit MindSpace's Kasavanahalli center, our physiotherapy team covers Pain Management, Pain Modalities such as transcutaneous electrical nerve stimulation (TENS), interferential therapy (IFT), and heat and cold therapy, Post-Surgical Rehabilitation, Gym and Sports Injury Sessions, Assistive Devices, and Wheelchair Training — for all ages.",
+          "At Divit MindSpace's center in Sarjapur, Bangalore, our physiotherapy team covers Pain Management, Pain Modalities such as transcutaneous electrical nerve stimulation (TENS), interferential therapy (IFT), and heat and cold therapy, Post-Surgical Rehabilitation, Gym and Sports Injury Sessions, Assistive Devices, and Wheelchair Training — for all ages.",
       },
     ],
     relatedGlossarySlugs: ["post-surgical-rehabilitation", "pain-modalities", "assistive-devices"],
@@ -471,7 +471,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
     ],
     metaTitle: "How to Know When Your Pain Needs Physiotherapy | Divit MindSpace Bangalore",
     metaDescription:
-      "A practical guide — when self-care is enough, when it's time to book a physiotherapist, and what our Kasavanahalli center covers. From Divit MindSpace Bangalore.",
+      "A practical guide — when self-care is enough, when it's time to book a physiotherapist, and what our center in Sarjapur, Bangalore covers. From Divit MindSpace Bangalore.",
     keywords: [
       "when to see physiotherapist",
       "chronic pain physiotherapy",
@@ -522,7 +522,7 @@ export const HOWTO_ARTICLES: HowToArticle[] = [
       {
         name: "Trust the center, not just the individual",
         text:
-          "A multidisciplinary center — where physiotherapy is supported by assistive-device training, post-surgical rehab pathways, and onward-referral channels — gives you more options if your case evolves. Divit MindSpace's Kasavanahalli center brings all of these under one roof.",
+          "A multidisciplinary center — where physiotherapy is supported by assistive-device training, post-surgical rehab pathways, and onward-referral channels — gives you more options if your case evolves. Divit MindSpace's center in Sarjapur, Bangalore brings all of these under one roof.",
       },
     ],
     relatedGlossarySlugs: ["post-surgical-rehabilitation", "pain-modalities", "assistive-devices"],

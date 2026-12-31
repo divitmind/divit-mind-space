@@ -130,7 +130,7 @@ export function MindGymPage({ initialGames }: MindGymPageProps) {
 
   const handleClaimReward = () => {
     const text = `Hi Divit Team! 🧠\n\nI just hit a ${streak}-Day Streak at the Mind Gym! 🔥\n\nI'd like to claim my complimentary Clinical Assessment. Looking forward to it!`;
-    window.open(`https://wa.me/919910604104?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/919901666139?text=${encodeURIComponent(text)}`, '_blank');
   };
 
   const scrollToGym = () => {

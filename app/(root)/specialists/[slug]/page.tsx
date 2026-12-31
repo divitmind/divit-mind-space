@@ -105,6 +105,14 @@ export async function generateMetadata({
   };
 }
 
+// First name for headings, keeping "Dr." and skipping initials: "Dr. S. Mohamed Nowful" -> "Dr. Mohamed".
+function getShortName(name: string) {
+  const isDoctor = /^Dr\b/i.test(name.trim());
+  const words = name.replace(/^\s*Dr\b\.?/i, "").split(/[\s.]+/).filter(Boolean);
+  const first = words.find((word) => word.length > 1) ?? name.trim();
+  return isDoctor ? `Dr. ${first}` : first;
+}
+
 export default async function SpecialistPage({ params }: PageProps) {
   const { slug } = await params;
   const { data: rawData } = (await sanityFetch({
@@ -115,6 +123,7 @@ export default async function SpecialistPage({ params }: PageProps) {
 
   if (!rawData) notFound();
   const data = normalizeSpecialist(rawData);
+  const shortName = getShortName(data.name);
 
   const specialistUrl = `${SITE_URL}/specialists/${data.slug}`;
   const imageUrl = data.image?.asset?.url;
@@ -372,7 +381,7 @@ const treatedConditions = explicitConditionEntries
                       "'Cormorant Garamond', 'Georgia', serif",
                   }}
                 >
-                  Conditions {data.name.startsWith("Dr.") ? "Dr." : data.name.split(" ")[0]} Supports
+                  Conditions {shortName} Supports
                 </h2>
 
                 <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
@@ -404,7 +413,7 @@ const treatedConditions = explicitConditionEntries
                         "'Cormorant Garamond', 'Georgia', serif",
                     }}
                   >
-                    Services {data.name.split(" ")[0]} Provides
+                    Services {shortName} Provides
                   </h2>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -429,10 +438,10 @@ const treatedConditions = explicitConditionEntries
             </section>
           )}
 
-        {/* Kasavanahalli center information */}
+        {/* Center information */}
         <p className="text-black text-center mb-6 max-w-2xl mx-auto">
           <strong>
-            Our Kasavanahalli center (off Sarjapur Road) serves families
+            Our center in Sarjapur serves families
             across Bangalore.
           </strong>
         </p>
@@ -441,7 +450,7 @@ const treatedConditions = explicitConditionEntries
         <section className="pt-4 pb-12 lg:pt-6 lg:pb-16">
           <div className="container mx-auto px-4">
             <InlineCtaBlock
-              heading={`Work with ${data.name.split(" ")[0]}`}
+              heading={`Work with ${shortName}`}
             />
           </div>
         </section>

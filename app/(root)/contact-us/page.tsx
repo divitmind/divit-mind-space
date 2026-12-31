@@ -136,11 +136,11 @@ const contactJsonLd = {
 const defaultFaqs: FAQ[] = [
   {
     question: "Is there a center in Bangalore that offers mental health, neurodevelopment, and physiotherapy together?",
-    answer: "Yes. Divit MindSpace is one of the few centers in Bangalore offering all three under one roof — mental health (counseling, clinical assessments), neurodevelopment (speech therapy, occupational therapy, ADHD and autism evaluations), and physiotherapy. Located off Sarjapur Road in Kasavanahalli, we provide integrated care for children, teens, and adults.",
+    answer: "Yes. Divit MindSpace is one of the few centers in Bangalore offering all three under one roof — mental health (counseling, clinical assessments), neurodevelopment (speech therapy, occupational therapy, ADHD and autism evaluations), and physiotherapy. Located in Sarjapur, Bangalore, we provide integrated care for children, teens, and adults.",
   },
   {
     question: "Where can I get an ADHD or autism assessment for my child near Sarjapur Road?",
-    answer: "Divit MindSpace offers comprehensive ADHD and autism assessments at our Kasavanahalli center off Sarjapur Road, Bangalore. Our clinical team provides full diagnostic evaluations, therapy recommendations, and ongoing support. Call +91 99016 66139 to book.",
+    answer: "Divit MindSpace offers comprehensive ADHD and autism assessments at our center in Sarjapur, Bangalore. Our clinical team provides full diagnostic evaluations, therapy recommendations, and ongoing support. Call +91 99016 66139 to book.",
   },
   {
     question: "How do I book an appointment at Divit MindSpace?",
@@ -189,7 +189,7 @@ export default async function ContactUsPage() {
       ? {
           ...faq,
           answer:
-            "Yes. We offer online sessions for counselling, parent training, and follow-up consultations. Initial consultations and assessments are typically preferred in person at our clinic in Kasavanahalli. Ask about hybrid options when you book.",
+            "Yes. We offer online sessions for counselling, parent training, and follow-up consultations. Initial consultations and assessments are typically preferred in person at our clinic in Sarjapur, Bangalore. Ask about hybrid options when you book.",
         }
       : faq
   );

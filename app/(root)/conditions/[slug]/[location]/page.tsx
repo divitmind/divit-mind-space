@@ -280,15 +280,30 @@ export default async function ConditionInLocationPage({ params }: PageProps) {
                     Also serving nearby
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {l.nearby.map((n) => (
-                      <Link
-                        key={n}
-                        href={`/conditions/${c.slug}/${n.toLowerCase().replace(/\s+/g, "-")}`}
-                        className="px-3 py-1.5 rounded-full bg-[#FAF9F5] border border-black/5 text-[11px] font-semibold text-black/70 hover:bg-[#7A9A7D]/10 hover:border-[#7A9A7D]/30 transition-colors"
-                      >
-                        {c.name} near {n}
-                      </Link>
-                    ))}
+                    {l.nearby.map((n) => {
+                      const areaSlug = n.toLowerCase().replace(/\s+/g, "-");
+                      const chip =
+                        "px-3 py-1.5 rounded-full bg-[#FAF9F5] border border-black/5 text-[11px] font-semibold text-black/70";
+
+                      // Some nearby areas have no page of their own yet, so they show as plain labels.
+                      if (!LOCATION_PIVOTS.some((x) => x.slug === areaSlug)) {
+                        return (
+                          <span key={n} className={chip}>
+                            {c.name} near {n}
+                          </span>
+                        );
+                      }
+
+                      return (
+                        <Link
+                          key={n}
+                          href={`/conditions/${c.slug}/${areaSlug}`}
+                          className={`${chip} hover:bg-[#7A9A7D]/10 hover:border-[#7A9A7D]/30 transition-colors`}
+                        >
+                          {c.name} near {n}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               )}
