@@ -1,15 +1,16 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, ImageIcon, Megaphone, FileText, Heart, Users, GraduationCap, Brain, ChevronRight, BookOpen, Activity, MapPin, Stethoscope } from "lucide-react";
+import { Menu, ImageIcon, Megaphone, FileText, Heart, Users, GraduationCap, Brain, ChevronRight, BookOpen, Activity, MapPin, Stethoscope, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
-  SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
@@ -19,7 +20,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { WhatsAppConsultationLink } from "@/components/whatsapp-consultation-link";
 import { cn } from "@/lib/utils";
 
@@ -41,203 +41,236 @@ const popularServices = [
   { label: "Assessments",          href: "/services/psychoeducational-assessments" },
 ];
 
+const exploreLinks = [
+  { label: "Our Specialists", href: "/about-us#specialists", icon: Stethoscope },
+  { label: "Conditions We Support", href: "/conditions", icon: Heart },
+  { label: "Areas We Serve", href: "/near-me", icon: MapPin },
+  { label: "All FAQs", href: "/faq", icon: BookOpen },
+  { label: "Glossary", href: "/glossary", icon: BookOpen },
+  { label: "How-To Guides", href: "/howto", icon: BookOpen },
+  { label: "Blogs", href: "/blogs", icon: BookOpen },
+  { label: "Mind Gym", href: "/mind-gym", icon: Brain },
+];
+
+const mediaLinks = [
+  { label: "News", href: "/news", icon: Megaphone },
+  { label: "Gallery", href: "/gallery", icon: ImageIcon },
+];
+
+// Text greens: #4F6B52 is the brand green darkened so small text stays readable on cream.
+const ROW = "flex min-h-[52px] w-full border border-transparent items-center justify-between rounded-2xl px-4 py-3 text-[17px] font-medium leading-snug text-black/80 transition-colors duration-150 active:bg-[#7A9A7D]/15 focus-visible:outline-2 focus-visible:outline-[#7A9A7D]";
+const TRIGGER = cn(ROW, "hover:no-underline aria-expanded:text-[#4F6B52] **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-[#4F6B52]");
+const PANEL = "px-1 pt-1 pb-3 [&_a]:no-underline";
+
+// Opening one section closes the other, so wait for that to finish, then keep the opened section in view.
+const SECTION_ANIMATION_MS = 220;
+
 export function MobileNav({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = React.useState(false);
   const pathname = usePathname();
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const close = () => setOpen(false);
+
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Hold the page still behind the menu. Set on <html> only: the dialog's own modal mode also changes
+  // inherited styles on <body>, which restyles the whole page and froze slower phones on open and close.
+  React.useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const { overflow, paddingRight } = root.style;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = "hidden";
+    if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      root.style.overflow = overflow;
+      root.style.paddingRight = paddingRight;
+    };
+  }, [open]);
+
+  // Tab stays inside the open menu.
+  const keepFocusInside = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab") return;
+    const items = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey ? document.activeElement === first || document.activeElement === e.currentTarget : document.activeElement === last) {
+      e.preventDefault();
+      (e.shiftKey ? last : first)?.focus();
+    }
+  };
 
   const handleHomeClick = () => {
     if (pathname === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    setOpen(false);
+    close();
+  };
+
+  const keepSectionInView = (value: string) => {
+    clearTimeout(timer.current);
+    if (!value) return;
+    timer.current = setTimeout(() => {
+      const box = scrollRef.current;
+      const section = box?.querySelector<HTMLElement>(`[data-section="${value}"]`);
+      if (!box || !section) return;
+      const b = box.getBoundingClientRect();
+      const s = section.getBoundingClientRect();
+      if (s.top >= b.top && s.bottom <= b.bottom) return;
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      box.scrollTo({ top: box.scrollTop + s.top - b.top - 8, behavior: calm ? "auto" : "smooth" });
+    }, SECTION_ANIMATION_MS);
   };
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={setOpen} modal={false}>
+      {open &&
+        createPortal(
+          // Dims the page beside the panel on tablets. On phones the panel covers the whole screen.
+          <div aria-hidden className="fixed inset-0 z-[110] hidden bg-black/25 animate-in fade-in-0 duration-300 sm:block" />,
+          document.body,
+        )}
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className={cn("xl:hidden text-black/60 hover:bg-green/5 transition-all duration-300 rounded-full border border-black/5", compact ? "h-9 w-9" : "h-12 w-12")}>
+        {/* The ::after area keeps a full thumb-sized target when the button gets smaller on scroll. */}
+        <Button variant="ghost" size="icon" className={cn("relative xl:hidden text-black/60 hover:bg-green/5 transition-all duration-300 rounded-full border border-black/5 after:absolute after:-inset-1.5 after:content-['']", compact ? "h-9 w-9" : "h-12 w-12")}>
           <Menu className="h-6 w-6" />
-          <span className="sr-only">Toggle menu</span>
+          <span className="sr-only">Open menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-full sm:w-[400px] bg-[#FDFBF7] p-0 border-l border-black/5">
-        <SheetHeader className="px-6 py-3 border-b border-black/5 bg-white/50 backdrop-blur-xl">
-          <div className="flex items-center">
-            <div className="relative w-12 h-12">
-                <Image src="/divit-mindspace-logo.png" alt="Divit MindSpace Logo" fill className="object-contain" />
-            </div>
-            <SheetTitle className="sr-only">Divit MindSpace Menu</SheetTitle>
+      <SheetContent
+        side="right"
+        showCloseButton={false}
+        aria-modal="true"
+        aria-describedby={undefined}
+        onKeyDown={keepFocusInside}
+        // Above the announcement strip, which would otherwise cover the logo and the close button.
+        className="z-[120] gap-0 bg-[#FDFBF7] p-0 data-[side=right]:w-full data-[side=right]:border-s-0 data-[side=right]:sm:max-w-[400px] transition-none will-change-transform data-open:duration-300 data-closed:duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none"
+        // Slide the full width of the panel, without fading.
+        style={{ "--tw-enter-translate-x": "100%", "--tw-exit-translate-x": "100%", "--tw-enter-opacity": "1", "--tw-exit-opacity": "1" } as React.CSSProperties}
+      >
+        <div className="flex shrink-0 items-center justify-between border-b border-black/5 px-4 py-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+          <Link href="/" onClick={handleHomeClick} aria-label="Divit MindSpace home" className="relative block size-12">
+            <Image src="/divit-mindspace-logo.png" alt="" fill sizes="48px" className="object-contain" />
+          </Link>
+          <SheetTitle className="sr-only">Divit MindSpace Menu</SheetTitle>
+          <SheetClose className="flex size-12 items-center justify-center rounded-full border border-black/10 text-black/70 transition-colors active:bg-[#7A9A7D]/15 focus-visible:outline-2 focus-visible:outline-[#7A9A7D]">
+            <X className="size-6" />
+            <span className="sr-only">Close menu</span>
+          </SheetClose>
+        </div>
+
+        <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+          <Accordion type="single" collapsible onValueChange={keepSectionInView}>
+            <MobileNavItem href="/" label="Home" pathname={pathname} onClick={handleHomeClick} />
+
+            <AccordionItem value="services" data-section="services" className="border-none">
+              <AccordionTrigger className={TRIGGER}>Services</AccordionTrigger>
+              <AccordionContent className={PANEL}>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {serviceGroups.map((group) => (
+                    <Link
+                      key={group.label}
+                      href={group.href}
+                      onClick={close}
+                      className="flex min-h-[88px] flex-col justify-between gap-2 rounded-2xl border border-black/5 bg-white p-3.5 transition-colors active:bg-[#7A9A7D]/15"
+                    >
+                      <group.icon className="size-5 text-[#7A9A7D]" />
+                      <span className="text-[15px] font-medium leading-snug text-black/80">{group.label}</span>
+                    </Link>
+                  ))}
+                </div>
+
+                <p className="px-1 pt-5 pb-2.5 text-[13px] font-semibold text-black/60">Popular Services</p>
+                <div className="flex flex-wrap gap-2">
+                  {popularServices.map((service) => (
+                    <Link
+                      key={service.label}
+                      href={service.href}
+                      onClick={close}
+                      className="inline-flex min-h-11 items-center rounded-full border border-[#7A9A7D]/30 bg-[#7A9A7D]/10 px-4 text-[14px] font-medium text-[#4F6B52] transition-colors active:bg-[#7A9A7D]/25"
+                    >
+                      {service.label}
+                    </Link>
+                  ))}
+                </div>
+
+                <Link
+                  href="/services"
+                  onClick={close}
+                  className="mt-4 flex min-h-12 items-center justify-center rounded-full border border-[#7A9A7D]/50 text-[15px] font-semibold text-[#4F6B52] transition-colors active:bg-[#7A9A7D]/15"
+                >
+                  Explore All Services
+                </Link>
+              </AccordionContent>
+            </AccordionItem>
+
+            <MobileNavItem href="/about-us" label="About Us" pathname={pathname} onClick={close} />
+            <MobileNavItem href="/awareness-program" label="Workshops" pathname={pathname} onClick={close} />
+
+            <AccordionItem value="resources" data-section="resources" className="border-none">
+              <AccordionTrigger className={TRIGGER}>Explore</AccordionTrigger>
+              <AccordionContent className={PANEL}>
+                <LinkList links={exploreLinks} pathname={pathname} onClick={close} />
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="media" data-section="media" className="border-none">
+              <AccordionTrigger className={TRIGGER}>Media</AccordionTrigger>
+              <AccordionContent className={PANEL}>
+                <LinkList links={mediaLinks} pathname={pathname} onClick={close} />
+              </AccordionContent>
+            </AccordionItem>
+
+            <MobileNavItem href="/contact-us" label="Contact Us" pathname={pathname} onClick={close} />
+            <MobileNavItem href="/careers" label="Careers" pathname={pathname} onClick={close} />
+          </Accordion>
+
+          <div className="space-y-1 px-4 pt-5 pb-2 text-center text-[13px] leading-relaxed text-black/60">
+            <p className="font-medium">Bangalore&apos;s Leading Center for All Ages</p>
+            <p>Mental Health • Neurodevelopment • Physiotherapy</p>
           </div>
-        </SheetHeader>
-        
-        <ScrollArea className="h-[calc(100vh-66px)]">
-          <div className="flex flex-col gap-1 p-4 pt-0">
-            <div className="space-y-0">
-                <MobileNavItem href="/" label="Home" setOpen={setOpen} onCustomClick={handleHomeClick} />
-            </div>
+        </div>
 
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="services" className="border-none">
-                <AccordionTrigger className="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.3em] text-black/40 hover:text-green hover:no-underline hover:bg-green/5 rounded-[1.5rem] transition-all duration-500">
-                  Services
-                </AccordionTrigger>
-                <AccordionContent className="flex flex-col gap-6 p-4 pt-2">
-                  <div className="grid grid-cols-2 gap-3">
-                    {serviceGroups.map((group) => (
-                      <Link
-                        key={group.label}
-                        href={group.href}
-                        onClick={() => setOpen(false)}
-                        className="flex flex-col gap-3 p-4 rounded-2xl bg-white border border-black/5 active:scale-95 transition-all shadow-sm shadow-black/[0.02]"
-                      >
-                        <group.icon className="h-5 w-5 text-green/60" />
-                        <span className="text-[12px] text-black/70 font-medium italic leading-snug">{group.label}</span>
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div className="space-y-4">
-                    <h4 className="px-2 text-[9px] font-bold uppercase tracking-[0.2em] text-black/20">Popular Services</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {popularServices.map((service) => (
-                        <Link
-                          key={service.label}
-                          href={service.href}
-                          onClick={() => setOpen(false)}
-                          className="px-4 py-2 rounded-full bg-green/5 border border-green/10 text-[11px] font-bold text-green hover:bg-green/10 transition-colors uppercase tracking-wider"
-                        >
-                          {service.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  <Link
-                    href="/services"
-                    onClick={() => setOpen(false)}
-                    className="px-6 py-4 mt-2 font-bold text-[9px] uppercase tracking-[0.3em] text-green bg-green/5 rounded-2xl text-center border border-green/10"
-                  >
-                    Explore All Services
-                  </Link>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-
-            <div className="space-y-0">
-                <MobileNavItem href="/about-us" label="About Us" setOpen={setOpen} />
-                <MobileNavItem href="/awareness-program" label="Workshops" setOpen={setOpen} />
-            </div>
-
-            <Accordion type="single" collapsible className="w-full">
-              <AccordionItem value="resources" className="border-none">
-                <AccordionTrigger className="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.3em] text-black/40 hover:text-green hover:no-underline hover:bg-green/5 rounded-[1.5rem] transition-all duration-500">
-                  Explore
-                </AccordionTrigger>
-                <AccordionContent className="flex flex-col gap-2 p-4 pt-2">
-                  <MobileLink href="/about-us#specialists" setOpen={setOpen} icon={<Stethoscope className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Our Specialists
-                  </MobileLink>
-                  <MobileLink href="/conditions" setOpen={setOpen} icon={<Heart className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Conditions We Support
-                  </MobileLink>
-                  <MobileLink href="/near-me" setOpen={setOpen} icon={<MapPin className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Areas We Serve
-                  </MobileLink>
-                  <MobileLink href="/faq" setOpen={setOpen} icon={<BookOpen className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    All FAQs
-                  </MobileLink>
-                  <MobileLink href="/glossary" setOpen={setOpen} icon={<BookOpen className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Glossary
-                  </MobileLink>
-                  <MobileLink href="/howto" setOpen={setOpen} icon={<BookOpen className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    How-To Guides
-                  </MobileLink>
-                  <MobileLink href="/blogs" setOpen={setOpen} icon={<BookOpen className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Blogs
-                  </MobileLink>
-                  <MobileLink href="/mind-gym" setOpen={setOpen} icon={<Brain className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Mind Gym
-                  </MobileLink>
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="media" className="border-none">
-                <AccordionTrigger className="px-6 py-4 text-[10px] font-bold uppercase tracking-[0.3em] text-black/40 hover:text-green hover:no-underline hover:bg-green/5 rounded-[1.5rem] transition-all duration-500">
-                  Media
-                </AccordionTrigger>
-                <AccordionContent className="flex flex-col gap-2 p-4 pt-2">
-                  <MobileLink href="/news" setOpen={setOpen} icon={<Megaphone className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    News
-                  </MobileLink>
-                  <MobileLink href="/gallery" setOpen={setOpen} icon={<ImageIcon className="h-4 w-4" />} className="px-6 py-4 rounded-2xl bg-white border border-black/5 text-black/60 font-medium italic">
-                    Gallery
-                  </MobileLink>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-
-            <div className="space-y-0">
-                <MobileNavItem href="/contact-us" label="Contact Us" setOpen={setOpen} />
-                <MobileNavItem href="/careers" label="Careers" setOpen={setOpen} />
-            </div>
-
-            <div className="mt-6 px-2 pb-4">
-              <WhatsAppConsultationLink className="w-full dm-pill-button dm-pill-button-primary py-4 shadow-xl shadow-green/20">
-                Chat with Us
-              </WhatsAppConsultationLink>
-              <div className="mt-4 text-center space-y-1">
-                <p className="text-[9px] font-bold text-black/20 uppercase tracking-[0.15em] leading-relaxed">
-                  Bangalore&apos;s Leading Center for All Ages
-                </p>
-                <p className="text-[8px] font-bold text-black/15 uppercase tracking-[0.1em] leading-relaxed">
-                  Mental Health • Neurodevelopment • Physiotherapy
-                </p>
-              </div>
-            </div>
-          </div>
-        </ScrollArea>
+        {/* Always visible, so help is one tap away however far the menu is scrolled. */}
+        <div className="shrink-0 border-t border-black/5 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <WhatsAppConsultationLink className="w-full dm-pill-button dm-pill-button-primary">
+            Chat with Us
+          </WhatsAppConsultationLink>
+        </div>
       </SheetContent>
     </Sheet>
   );
 }
 
-function MobileNavItem({ href, label, setOpen, onCustomClick }: { href: string; label: string; setOpen: (open: boolean) => void; onCustomClick?: () => void }) {
-    return (
-        <Link
-            href={href}
-            onClick={onCustomClick || (() => setOpen(false))}
-            className="group flex items-center justify-between px-6 py-4 text-[10px] font-bold uppercase tracking-[0.3em] text-black/40 hover:text-green hover:bg-green/5 rounded-[1.5rem] transition-all duration-500"
-        >
-            {label}
-            <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-        </Link>
-    );
+function MobileNavItem({ href, label, pathname, onClick }: { href: string; label: string; pathname: string; onClick: () => void }) {
+  const current = pathname === href;
+  return (
+    <Link href={href} onClick={onClick} aria-current={current ? "page" : undefined} className={cn(ROW, current && "bg-[#7A9A7D]/10 text-[#4F6B52]")}>
+      {label}
+    </Link>
+  );
 }
 
-function MobileLink({
-  href,
-  setOpen,
-  children,
-  className,
-  icon
-}: {
-  href: string;
-  setOpen: (open: boolean) => void;
-  children: React.ReactNode;
-  className?: string;
-  icon?: React.ReactNode;
-}) {
+function LinkList({ links, pathname, onClick }: { links: typeof exploreLinks; pathname: string; onClick: () => void }) {
   return (
-    <Link
-      href={href}
-      onClick={() => setOpen(false)}
-      className={cn("flex items-center justify-between group transition-all active:scale-95", className)}
-    >
-      <div className="flex items-center gap-4">
-        {icon && <span className="text-green/40 group-hover:text-green transition-colors">{icon}</span>}
-        {children}
-      </div>
-      <ChevronRight className="w-3 h-3 opacity-20 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-    </Link>
+    <div className="overflow-hidden rounded-2xl border border-black/5 bg-white">
+      {links.map(({ href, label, icon: Icon }) => {
+        const current = pathname === href;
+        return (
+          <Link
+            key={href}
+            href={href}
+            onClick={onClick}
+            aria-current={current ? "page" : undefined}
+            className={cn("flex min-h-[50px] items-center gap-3.5 border-b border-black/5 px-4 text-[16px] font-medium text-black/75 transition-colors last:border-b-0 active:bg-[#7A9A7D]/15", current && "bg-[#7A9A7D]/10 text-[#4F6B52]")}
+          >
+            <Icon className="size-[18px] shrink-0 text-[#7A9A7D]" />
+            <span className="flex-1">{label}</span>
+            <ChevronRight className="size-4 shrink-0 text-black/30" />
+          </Link>
+        );
+      })}
+    </div>
   );
 }

@@ -61,6 +61,8 @@ const nextConfig: NextConfig = {
       { source: "/founders-specialists", destination: "/about-us#specialists", permanent: true },
       { source: "/specialists", destination: "/about-us#specialists", permanent: true },
       { source: "/specialists/pavithra-lakshmi-narasimhan", destination: "/specialists/dr-pavithra-lakshmi-narasimhan", permanent: true },
+      // Profile unpublished on 31 Dec 2026. Delete this line if the profile is republished.
+      { source: "/specialists/dinesh-jayabalakrishnan", destination: "/about-us#specialists", permanent: false },
       { source: "/affiliations", destination: "/about-us", permanent: true },
       { source: "/opportunity", destination: "/careers", permanent: true },
       { source: "/psychometric-assessments", destination: "/services/psychometric-assessments", permanent: true },
