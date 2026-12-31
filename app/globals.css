@@ -387,6 +387,19 @@ html, body {
   height: 18px;
 }
 
+/* Soft button - light green, sits below the primary button without competing with it */
+.dm-pill-button-soft {
+  background: #E3EDE2;
+  color: #36543A !important;
+  border: 2px solid #7A9A7D;
+  box-shadow: none;
+}
+
+.dm-pill-button-soft:hover {
+  background: #D5E3D4;
+  box-shadow: 0 4px 14px -4px rgba(122, 154, 125, 0.35);
+}
+
 /* Secondary button - Light gold outline */
 .dm-pill-button-secondary {
   display: inline-flex;
