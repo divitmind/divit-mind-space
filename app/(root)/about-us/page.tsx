@@ -104,7 +104,7 @@ function generateFaqSchema(faqs: FAQ[]) {
 
 export const metadata: Metadata = {
   title: "About Us | Divit MindSpace - Mental Health, Neurodevelopment & Physiotherapy Bangalore",
-  description: "Expert Clinical Assessments (Autism, ADHD, Learning Disabilities, Adult Autism, Adult ADHD, Stress, Anxiety, Depression), Therapies, Professional Counseling for Teenagers and Adults, Special Education, NIOS Support, Teacher & Parent Training, Physiotherapy (Pain Management, Pain Modalities, Post-Surgical Rehab, Gym & Sports Injury Sessions, Assistive Devices, Wheelchair Training) and Customized Workshops. Located off Sarjapur Road — trusted care for families in Kasavanahalli, HSR Layout, Bellandur, and Bengaluru.",
+  description: "Our psychiatrists, clinical psychologists, therapists and special educators support children, teens and adults. Expert Clinical Assessments (Autism, ADHD, Learning Disabilities, Adult Autism, Adult ADHD, Stress, Anxiety, Depression), Therapies, Professional Counseling for Teenagers and Adults, Special Education, NIOS Support, Teacher & Parent Training, Physiotherapy (Pain Management, Pain Modalities, Post-Surgical Rehab, Gym & Sports Injury Sessions, Assistive Devices, Wheelchair Training) and Customized Workshops. Located off Sarjapur Road — trusted care for families in Kasavanahalli, HSR Layout, Bellandur, and Bengaluru.",
   keywords: [
     // Umbrella
     "mental health Bangalore",
