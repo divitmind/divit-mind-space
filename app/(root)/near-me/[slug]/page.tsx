@@ -58,6 +58,11 @@ const LOCATION_SERVICE_CARDS: { title: string; slug: string; blurb: string }[] =
     blurb: "Autism, ADHD, Learning Disabilities, Adult Autism, Adult ADHD.",
   },
   {
+    title: "Psychiatric Consultation",
+    slug: "psychiatric-consultation",
+    blurb: "Clinical evaluation and a personalised care plan for all ages.",
+  },
+  {
     title: "Speech Therapy",
     slug: "speech-therapy",
     blurb: "RCI-licensed speech-language pathology for all ages.",
@@ -299,7 +304,7 @@ export default async function NearMePage({ params }: PageProps) {
                     {loc.nearby.map((n) => (
                       <Link
                         key={n}
-                        href={`/near-me/${n.toLowerCase().replace(/\s+/g, "-")}`}
+                        href={LOCATION_PIVOTS.some((l) => l.name === n) ? `/near-me/${n.toLowerCase().replace(/\s+/g, "-")}` : "/near-me"}
                         className="px-3 py-1.5 rounded-full bg-[#FAF9F5] border border-black/5 text-[11px] font-semibold text-black/70 hover:bg-[#7A9A7D]/10 hover:border-[#7A9A7D]/30 transition-colors"
                       >
                         {n}

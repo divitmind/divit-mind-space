@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
@@ -24,6 +24,11 @@ const cormorant = Cormorant_Garamond({
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
+
+// Tints the phone browser bar with the site's warm cream. Keep it in step with --background.
+export const viewport: Viewport = {
+  themeColor: "#FDFBF7",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://divitmindspace.com"),
@@ -239,7 +244,7 @@ const organizationJsonLd = {
         "PhD · Clinical Psychologist · Child & Adolescent Behaviour Intervention Specialist · Certified Art Therapist · SEN (UK certified)",
       description:
         "PhD clinical psychologist using CBT, DBT, and expressive art therapy to help children and adolescents with ADHD, emotional regulation, and behavioural support.",
-      url: "https://divitmindspace.com/specialists/pavithra-lakshmi-narasimhan",
+      url: "https://divitmindspace.com/specialists/dr-pavithra-lakshmi-narasimhan",
       hasCredential: [
         { "@type": "EducationalOccupationalCredential", credentialCategory: "Degree", name: "PhD in Clinical Psychology" },
         { "@type": "EducationalOccupationalCredential", credentialCategory: "Certification", name: "Certified Art Therapist" },

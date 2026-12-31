@@ -17,7 +17,7 @@ const journeySteps = [
     number: "02",
     day: "Week 1",
     title: "Clinical Assessment",
-    description: "An in-depth, strength-based evaluation to create a clear developmental roadmap for your child.",
+    description: "An in-depth, strength-based evaluation to create a clear roadmap for you or your child.",
     icon: Search,
     accent: "#9B8EC4",
     bg: "#F5F3F9",

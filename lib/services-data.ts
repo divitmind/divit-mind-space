@@ -2645,7 +2645,7 @@ export const services: ServiceData[] = [
     image: "/about_pic3.png",
     demographics: ["Children", "Adolescents", "Adults"],
     content: {
-      overview: "At Divit MindSpace, our Pain Modalities Program supports individuals experiencing acute, chronic, post-surgical, or movement-related pain. We focus on reducing discomfort, improving mobility, and helping you return to daily activities with greater ease and confidence.\n\nUsing personalized assessments, we integrate therapeutic pain-relief techniques (such as heat/cold, ultrasound, and stimulation) with target exercises. This approach addresses inflammation, muscle tightness, and stiffness to support long-term functional recovery.\n\nOur goal-oriented care is tailored to your unique pain patterns, physical condition, and lifestyle, promoting sustainable well-being and independence.",
+      overview: "At Divit MindSpace, our Pain Modalities Program supports individuals experiencing acute, chronic, post-surgical, or movement-related pain. We focus on reducing discomfort, improving mobility, and helping you return to daily activities with greater ease and confidence.\n\nUsing personalized assessments, we integrate therapeutic pain-relief techniques (such as heat and cold therapy, and electrical stimulation) with target exercises. This approach addresses inflammation, muscle tightness, and stiffness to support long-term functional recovery.\n\nOur goal-oriented care is tailored to your unique pain patterns, physical condition, and lifestyle, promoting sustainable well-being and independence.",
       benefits: [
         "Reduced pain and muscle discomfort",
         "Improved flexibility, movement, and physical comfort",
@@ -2708,7 +2708,7 @@ export const services: ServiceData[] = [
           title: "Our Process",
           items: [
             "The Pain Modalities Program is individualized based on the person’s pain condition, physical needs, rehabilitation goals, and medical recommendations. Therapeutic interventions are carefully selected to support comfort, recovery, and improved physical functioning.",
-            "Pain management support may include: Heat and cold therapy, Electrical stimulation modalities where appropriate, Therapeutic ultrasound support, Muscle relaxation and soft tissue techniques, Stretching and mobility exercises, Postural correction and ergonomic guidance, Pain-relief positioning strategies, Movement-based rehabilitation support, Relaxation and body-awareness techniques",
+            "Pain management support may include: Heat and cold therapy, Electrical stimulation modalities where appropriate, Muscle relaxation and soft tissue techniques, Stretching and mobility exercises, Postural correction and ergonomic guidance, Pain-relief positioning strategies, Movement-based rehabilitation support, Relaxation and body-awareness techniques",
           ],
         },
         {

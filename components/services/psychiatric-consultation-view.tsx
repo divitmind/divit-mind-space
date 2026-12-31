@@ -14,11 +14,12 @@ interface PsychiatricConsultationViewProps {
 
 const serviceHubCategories = [
   { id: "all", label: "All Services", href: "/services", icon: null },
-  { id: "assessments", label: "Assessments Hub", href: "/services?category=assessments", icon: ClipboardCheck },
+  { id: "assessments", label: "Assessment HUB", href: "/services?category=assessments", icon: ClipboardCheck },
   { id: "therapy", label: "Therapy", href: "/services?category=therapy", icon: Heart },
   { id: "guidance", label: "Counselling", href: "/services?category=guidance", icon: Users },
   { id: "programs", label: "Programs", href: "/services?category=programs", icon: GraduationCap },
   { id: "physiotherapy", label: "Physiotherapy", href: "/services?category=physiotherapy", icon: Activity },
+  { id: "psychiatric-consultation", label: "Psychiatric Consultation", href: "/services/psychiatric-consultation", icon: Stethoscope },
 ];
 
 export function PsychiatricConsultationView({
@@ -29,17 +30,6 @@ export function PsychiatricConsultationView({
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const isPsychiatricConsultationPage = pathname === "/services/psychiatric-consultation";
-
-  const visibleCategories = serviceHubCategories.map((cat) =>
-    isPsychiatricConsultationPage && cat.id === "physiotherapy"
-      ? {
-          id: "psychiatric-consultation",
-          label: "Psychiatric Consultation",
-          href: "/services/psychiatric-consultation",
-          icon: Stethoscope,
-        }
-      : cat
-  );
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,7 +113,7 @@ export function PsychiatricConsultationView({
 
   return (
     <div className="bg-[#FDFBF7]">
-      {/* 1 & 2: Assessments Hub Style Hero Title & Introductory Description */}
+      {/* 1 & 2: Assessment HUB Style Hero Title & Introductory Description */}
       <section className="relative pt-2 lg:pt-4 pb-6 lg:pb-10 bg-[#FDFBF7]">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto text-center">
@@ -149,7 +139,7 @@ export function PsychiatricConsultationView({
         </div>
       </section>
 
-      {/* 3 & 4: Search Bar & Service Category Navigation Tabs (Assessments Hub Layout) */}
+      {/* 3 & 4: Search Bar & Service Category Navigation Tabs (Assessment HUB Layout) */}
       <section
         id="category-tabs"
         className="py-4 bg-[#FDFBF7] relative z-40 border-y border-black/5 shadow-sm shadow-black/5"
@@ -174,7 +164,7 @@ export function PsychiatricConsultationView({
               <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#FDFBF7] via-[#FDFBF7]/80 to-transparent z-10 pointer-events-none md:hidden" />
 
               <div className="flex overflow-x-auto no-scrollbar md:flex-wrap items-center justify-start md:justify-center gap-3 pb-2 md:pb-0 pr-8 md:pr-0">
-                {visibleCategories.map((cat) => {
+                {serviceHubCategories.map((cat) => {
                   const isActive = isPsychiatricConsultationPage && cat.id === "psychiatric-consultation";
                   const count = categoryCounts[cat.id] || 0;
                   return (
@@ -208,7 +198,7 @@ export function PsychiatricConsultationView({
       <section className="pt-4 lg:pt-6 pb-4 lg:pb-6 bg-[#FDFBF7]">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto space-y-8 lg:space-y-12">
-            {/* Section 1: Intro Banner - 5:7 split matching Assessments Hub */}
+            {/* Section 1: Intro Banner - 5:7 split matching Assessment HUB */}
             <section className="bg-white rounded-[2.5rem] border border-black/5 p-6 lg:p-12 shadow-sm relative overflow-hidden">
               <div className="absolute -right-8 -top-8 w-64 h-64 bg-green/5 rounded-full blur-3xl opacity-60 pointer-events-none" />
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -233,7 +223,7 @@ export function PsychiatricConsultationView({
               </div>
             </section>
 
-            {/* Two Column Grid (5:7 ratio) matching Assessments Hub */}
+            {/* Two Column Grid (5:7 ratio) matching Assessment HUB */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               {/* Left Column (5 cols): Children & Adolescents */}
               <div className="lg:col-span-5 flex flex-col gap-6">

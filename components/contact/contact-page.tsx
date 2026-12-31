@@ -141,9 +141,9 @@ export function ContactPage({ faqs, faqTitle = "Frequently Asked Questions", set
                       <CheckCircle2 className="w-4 h-4 text-green" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-green mb-0.5 text-base">Regional Coverage</h4>
+                      <h4 className="font-bold text-green mb-0.5 text-base">Serving families all over Bangalore</h4>
                       <p className="text-xs text-black/60 font-medium leading-relaxed">
-                        Serving <span className="text-purple font-bold">HSR Layout, Haralur Road, Bellandur, Carmelaram, Varthur</span>, and families within 2 hours from <span className="text-purple font-bold">Hosur, Anekal, Malur, Chandapura</span>, and <span className="text-purple font-bold">Sarjapur Town</span>.
+                        Including <span className="text-purple font-bold">HSR Layout, Haralur Road, Bellandur, Carmelaram, Varthur, Koramangala, Electronic City</span>, and families within 2 hours from <span className="text-purple font-bold">Hosur, Anekal, Malur, Chandapura</span>, and <span className="text-purple font-bold">Sarjapur Town</span>.
                       </p>
                     </div>
                   </div>

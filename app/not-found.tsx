@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const topSections: { label: string; href: string; hint: string }[] = [
   { label: "Our Services", href: "/services", hint: `${APPROVED_METRICS.servicesCount} services for all ages` },
   { label: "Conditions We Support", href: "/conditions", hint: "Autism, ADHD, LD, pain & more" },
-  { label: "Our Specialists", href: "/specialists", hint: "Meet the team" },
+  { label: "Our Specialists", href: "/about-us#specialists", hint: "Meet the team" },
   { label: "Areas We Serve", href: "/near-me", hint: "Locations across Bangalore" },
   { label: "All FAQs", href: "/faq", hint: "Every question answered" },
   { label: "How-To Guides", href: "/howto", hint: "Step-by-step preparation" },

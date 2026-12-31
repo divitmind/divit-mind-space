@@ -42,7 +42,7 @@ export function SiteHeader() {
         // The outer height never changes, so the page does not jump when the bar inside gets slimmer.
         // Bars that stick under the header use its compact height: top-12 on phones, md:top-[52px] above.
         <header className="sticky top-0 z-50 w-full h-[57px] md:h-[65px] pointer-events-none">
-          <div className={cn("pointer-events-auto backdrop-blur-2xl border-b border-black/5 transition-[background-color,box-shadow] duration-300", compact ? "bg-white/95 shadow-md shadow-black/5" : "bg-white/80")}>
+          <div className={cn("pointer-events-auto backdrop-blur-2xl border-b border-black/5 transition-[background-color,box-shadow] duration-300", compact ? "bg-[#FDFBF7]/95 md:bg-white/95 shadow-md shadow-black/5" : "bg-[#FDFBF7]/95 md:bg-white/80")}>
             <div className={cn("container mx-auto px-4 md:px-6 lg:px-8 flex items-center justify-between transition-[height] duration-300 ease-out", compact ? "h-[47px] md:h-[51px]" : "h-14 md:h-16")}>
                 <Link href="/" onClick={handleLogoClick} className="flex items-center gap-3 transition-all hover:opacity-80 active:scale-95 group">
                     <div className={cn("relative transition-all duration-300 ease-out group-hover:rotate-6", compact ? "size-8 md:size-9 lg:size-10" : "size-10 lg:size-12")}>

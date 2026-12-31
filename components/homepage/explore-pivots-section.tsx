@@ -5,11 +5,6 @@ import { ApproachesSection, CHIP, TEXT_LINK } from "@/components/homepage/approa
 
 const MAPS_URL = "https://maps.google.com/?q=Aadeshwar+Chambers+Kasavanahalli+Bengaluru";
 
-// Homepage-only wording for existing condition pages
-const TILE_NAMES: Record<string, string> = {
-  "stress-anxiety-depression": "Stress, Anxiety or Depression",
-};
-
 // The first three do not have their own pages yet, so they open the closest existing page.
 const EXTRA_TILES = [
   { name: "Adult ADHD", href: "/conditions/adhd" },
@@ -44,7 +39,7 @@ export function ExplorePivotsSection() {
   // Top 6 conditions for the homepage grid (keeps it tight).
   const conditionTiles: { name: string; href: string }[] = [
     ...CONDITION_PIVOTS.slice(0, 6).map((c) => ({
-      name: TILE_NAMES[c.slug] ?? c.name,
+      name: c.name,
       href: `/conditions/${c.slug}`,
     })),
     ...EXTRA_TILES,

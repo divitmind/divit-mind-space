@@ -129,14 +129,14 @@ export function SpecialistCard({ specialist: rawSpecialist, variant = "full" }: 
             alt={specialist.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover group-hover:scale-105 transition-transform duration-700"
+            className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
           />
         ) : (
           <SpecialistImagePlaceholder />
         )}
-        {/* Experience Badge */}
+        {/* Experience badge: at the bottom, so it never covers a face or hair */}
         {specialist.experience && (
-          <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-lg border border-black/5">
+          <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-lg border border-black/5">
             <span className="text-[10px] font-bold text-green uppercase tracking-widest">{specialist.experience} Exp</span>
           </div>
         )}

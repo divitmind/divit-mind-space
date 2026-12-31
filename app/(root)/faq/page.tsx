@@ -6,6 +6,7 @@ import type { SiteSettings, FAQ } from "@/lib/types";
 import { CONDITION_PIVOTS } from "@/lib/seo-pivots";
 import { ORGANIZATION_REF, SITE_URL, SITE_LANGUAGE, WEBSITE_ID } from "@/lib/seo";
 import { InlineCtaBlock } from "@/components/inline-cta-block";
+import { LinkedAnswer } from "@/components/linked-answer";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,42 @@ type ServiceWithFaqs = {
 };
 
 type Section = { title: string; href?: string; faqs: FAQ[] };
+
+// Order of the sections on the page. Anything not listed goes before Contact & Booking.
+const SECTION_ORDER = [
+  "About Divit MindSpace",
+  "General Questions",
+  "Autism Spectrum",
+  "ADHD",
+  "Learning Disabilities",
+  "Stress, Anxiety or Depression",
+  "Depression",
+  "Stress",
+  "Anxiety",
+  "Panic Disorder",
+  "Social Communication",
+  "Emotional Dysregulation",
+  "Peer Socialization",
+  "Pediatric Group Therapy",
+  "Child & Adolescent Emotional and Behavioural Concerns",
+  "Parent Counselling & Behavioural Guidance",
+  "Sensory Processing Differences",
+  "Developmental Delays",
+  "Articulation Disorders",
+  "Language Delays",
+  "Pain Management & Physiotherapy",
+  "De-addiction",
+  "Dementia",
+  "Schizophrenia",
+  "Bipolar Disorder",
+];
+const LAST_SECTIONS = ["Contact & Booking", "Careers"];
+const rank = (title: string) => {
+  const last = LAST_SECTIONS.indexOf(title);
+  if (last !== -1) return 1000 + last;
+  const i = SECTION_ORDER.indexOf(title);
+  return i === -1 ? 500 : i;
+};
 
 export default async function FaqAggregatorPage() {
   const [{ data: siteSettings }, { data: servicesData }] = await Promise.all([
@@ -108,6 +145,16 @@ export default async function FaqAggregatorPage() {
       dedupedSections.push({ ...sec, faqs: unique });
     }
   }
+
+  // The physiotherapy question is stored with the About Us FAQs, but belongs with physiotherapy here.
+  const about = dedupedSections.find((s) => s.title === "About Divit MindSpace");
+  const physio = dedupedSections.find((s) => s.title === "Pain Management & Physiotherapy");
+  if (about && physio) {
+    const isPhysio = (f: FAQ) => /physiotherapy clinic/i.test(f.question);
+    physio.faqs = [...about.faqs.filter(isPhysio), ...physio.faqs];
+    about.faqs = about.faqs.filter((f) => !isPhysio(f));
+  }
+  dedupedSections.sort((a, b) => rank(a.title) - rank(b.title));
 
   const allFaqs = dedupedSections.flatMap((s) => s.faqs);
 
@@ -238,7 +285,7 @@ export default async function FaqAggregatorPage() {
                           </span>
                         </summary>
                         <p className="px-5 pb-5 text-black/70 leading-relaxed font-medium">
-                          {f.answer}
+                          <LinkedAnswer text={f.answer} />
                         </p>
                       </details>
                     ))}

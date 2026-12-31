@@ -38,7 +38,7 @@ const servicesFaqs = [
   {
     question: "What categories of services does Divit MindSpace offer?",
     answer:
-      `Divit MindSpace organizes its ${APPROVED_METRICS.servicesCount} services into five categories: Assessments Hub (psychological, psychometric such as IQ, SLD, Adult Autism, ADHD, Depression, developmental, occupational therapy evaluations, and psychiatric consultations), Therapy (speech, occupational, behavioral, cognitive, play, sensory integration, group, Brain Gym), Counselling (counseling and family support), Programs (early intervention, special education, social skills programs, NIOS, school readiness, certificate and diploma courses), and Physiotherapy (pain management, post-surgical rehab, sports injury, assistive devices, wheelchair training).`,
+      `Divit MindSpace organizes its ${APPROVED_METRICS.servicesCount} services into five categories: Assessment HUB (psychological, psychometric such as IQ, SLD, Adult Autism, ADHD, Depression, developmental, occupational therapy evaluations, and psychiatric consultations), Therapy (speech, occupational, behavioral, cognitive, play, sensory integration, group, Brain Gym), Counselling (counseling and family support), Programs (early intervention, special education, social skills programs, NIOS, school readiness, certificate and diploma courses), and Physiotherapy (pain management, post-surgical rehab, sports injury, assistive devices, wheelchair training).`,
   },
   {
     question: "Do I need a referral to book a service at Divit MindSpace?",

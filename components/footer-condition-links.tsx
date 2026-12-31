@@ -8,7 +8,7 @@ const conditionLinks = [
     { label: "Autism", href: "/conditions/autism" },
     { label: "ADHD", href: "/conditions/adhd" },
     { label: "Learning Disabilities", href: "/conditions/learning-disabilities" },
-    { label: "Stress, Anxiety & Depression", href: "/conditions/stress-anxiety-depression" },
+    { label: "Stress, Anxiety or Depression", href: "/conditions/stress-anxiety-depression" },
     { label: "Sensory Processing", href: "/conditions/sensory-processing" },
     { label: "Developmental Delays", href: "/conditions/developmental-delays" },
     { label: "Pain Management", href: "/conditions/pain-management" },

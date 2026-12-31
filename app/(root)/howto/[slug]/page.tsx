@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { HOWTO_ARTICLES, type HowToArticle } from "@/lib/howto";
+import { GLOSSARY_ENTRIES } from "@/lib/glossary";
 import { ORGANIZATION_REF, SITE_URL, SITE_LANGUAGE, WEBSITE_ID, MEDICAL_CONTENT_REVIEW_BLOCK } from "@/lib/seo";
 import { InlineCtaBlock } from "@/components/inline-cta-block";
 import { ArrowRight, Clock } from "lucide-react";
@@ -116,6 +117,11 @@ export default async function HowToPage({ params }: PageProps) {
               >
                 {a.title}
               </h1>
+              {a.badge && (
+                <p className="inline-block px-4 py-1.5 mb-5 rounded-full bg-[#7A9A7D]/15 text-[#4F6F52] text-sm font-bold">
+                  {a.badge}
+                </p>
+              )}
               <p className="text-lg text-black/70 font-medium leading-relaxed">
                 {a.lead}
               </p>
@@ -170,7 +176,7 @@ export default async function HowToPage({ params }: PageProps) {
                         href={`/glossary#${g}`}
                         className="px-3 py-1.5 rounded-full bg-[#FAF9F5] border border-black/5 text-[11px] font-semibold text-black/70 hover:bg-[#7A9A7D]/10 hover:border-[#7A9A7D]/30 transition-colors"
                       >
-                        {g}
+                        {GLOSSARY_ENTRIES.find((e) => e.slug === g)?.tab ?? g}
                       </Link>
                     ))}
                   </div>

@@ -134,7 +134,7 @@ export function FoundersSpecialistsSection({ specialists }: { specialists: Speci
             </h2>
           </div>
           <p className="text-black/70 font-medium max-w-3xl mx-auto">
-            A multidisciplinary team of dedicated experts working together to support your child&apos;s growth.
+            A multidisciplinary team supporting the growth of children, teens and adults.
           </p>
         </motion.div>
 
